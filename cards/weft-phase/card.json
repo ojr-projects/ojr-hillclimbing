@@ -2,6 +2,7 @@
   "slug": "weft-phase",
   "status": "ongoing",
   "title": "Inferring nucleosome DNA orientation without a nucleosome map",
+  "tool": "WEFT-Phase",
   "repo": "weft-phase",
   "date": "2026-12-10",
   "tags": [

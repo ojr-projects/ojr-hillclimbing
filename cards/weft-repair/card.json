@@ -2,6 +2,7 @@
   "slug": "weft-repair",
   "status": "ongoing",
   "title": "Long-range sequence context around cancer mutations, split by DNA symmetry",
+  "tool": "WEFT-Repair",
   "repo": "weft-repair",
   "date": "2026-12-10",
   "tags": [

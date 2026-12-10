@@ -44,6 +44,7 @@ function meta(c) {
     <div class="l"><time datetime="${esc(c.date)}">${esc(label)} · ${fmtDate(c.date)}</time></div>
   </div>`;
 }
+const titleHtml = c => esc(c.title) + (c.tool && c.status !== "failure" ? ` <span class="tool-paren">(<code class="tool">${esc(c.tool)}</code>)</span>` : "");
 const tags = c => `<div class="tags">${(c.tags || []).map(t => `<span class="tag">#${esc(t)}</span>`).join("")}</div>`;
 const proc = (c, open) => `<details class="proc"${open ? " open" : ""} data-slug="${esc(c.slug)}"><summary>Process</summary><div class="proc-fig"></div></details>`;
 
@@ -52,7 +53,7 @@ function successCard(c) {
       <a href="${esc(im.src)}" target="_blank" rel="noopener"><img src="${esc(im.src)}" alt="${esc(im.alt || "")}" loading="lazy"></a>
       ${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`;
   const href = c.doi ? `https://doi.org/${c.doi}` : c.preprint_url;
-  return `${meta(c)}<div class="card-head"><h2>${esc(c.title)}</h2></div>${hero}<div class="card-body">
+  return `${meta(c)}<div class="card-head"><h2>${titleHtml(c)}</h2></div>${hero}<div class="card-body">
     ${sec("What we did", c.did)}
     <div class="pair">${sec("Impact", c.impact)}${sec("Big picture", c.big_picture)}</div>
     <div class="card-foot">${tags(c)}<a class="btn" href="${esc(href)}" target="_blank" rel="noopener">${docIcon}Read the preprint</a></div>
@@ -60,7 +61,7 @@ function successCard(c) {
 }
 function ongoingCard(c) {
   return `${meta(c)}<div class="stage"><b>Current stage</b><span>${esc(c.stage)}</span></div><div class="card-body">
-    <h2>${esc(c.title)}</h2>
+    <h2>${titleHtml(c)}</h2>
     ${sec("What we're trying", c.trying)}
     <div class="pair">${sec("Impact if it works", c.impact)}${sec("Big picture", c.big_picture)}</div>
     ${c.tags?.length ? `<div class="card-foot">${tags(c)}</div>` : ""}
@@ -68,7 +69,7 @@ function ongoingCard(c) {
 }
 function failureCard(c) {
   return `${meta(c)}<div class="card-body">
-    <h2>${esc(c.title)}</h2>
+    <h2>${titleHtml(c)}</h2>
     ${sec("What we tried", c.tried)}
     ${sec("Why it didn't work out", c.why_failed)}
     ${c.tags?.length ? `<div class="card-foot">${tags(c)}</div>` : ""}

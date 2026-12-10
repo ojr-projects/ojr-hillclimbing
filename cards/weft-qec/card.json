@@ -2,6 +2,7 @@
   "slug": "weft-qec",
   "status": "ongoing",
   "title": "Detecting multi-qubit correlated errors in quantum error-correction logs",
+  "tool": "WEFT-QEC",
   "repo": "weft-qec",
   "date": "2026-12-10",
   "tags": [

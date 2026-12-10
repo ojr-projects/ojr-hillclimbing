@@ -2,6 +2,7 @@
   "slug": "eccdna",
   "status": "ongoing",
   "title": "Reading DNA repair history at individual chromosome junctions",
+  "tool": "juncmech",
   "repo": "eccdna_investigation",
   "date": "2026-12-10",
   "tags": [

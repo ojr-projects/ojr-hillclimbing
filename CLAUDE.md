@@ -53,6 +53,7 @@ Per status:
 | `verdict` | ✓ | | | `"killed"`, `"parked"` or `"dropped"` |
 | `tried` | ✓ | | | what did we try? |
 | `why_failed` | ✓ | | | why didn't it work out? |
+| `tool` | | ✓ | ✓ | the tool/package name exactly as the repo spells it (e.g. `WEFT-Repair`, `juncmech`); rendered after the title as "(name)" with the name in monospace — don't put it in `title` |
 | `stage` | | ✓ | | current stage, one line |
 | `trying` | | ✓ | | what are we trying? |
 | `did` | | | ✓ | what did we do / find? |

@@ -5,6 +5,7 @@
    "slug": "eccdna",
    "status": "ongoing",
    "title": "Reading DNA repair history at individual chromosome junctions",
+   "tool": "juncmech",
    "repo": "eccdna_investigation",
    "date": "2026-12-10",
    "tags": [
@@ -435,6 +436,7 @@
    "slug": "monopep",
    "status": "ongoing",
    "title": "Separating true enzyme epistasis from nonlinear assay readouts",
+   "tool": "MonoPep",
    "repo": "MonoPep",
    "date": "2026-12-10",
    "tags": [
@@ -976,6 +978,7 @@
    "slug": "ribotriad",
    "status": "ongoing",
    "title": "Mapping three-amino-acid motifs that make ribosomes stall",
+   "tool": "RiboTriad",
    "repo": "RiboTriad",
    "date": "2026-12-10",
    "tags": [
@@ -1272,6 +1275,7 @@
    "slug": "weft-phase",
    "status": "ongoing",
    "title": "Inferring nucleosome DNA orientation without a nucleosome map",
+   "tool": "WEFT-Phase",
    "repo": "weft-phase",
    "date": "2026-12-10",
    "tags": [
@@ -1676,6 +1680,7 @@
    "slug": "weft-qec",
    "status": "ongoing",
    "title": "Detecting multi-qubit correlated errors in quantum error-correction logs",
+   "tool": "WEFT-QEC",
    "repo": "weft-qec",
    "date": "2026-12-10",
    "tags": [
@@ -2021,6 +2026,7 @@
    "slug": "weft-repair",
    "status": "ongoing",
    "title": "Long-range sequence context around cancer mutations, split by DNA symmetry",
+   "tool": "WEFT-Repair",
    "repo": "weft-repair",
    "date": "2026-12-10",
    "tags": [
@@ -2436,6 +2442,7 @@
    "status": "success",
    "demo": true,
    "title": "Cancer mutations reflect sequence 15 bases away, split by DNA strand",
+   "tool": "WEFT-Repair",
    "repo": "weft-repair",
    "date": "2026-12-08",
    "tags": [

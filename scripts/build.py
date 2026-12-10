@@ -49,6 +49,8 @@ def check(card: dict, folder: Path) -> list[str]:
         errs.append(f"verdict must be one of {sorted(VERDICTS)}")
     if st == "ongoing" and len(card.get("stage", "")) > 120:
         errs.append("stage should be a one-liner (<= 120 chars)")
+    if st in ("success", "ongoing") and not card.get("tool"):
+        errs.append(f"{st} card missing 'tool' (the tool/package name shown in the title)")
     if st == "success":
         if not (card.get("doi") or card.get("preprint_url")):
             errs.append("success card needs 'doi' or 'preprint_url'")

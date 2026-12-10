@@ -3,6 +3,7 @@
   "status": "success",
   "demo": true,
   "title": "Cancer mutations reflect sequence 15 bases away, split by DNA strand",
+  "tool": "WEFT-Repair",
   "repo": "weft-repair",
   "date": "2026-12-08",
   "tags": [

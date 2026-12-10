@@ -2,6 +2,7 @@
   "slug": "ribotriad",
   "status": "ongoing",
   "title": "Mapping three-amino-acid motifs that make ribosomes stall",
+  "tool": "RiboTriad",
   "repo": "RiboTriad",
   "date": "2026-12-10",
   "tags": [

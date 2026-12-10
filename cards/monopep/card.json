@@ -2,6 +2,7 @@
   "slug": "monopep",
   "status": "ongoing",
   "title": "Separating true enzyme epistasis from nonlinear assay readouts",
+  "tool": "MonoPep",
   "repo": "MonoPep",
   "date": "2026-12-10",
   "tags": [
