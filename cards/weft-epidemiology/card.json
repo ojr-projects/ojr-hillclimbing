@@ -1,0 +1,83 @@
+{
+  "slug": "weft-epidemiology",
+  "status": "failure",
+  "title": "Epistasis in drug resistance: the statistics broke before the biology could be tested",
+  "repo": "weft-epidemiology",
+  "date": "2026-12-02",
+  "tags": [
+    "epistasis",
+    "drug resistance",
+    "bacterial genomics"
+  ],
+  "verdict": "killed",
+  "tried": "We tried to detect interacting resistance mutations in tuberculosis, gonorrhoea and pneumococcus using a mixed model that corrects for relatedness between isolates, starting with calibration checks on null data.",
+  "why_failed": "The method gave far too many false positives on null data (family-wise error 0.54 against a 0.065 target), and a key safety check did not behave as designed. Separately, most planned datasets lacked enough variation or power, including all three control cases, so the test could not be run.",
+  "process": {
+    "nodes": [
+      {
+        "id": "data",
+        "label": "Resistance genomes",
+        "sub": "TB, gonorrhoea, pneumococcus",
+        "kind": "data"
+      },
+      {
+        "id": "mod",
+        "label": "Relatedness-corrected model"
+      },
+      {
+        "id": "cal",
+        "label": "Null calibration",
+        "sub": "FWER 0.54 vs 0.065",
+        "kind": "fail"
+      },
+      {
+        "id": "pan",
+        "label": "Neutral SNP panels",
+        "sub": "7 of 100 needed",
+        "kind": "fail"
+      },
+      {
+        "id": "pow",
+        "label": "Power per dataset",
+        "sub": "most arms aborted",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Closed",
+        "sub": "no discovery run",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "data",
+        "mod"
+      ],
+      [
+        "mod",
+        "cal"
+      ],
+      [
+        "mod",
+        "pan"
+      ],
+      [
+        "data",
+        "pow"
+      ],
+      [
+        "cal",
+        "stop"
+      ],
+      [
+        "pan",
+        "stop"
+      ],
+      [
+        "pow",
+        "stop"
+      ]
+    ]
+  }
+}

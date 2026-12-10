@@ -1,0 +1,76 @@
+{
+  "slug": "multicollis-01-nhanes-extremal",
+  "status": "failure",
+  "title": "Do extreme blood-test values cascade across organs and predict death? Not in NHANES",
+  "repo": "Multicollis-maximalis · track 01",
+  "date": "2026-12-06",
+  "tags": [
+    "extreme value theory",
+    "nhanes",
+    "mortality"
+  ],
+  "verdict": "dropped",
+  "tried": "We fitted extreme-value graph models to 27 routine blood biomarkers from 18,365 US adults, looking for tail failures that spread across organs. We then asked whether a cascade score improves 5-year mortality prediction.",
+  "why_failed": "The biomarkers' joint tails were nearly Gaussian, and none of 298 organ pairs passed the strict replicated test. The cascade score added nothing over a standard age, sex and clinical baseline (C-index +0.0001), and even a flexible machine-learning model found no extra signal.",
+  "process": {
+    "nodes": [
+      {
+        "id": "data",
+        "label": "NHANES 1999-2018",
+        "sub": "27 biomarkers",
+        "kind": "data"
+      },
+      {
+        "id": "null",
+        "label": "Copula null",
+        "sub": "tails near-Gaussian"
+      },
+      {
+        "id": "g1",
+        "label": "Cross-organ tail pairs",
+        "sub": "0 of 298 replicate",
+        "kind": "fail"
+      },
+      {
+        "id": "g2",
+        "label": "5-year mortality",
+        "sub": "C-index change ~0",
+        "kind": "fail"
+      },
+      {
+        "id": "ml",
+        "label": "Machine-learning check",
+        "sub": "no hidden signal",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Dropped",
+        "sub": "vaults never opened",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "data",
+        "null"
+      ],
+      [
+        "null",
+        "g1"
+      ],
+      [
+        "g1",
+        "g2"
+      ],
+      [
+        "g2",
+        "ml"
+      ],
+      [
+        "ml",
+        "stop"
+      ]
+    ]
+  }
+}

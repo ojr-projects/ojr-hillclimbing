@@ -1,0 +1,84 @@
+{
+  "slug": "chromatin-repair",
+  "status": "failure",
+  "title": "Do nucleosomes leave a 10-bp rhythm in where DNA repair goes wrong? No",
+  "repo": "chromatin-repair",
+  "date": "2026-12-06",
+  "tags": [
+    "nucleosomes",
+    "dna repair",
+    "cancer genomics"
+  ],
+  "verdict": "killed",
+  "tried": "We looked for a roughly 10.3-bp nucleosome rhythm in the position of repair-pathway mutations and breakpoints. The contrasts compared end-joining pathways, circular versus linear amplicons, and two APOBEC mutation types across cancer donors.",
+  "why_failed": "No contrast cleared the pre-set bar (a donor-replicated rhythm at p ≤ 0.01 with a 3-fold effect) once local sequence, recurrent breakpoints and donor clustering were controlled. The best signal only reached p ≈ 0.06, too weak to justify a full climb.",
+  "process": {
+    "nodes": [
+      {
+        "id": "data",
+        "label": "PCAWG + HMF cancers",
+        "sub": "breakpoints + SNVs",
+        "kind": "data"
+      },
+      {
+        "id": "ctl",
+        "label": "Controls",
+        "sub": "sequence, motif, donors"
+      },
+      {
+        "id": "a",
+        "label": "End-joining contrasts",
+        "sub": "no 10 bp phase",
+        "kind": "fail"
+      },
+      {
+        "id": "b",
+        "label": "Circular DNA contrasts",
+        "sub": "no 10 bp phase",
+        "kind": "fail"
+      },
+      {
+        "id": "c",
+        "label": "APOBEC mutation types",
+        "sub": "flat rhythm",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Killed at first gate",
+        "sub": "$0 spent",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "data",
+        "ctl"
+      ],
+      [
+        "ctl",
+        "a"
+      ],
+      [
+        "ctl",
+        "b"
+      ],
+      [
+        "ctl",
+        "c"
+      ],
+      [
+        "a",
+        "stop"
+      ],
+      [
+        "b",
+        "stop"
+      ],
+      [
+        "c",
+        "stop"
+      ]
+    ]
+  }
+}

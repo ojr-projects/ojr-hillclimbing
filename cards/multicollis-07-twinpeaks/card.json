@@ -1,0 +1,81 @@
+{
+  "slug": "multicollis-07-twinpeaks",
+  "status": "failure",
+  "title": "Low-rank maps of protein mutation landscapes lost to existing methods",
+  "repo": "Multicollis-maximalis · track 07",
+  "date": "2026-12-10",
+  "tags": [
+    "protein landscapes",
+    "deep mutational scanning",
+    "epistasis"
+  ],
+  "verdict": "dropped",
+  "tried": "We built monotone rank-2 models of combinatorial mutation landscapes to separate real epistasis from nonlinear scale effects, tested on influenza antibody and other protein datasets, then in a final head-to-head against published methods.",
+  "why_failed": "Existing methods already matched or beat it: a published Gaussian-process model won on 10 of 10 and 9 of 10 test folds, and the new approach won only 1 of 7 extrapolation tasks. Its epistasis test also raised 51 false positives under asymmetric censoring.",
+  "process": {
+    "nodes": [
+      {
+        "id": "data",
+        "label": "Mutation landscapes",
+        "sub": "flu antibodies + more",
+        "kind": "data"
+      },
+      {
+        "id": "m",
+        "label": "Rank-2 monotone models",
+        "sub": "passed internal checks",
+        "kind": "pass"
+      },
+      {
+        "id": "aud",
+        "label": "Head-to-head vs published",
+        "sub": "incumbents tie or win",
+        "kind": "fail"
+      },
+      {
+        "id": "p1",
+        "label": "Epistasis contrast",
+        "sub": "51 false positives",
+        "kind": "fail"
+      },
+      {
+        "id": "p2",
+        "label": "Extrapolation tasks",
+        "sub": "won 1 of 7",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Dropped",
+        "sub": "held-out data unused",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "data",
+        "m"
+      ],
+      [
+        "m",
+        "aud"
+      ],
+      [
+        "aud",
+        "p1"
+      ],
+      [
+        "aud",
+        "p2"
+      ],
+      [
+        "p1",
+        "stop"
+      ],
+      [
+        "p2",
+        "stop"
+      ]
+    ]
+  }
+}

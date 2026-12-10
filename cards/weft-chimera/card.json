@@ -1,0 +1,87 @@
+{
+  "slug": "weft-chimera",
+  "status": "failure",
+  "title": "Hunting hairpin and cruciform DNA signatures in cancer repair junctions: nothing held up",
+  "repo": "weft-chimera",
+  "date": "2026-12-01",
+  "tags": [
+    "non-b dna",
+    "dna repair",
+    "cancer genomics"
+  ],
+  "verdict": "killed",
+  "tried": "We tested whether sequence pairs at repair junctions carry the signature of hairpin or cruciform DNA, using break-mapping data, tumour genomes with repair-deficient versus proficient donors, and extrachromosomal circle datasets.",
+  "why_failed": "The one apparent hit in break-mapping data was a repeat artefact: the flagged regions overlapped simple repeats up to 83% of the time, and a trivial 3-mer score separated them (AUROC up to 0.97). The tumour and circle comparisons found no significant pairs at all.",
+  "process": {
+    "nodes": [
+      {
+        "id": "s1",
+        "label": "Break-mapping data",
+        "sub": "cruciform + H-DNA",
+        "kind": "data"
+      },
+      {
+        "id": "pc",
+        "label": "PCAWG tumours",
+        "sub": "repair-deficient vs not",
+        "kind": "data"
+      },
+      {
+        "id": "ec",
+        "label": "eccDNA datasets",
+        "sub": "tumour vs normal",
+        "kind": "data"
+      },
+      {
+        "id": "g1",
+        "label": "Geometry test",
+        "sub": "repeat artefact",
+        "kind": "fail"
+      },
+      {
+        "id": "g2",
+        "label": "Tumour contrast",
+        "sub": "0 significant calls",
+        "kind": "fail"
+      },
+      {
+        "id": "g3",
+        "label": "Circle contrast",
+        "sub": "0 significant calls",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Killed",
+        "sub": "pivot declined",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "s1",
+        "g1"
+      ],
+      [
+        "pc",
+        "g2"
+      ],
+      [
+        "ec",
+        "g3"
+      ],
+      [
+        "g1",
+        "stop"
+      ],
+      [
+        "g2",
+        "stop"
+      ],
+      [
+        "g3",
+        "stop"
+      ]
+    ]
+  }
+}

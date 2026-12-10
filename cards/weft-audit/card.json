@@ -1,0 +1,104 @@
+{
+  "slug": "weft-audit",
+  "status": "failure",
+  "title": "Can a residual scan find blind spots in modern DNA and RNA models? Mostly no",
+  "repo": "weft-audit",
+  "date": "2026-12-04",
+  "tags": [
+    "model auditing",
+    "splicing",
+    "regulatory dna"
+  ],
+  "verdict": "killed",
+  "tried": "We built a calibrated scanner that looks for leftover short-range sequence patterns that deep DNA and RNA models miss, then ran it on splicing, germline mutation and promoter models. The statistical machinery itself passed every calibration check.",
+  "why_failed": "Only 1 of 3 target areas showed a gap, and that one was a lab artefact: it came from synthetic plasmid junctions and did not transfer to real human promoters (r = −0.06). Models trained on large real datasets already absorb this local syntax, so the niche was too narrow to build on.",
+  "process": {
+    "nodes": [
+      {
+        "id": "data",
+        "label": "Splicing, mutation, promoters",
+        "sub": "3 target areas",
+        "kind": "data"
+      },
+      {
+        "id": "cal",
+        "label": "Calibration checks",
+        "sub": "nulls + broken oracles",
+        "kind": "pass"
+      },
+      {
+        "id": "scan",
+        "label": "Residual scan",
+        "sub": "pre-registered bar"
+      },
+      {
+        "id": "spl",
+        "label": "Splicing model",
+        "sub": "no gap left",
+        "kind": "fail"
+      },
+      {
+        "id": "mut",
+        "label": "Germline rates",
+        "sub": "below bar",
+        "kind": "fail"
+      },
+      {
+        "id": "pro",
+        "label": "Promoter assay",
+        "sub": "synthetic artefact",
+        "kind": "warn"
+      },
+      {
+        "id": "ext",
+        "label": "Real K562 promoters",
+        "sub": "r = −0.06",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Killed",
+        "sub": "clean stop",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "data",
+        "cal"
+      ],
+      [
+        "cal",
+        "scan"
+      ],
+      [
+        "scan",
+        "spl"
+      ],
+      [
+        "scan",
+        "mut"
+      ],
+      [
+        "scan",
+        "pro"
+      ],
+      [
+        "pro",
+        "ext"
+      ],
+      [
+        "spl",
+        "stop"
+      ],
+      [
+        "mut",
+        "stop"
+      ],
+      [
+        "ext",
+        "stop"
+      ]
+    ]
+  }
+}

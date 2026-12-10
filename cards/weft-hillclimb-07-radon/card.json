@@ -1,0 +1,98 @@
+{
+  "slug": "weft-hillclimb-07-radon",
+  "status": "failure",
+  "title": "Finding RNA stems that standard folding software misses: every candidate failed",
+  "repo": "weft-hillclimb · track 07",
+  "date": "2026-12-05",
+  "tags": [
+    "rna structure",
+    "terminators",
+    "pseudoknots"
+  ],
+  "verdict": "dropped",
+  "tried": "We built a method to find non-canonical RNA stems and pseudoknots that standard folding software is blind to, and tested it on bacterial terminators, a deletion of the NusA protein, and viral frameshift pseudoknots.",
+  "why_failed": "Every target the method claimed was actually found by simpler tools: a 6-letter motif search beat it on the terminator tetraloops (p = 2.7e-9), and folding energy alone matched it. The pseudoknot and NusA tests were clean negatives, and the strand-asymmetry signal vanished with a small parameter change.",
+  "process": {
+    "nodes": [
+      {
+        "id": "data",
+        "label": "Bacterial + viral RNA",
+        "sub": "Rend-seq, frameshifts",
+        "kind": "data"
+      },
+      {
+        "id": "m",
+        "label": "Boltzmann stem finder",
+        "sub": "alignment-free"
+      },
+      {
+        "id": "a",
+        "label": "Terminator tetraloops",
+        "sub": "simple motif wins",
+        "kind": "fail"
+      },
+      {
+        "id": "b",
+        "label": "Strand asymmetry",
+        "sub": "p 0.004 to 0.17",
+        "kind": "fail"
+      },
+      {
+        "id": "c",
+        "label": "Viral pseudoknots",
+        "sub": "noise",
+        "kind": "fail"
+      },
+      {
+        "id": "d",
+        "label": "NusA deletion",
+        "sub": "gain −0.011",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Dropped",
+        "sub": "vaults never opened",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "data",
+        "m"
+      ],
+      [
+        "m",
+        "a"
+      ],
+      [
+        "m",
+        "b"
+      ],
+      [
+        "m",
+        "c"
+      ],
+      [
+        "m",
+        "d"
+      ],
+      [
+        "a",
+        "stop"
+      ],
+      [
+        "b",
+        "stop"
+      ],
+      [
+        "c",
+        "stop"
+      ],
+      [
+        "d",
+        "stop"
+      ]
+    ]
+  }
+}

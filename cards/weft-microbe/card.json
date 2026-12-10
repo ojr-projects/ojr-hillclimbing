@@ -1,0 +1,95 @@
+{
+  "slug": "weft-microbe",
+  "status": "failure",
+  "title": "Bacterial DNA methylation and RNA terminator structure: gains were artefacts or too narrow",
+  "repo": "weft-microbe",
+  "date": "2026-12-02",
+  "tags": [
+    "bacteria",
+    "6ma",
+    "rna structure"
+  ],
+  "verdict": "killed",
+  "tried": "We looked for sequence-context effects in two places: bacterial DNA methylation read by nanopore sequencing, and the shape of RNA 3' ends and terminator hairpins. The RNA tests ran in E. coli and were then tried on B. subtilis.",
+  "why_failed": "The RNA hairpin signals did not replicate (p = 0.09 in E. coli, and a negative gain when carried over to B. subtilis), and methylation effects stayed inside the motif, not in the flanks. The one apparent win was mostly a G-content drift in the sequencer, too narrow to justify a full tool.",
+  "process": {
+    "nodes": [
+      {
+        "id": "data",
+        "label": "Bacterial sequencing",
+        "sub": "methylation + RNA ends",
+        "kind": "data"
+      },
+      {
+        "id": "a",
+        "label": "Methylation flanks",
+        "sub": "2 hits, none outside motif",
+        "kind": "fail"
+      },
+      {
+        "id": "b",
+        "label": "Basecaller audit",
+        "sub": "passed its bar",
+        "kind": "warn"
+      },
+      {
+        "id": "c",
+        "label": "G-content check",
+        "sub": "mostly scale artefact",
+        "kind": "fail"
+      },
+      {
+        "id": "d",
+        "label": "RNA stems, E. coli",
+        "sub": "p = 0.09",
+        "kind": "fail"
+      },
+      {
+        "id": "e",
+        "label": "B. subtilis hold-out",
+        "sub": "gain −0.015",
+        "kind": "fail"
+      },
+      {
+        "id": "stop",
+        "label": "Closed",
+        "sub": "too narrow",
+        "kind": "stop"
+      }
+    ],
+    "edges": [
+      [
+        "data",
+        "a"
+      ],
+      [
+        "data",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "data",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "a",
+        "stop"
+      ],
+      [
+        "c",
+        "stop"
+      ],
+      [
+        "e",
+        "stop"
+      ]
+    ]
+  }
+}
