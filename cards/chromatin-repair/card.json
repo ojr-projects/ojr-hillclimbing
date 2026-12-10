@@ -3,6 +3,7 @@
   "status": "failure",
   "title": "Testing for a 10-bp nucleosome rhythm in DNA repair errors",
   "repo": "chromatin-repair",
+  "repo_url": "https://github.com/ojr-projects/chromatin-repair",
   "date": "2026-12-06",
   "tags": [
     "nucleosomes",

@@ -3,6 +3,7 @@
   "status": "failure",
   "title": "Scanning deep DNA and RNA models for missed short-range sequence patterns",
   "repo": "weft-audit",
+  "repo_url": "https://github.com/ojr-projects/weft-audit",
   "date": "2026-12-04",
   "tags": [
     "model auditing",

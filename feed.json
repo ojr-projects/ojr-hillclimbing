@@ -7,6 +7,7 @@
    "title": "Reading DNA repair history at individual chromosome junctions",
    "tool": "juncmech",
    "repo": "eccdna_investigation",
+   "repo_url": "https://github.com/ojr-projects/eccdna_investigation",
    "date": "2026-12-10",
    "tags": [
     "dna repair",
@@ -438,6 +439,7 @@
    "title": "Separating true enzyme epistasis from nonlinear assay readouts",
    "tool": "MonoPep",
    "repo": "MonoPep",
+   "repo_url": "https://github.com/ojr-projects/MonoPep",
    "date": "2026-12-10",
    "tags": [
     "peptide screens",
@@ -980,6 +982,7 @@
    "title": "Mapping three-amino-acid motifs that make ribosomes stall",
    "tool": "RiboTriad",
    "repo": "RiboTriad",
+   "repo_url": "https://github.com/ojr-projects/RiboTriad",
    "date": "2026-12-10",
    "tags": [
     "translation",
@@ -1277,6 +1280,7 @@
    "title": "Inferring nucleosome DNA orientation without a nucleosome map",
    "tool": "WEFT-Phase",
    "repo": "weft-phase",
+   "repo_url": "https://github.com/ojr-projects/weft-phase",
    "date": "2026-12-10",
    "tags": [
     "chromatin",
@@ -1682,6 +1686,7 @@
    "title": "Detecting multi-qubit correlated errors in quantum error-correction logs",
    "tool": "WEFT-QEC",
    "repo": "weft-qec",
+   "repo_url": "https://github.com/ojr-projects/weft-qec",
    "date": "2026-12-10",
    "tags": [
     "quantum error correction",
@@ -2028,6 +2033,7 @@
    "title": "Long-range sequence context around cancer mutations, split by DNA symmetry",
    "tool": "WEFT-Repair",
    "repo": "weft-repair",
+   "repo_url": "https://github.com/ojr-projects/weft-repair",
    "date": "2026-12-10",
    "tags": [
     "mutational signatures",
@@ -2444,6 +2450,7 @@
    "title": "Cancer mutations reflect sequence 15 bases away, split by DNA strand",
    "tool": "WEFT-Repair",
    "repo": "weft-repair",
+   "repo_url": "https://github.com/ojr-projects/weft-repair",
    "date": "2026-12-08",
    "tags": [
     "mutational signatures",
@@ -2863,6 +2870,7 @@
    "status": "failure",
    "title": "Testing for a 10-bp nucleosome rhythm in DNA repair errors",
    "repo": "chromatin-repair",
+   "repo_url": "https://github.com/ojr-projects/chromatin-repair",
    "date": "2026-12-06",
    "tags": [
     "nucleosomes",
@@ -3285,6 +3293,7 @@
    "status": "failure",
    "title": "Scanning deep DNA and RNA models for missed short-range sequence patterns",
    "repo": "weft-audit",
+   "repo_url": "https://github.com/ojr-projects/weft-audit",
    "date": "2026-12-04",
    "tags": [
     "model auditing",
@@ -3558,6 +3567,7 @@
    "status": "failure",
    "title": "Testing for epistatic drug-resistance mutations in bacterial genomes",
    "repo": "weft-epidemiology",
+   "repo_url": "https://github.com/ojr-projects/weft-epidemiology",
    "date": "2026-12-02",
    "tags": [
     "epistasis",
@@ -3724,6 +3734,7 @@
    "status": "failure",
    "title": "Sequence context in bacterial DNA methylation and RNA terminators",
    "repo": "weft-microbe",
+   "repo_url": "https://github.com/ojr-projects/weft-microbe",
    "date": "2026-12-02",
    "tags": [
     "bacteria",
@@ -3994,6 +4005,7 @@
    "status": "failure",
    "title": "Searching for hairpin and cruciform DNA signatures at cancer repair junctions",
    "repo": "weft-chimera",
+   "repo_url": "https://github.com/ojr-projects/weft-chimera",
    "date": "2026-12-01",
    "tags": [
     "non-b dna",

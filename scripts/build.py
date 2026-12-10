@@ -49,6 +49,8 @@ def check(card: dict, folder: Path) -> list[str]:
         errs.append(f"verdict must be one of {sorted(VERDICTS)}")
     if st == "ongoing" and len(card.get("stage", "")) > 120:
         errs.append("stage should be a one-liner (<= 120 chars)")
+    if card.get("repo_url") and not re.fullmatch(r"https://github\.com/[\w.-]+/[\w.-]+/?", card["repo_url"]):
+        errs.append("repo_url must be a https://github.com/<owner>/<repo> URL")
     if st in ("success", "ongoing") and not card.get("tool"):
         errs.append(f"{st} card missing 'tool' (the tool/package name shown in the title)")
     if st == "success":

@@ -4,6 +4,7 @@
   "title": "Long-range sequence context around cancer mutations, split by DNA symmetry",
   "tool": "WEFT-Repair",
   "repo": "weft-repair",
+  "repo_url": "https://github.com/ojr-projects/weft-repair",
   "date": "2026-12-10",
   "tags": [
     "mutational signatures",

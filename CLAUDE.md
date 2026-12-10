@@ -41,6 +41,7 @@ Common fields (all cards):
 | `status` | `"success" \| "ongoing" \| "failure"` | which track/tab |
 | `title` | string | a headline, ≤ 80 chars — say what it's about, not the codename alone |
 | `repo` | string | source repo (and track) name, shown small, e.g. `weft-audit` or `weft-hillclimb · track 07` |
+| `repo_url` | string | only when the project has **its own** repo (not a sub-track inside a shared repo like weft-hillclimb / Multicollis): `https://github.com/ojr-projects/<repo>` from `git -C <repo> remote get-url origin`. Check it's public first (`curl -s -o /dev/null -w '%{http_code}' <url>` → 200). Rendered as a blue "view the repo" link centred in the card header |
 | `date` | `YYYY-MM-DD` | **failure**: date of kill / park / drop (from the report). **ongoing**: last update (`git -C <repo> log -1 --format=%cs`). **success**: DOI creation date |
 | `tags` | string[] | optional, 1–4 short lowercase tags |
 | `process` | object | the process diagram (below). Required for all cards. |

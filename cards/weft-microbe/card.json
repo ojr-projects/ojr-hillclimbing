@@ -3,6 +3,7 @@
   "status": "failure",
   "title": "Sequence context in bacterial DNA methylation and RNA terminators",
   "repo": "weft-microbe",
+  "repo_url": "https://github.com/ojr-projects/weft-microbe",
   "date": "2026-12-02",
   "tags": [
     "bacteria",

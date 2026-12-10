@@ -4,6 +4,7 @@
   "title": "Separating true enzyme epistasis from nonlinear assay readouts",
   "tool": "MonoPep",
   "repo": "MonoPep",
+  "repo_url": "https://github.com/ojr-projects/MonoPep",
   "date": "2026-12-10",
   "tags": [
     "peptide screens",

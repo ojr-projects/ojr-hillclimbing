@@ -4,6 +4,7 @@
   "title": "Detecting multi-qubit correlated errors in quantum error-correction logs",
   "tool": "WEFT-QEC",
   "repo": "weft-qec",
+  "repo_url": "https://github.com/ojr-projects/weft-qec",
   "date": "2026-12-10",
   "tags": [
     "quantum error correction",

@@ -4,6 +4,7 @@
   "title": "Inferring nucleosome DNA orientation without a nucleosome map",
   "tool": "WEFT-Phase",
   "repo": "weft-phase",
+  "repo_url": "https://github.com/ojr-projects/weft-phase",
   "date": "2026-12-10",
   "tags": [
     "chromatin",

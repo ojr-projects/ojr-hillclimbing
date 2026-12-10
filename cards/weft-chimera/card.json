@@ -3,6 +3,7 @@
   "status": "failure",
   "title": "Searching for hairpin and cruciform DNA signatures at cancer repair junctions",
   "repo": "weft-chimera",
+  "repo_url": "https://github.com/ojr-projects/weft-chimera",
   "date": "2026-12-01",
   "tags": [
     "non-b dna",

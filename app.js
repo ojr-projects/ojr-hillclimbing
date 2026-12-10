@@ -41,7 +41,8 @@ function meta(c) {
   const badge = c.status === "failure" ? (c.verdict || "failure") : c.status;
   return `<div class="card-meta">
     <div class="l"><span class="badge">${esc(badge)}</span>${c.demo ? '<span class="badge demo">demo</span>' : ""}<span>${esc(c.repo || c.slug)}</span></div>
-    <div class="l"><time datetime="${esc(c.date)}">${esc(label)} · ${fmtDate(c.date)}</time></div>
+    ${c.repo_url ? `<a class="repo-link" href="${esc(c.repo_url)}" target="_blank" rel="noopener">view the repo: ${esc(c.repo_url.replace(/\/+$/, "").split("/").pop())}</a>` : ""}
+    <div class="l r"><time datetime="${esc(c.date)}">${esc(label)} · ${fmtDate(c.date)}</time></div>
   </div>`;
 }
 const titleHtml = c => esc(c.title) + (c.tool && c.status !== "failure" ? ` <span class="tool-paren">(<code class="tool">${esc(c.tool)}</code>)</span>` : "");

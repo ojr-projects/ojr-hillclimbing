@@ -3,6 +3,7 @@
   "status": "failure",
   "title": "Testing for epistatic drug-resistance mutations in bacterial genomes",
   "repo": "weft-epidemiology",
+  "repo_url": "https://github.com/ojr-projects/weft-epidemiology",
   "date": "2026-12-02",
   "tags": [
     "epistasis",

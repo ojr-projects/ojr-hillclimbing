@@ -5,6 +5,7 @@
   "title": "Cancer mutations reflect sequence 15 bases away, split by DNA strand",
   "tool": "WEFT-Repair",
   "repo": "weft-repair",
+  "repo_url": "https://github.com/ojr-projects/weft-repair",
   "date": "2026-12-08",
   "tags": [
     "mutational signatures",

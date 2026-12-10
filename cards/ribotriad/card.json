@@ -4,6 +4,7 @@
   "title": "Mapping three-amino-acid motifs that make ribosomes stall",
   "tool": "RiboTriad",
   "repo": "RiboTriad",
+  "repo_url": "https://github.com/ojr-projects/RiboTriad",
   "date": "2026-12-10",
   "tags": [
     "translation",
