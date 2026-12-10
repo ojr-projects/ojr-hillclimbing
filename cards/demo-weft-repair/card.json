@@ -2,7 +2,7 @@
   "slug": "demo-weft-repair",
   "status": "success",
   "demo": true,
-  "title": "Mutations remember sequence up to 15 bases away, and DNA's two strands tell different stories",
+  "title": "Cancer mutations reflect sequence 15 bases away, split by DNA strand",
   "repo": "weft-repair",
   "date": "2026-12-08",
   "tags": ["mutational signatures", "apobec", "epistasis"],
@@ -10,12 +10,12 @@
     {
       "src": "fig1b.png",
       "alt": "Arc diagram of 244 confirmed pairwise sequence interactions within ±15 bp of a mutated cytosine, APOBEC arcs above the axis and all other signatures below",
-      "caption": "Every confirmed long-range interaction around a mutated C. Arcs join the two flanking bases that act together. Pink and green: APOBEC; grey: everything else. Shaded: what standard ±2 and ±4 bp models can see."
+      "caption": "Confirmed long-range interactions around a mutated cytosine, with arcs linking pairs of interacting flanking bases. Pink and green show APOBEC; grey shows other signatures; shading marks the ±2 and ±4 bp windows used by standard models."
     }
   ],
-  "did": "We scanned every pair of bases within ±15 bp of millions of tumour mutations and found 244 interactions that replicate in unseen donors. Nearly all lie outside the ±2 bp window that standard mutation models look at. A symmetry split of these interactions separates **duplex DNA physics** (upstream, same on both strands) from **the cell's repair choice** (downstream, strand-specific). The split holds in pre-registered tests across tumours, germline genomes, normal tissue and yeast knockouts.",
-  "impact": "Mutation-rate models and signature tools can add a small number of long-range, interpretable terms. That sharpens tumour-etiology calls (unseen tumours classified at AUC 0.83–0.96) and the background rates used to find cancer driver genes.",
-  "big_picture": "Mutational signatures are fossil records of what damaged a genome. Here they read like a two-step story: an enzyme picks its target by DNA shape, then repair decides the outcome. That turns a catalogue of patterns into testable mechanism.",
+  "did": "We scanned every pair of bases within ±15 bp of millions of tumour mutations and found 244 interactions that replicate in unseen donors, nearly all outside the ±2 bp window used by standard models. Decomposing these interactions by strand symmetry separates **duplex DNA physics** (upstream, identical on both strands) from **cellular repair choice** (downstream, strand-specific). This split holds in pre-registered tests across tumours, germline genomes, normal tissue, and yeast knockouts.",
+  "impact": "Mutation-rate models and signature tools can incorporate a small set of interpretable long-range terms, improving tumour-aetiology classification (AUC 0.83–0.96 on unseen tumours) and refining the background rate estimates used to identify cancer driver genes.",
+  "big_picture": "Mutational signatures record the history of DNA damage in a genome. Separating strand-symmetric from strand-asymmetric effects splits that record into two stages: target selection driven by DNA shape, followed by the repair pathway that determines the final base change.",
   "doi": "10.0000/demo.placeholder",
   "process": {
     "nodes": [

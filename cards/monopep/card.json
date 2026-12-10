@@ -1,14 +1,14 @@
 {
   "slug": "monopep",
   "status": "ongoing",
-  "title": "Is enzyme specificity really complex, or is the assay bending the numbers?",
+  "title": "Separating true enzyme epistasis from nonlinear assay readouts",
   "repo": "MonoPep",
   "date": "2026-12-10",
   "tags": ["peptide screens", "epistasis", "statistics", "enzymes"],
-  "stage": "Draft in editorial review, with a new external test added; reference checks next",
-  "trying": "High-throughput peptide screens often report that pairs of positions cooperate inside an enzyme's active site. But detection floors and saturation curve the readout, and fitting straight-line models to curved data invents fake pair effects. We fit the assay's curve and a simple position-by-position score together, on families of peptides kept apart, and only then test for real pair effects.",
-  "impact": "Protein engineers and drug designers screening tens of thousands of peptides could tell real cooperative effects from assay artefacts before chasing them in the lab. On a 41,550-peptide protease screen, modelling the curve made most apparent pair effects in one enzyme vanish, while a smaller, real difference between two related enzymes survived.",
-  "big_picture": "Much of the bewildering complexity in high-throughput biology may come from how measurements bend simple additive rules, not from the biology itself. Treating complexity as guilty until proven innocent lets scientists trust the simple rules that dominate. It also helps them focus experiments on the genuine molecular cooperation that is left, across proteases, kinases and binding proteins.",
+  "stage": "Draft in editorial review after adding an external test; reference checks next",
+  "trying": "High-throughput peptide screens often report pairwise interactions between positions in an enzyme's active site. However, detection floors and saturation curve the assay readout, and fitting linear models to curved data creates spurious interactions. We jointly fit the assay's response curve and an additive position-by-position model, holding out separate peptide families, before testing for genuine pairwise effects.",
+  "impact": "Protein engineers and drug designers screening large peptide libraries could distinguish genuine epistasis from assay artefacts before following them up experimentally. On a 41,550-peptide protease screen, accounting for the assay curve eliminated most apparent pairwise effects in one enzyme, while a smaller, genuine difference between two related enzymes remained.",
+  "big_picture": "Much of the apparent complexity in high-throughput biology may stem from nonlinear measurement scales rather than the underlying biochemistry. Modelling the measurement curve first makes it easier to rely on the simple additive rules that explain most of the data, and to focus follow-up experiments on the smaller set of genuine interactions across proteases, kinases, and binding proteins.",
   "process": {
     "nodes": [
       { "id": "data", "label": "Peptide screens", "sub": "protease + kinase", "kind": "data" },

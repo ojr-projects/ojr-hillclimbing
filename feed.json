@@ -4,7 +4,7 @@
   {
    "slug": "eccdna",
    "status": "ongoing",
-   "title": "Reading DNA repair history one broken-and-rejoined junction at a time",
+   "title": "Reading DNA repair history at individual chromosome junctions",
    "repo": "eccdna_investigation",
    "date": "2026-12-10",
    "tags": [
@@ -13,10 +13,10 @@
     "ecdna",
     "polq"
    ],
-   "stage": "Full draft written and sense-checked; editorial and figure review under way",
-   "trying": "Every place where a broken chromosome was stitched back together keeps a small sequence scar that hints at which repair enzyme did the work. We score each junction on its own, with calibrated odds for each repair pathway and an explicit 'repeat artefact' bin, instead of summarising a whole tumour with one signature. We also ask how cancer's circular amplified DNA gets sealed shut.",
-   "impact": "A per-junction readout of **Polθ** (POLQ) activity could help pick patients for Polθ inhibitors now in clinical trials, including tumours that look repair-proficient on standard tests. In cell lines it separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes it so far matches, but does not beat, the existing ID6 indel signature.",
-   "big_picture": "Cancer genomes are full of rearrangements, and how they were repaired shapes both how tumours evolve and which drugs might work. In 439 untouched metastatic patients, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests amplified cancer DNA copies itself in from distant parts of the amplicon as it is rebuilt, though the exact mechanism is still open.",
+   "stage": "Full draft written; editorial and figure review underway",
+   "trying": "When a broken chromosome is rejoined, the junction retains a short sequence scar that points to the repair enzyme involved. Rather than summarising a whole tumour with a single signature, we score each junction individually, giving calibrated probabilities for each repair pathway plus a separate category for repeat artefacts. We also examine how circular amplified DNA in tumours is joined together.",
+   "impact": "A per-junction readout of **Polθ** (POLQ) activity could help select patients for Polθ inhibitors currently in clinical trials, including tumours that appear repair-proficient on standard tests. In cell lines, the model separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes, it currently matches the existing ID6 indel signature without improving on it.",
+   "big_picture": "Cancer genomes accumulate extensive rearrangements, and the pathways used to repair them influence both tumour evolution and drug sensitivity. Across 439 held-out metastatic tumours, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests that amplified DNA often incorporates sequence copied from distant parts of the same amplicon during reassembly, though the exact mechanism remains unclear.",
    "process": {
     "nodes": [
      {
@@ -90,7 +90,7 @@
   {
    "slug": "monopep",
    "status": "ongoing",
-   "title": "Is enzyme specificity really complex, or is the assay bending the numbers?",
+   "title": "Separating true enzyme epistasis from nonlinear assay readouts",
    "repo": "MonoPep",
    "date": "2026-12-10",
    "tags": [
@@ -99,10 +99,10 @@
     "statistics",
     "enzymes"
    ],
-   "stage": "Draft in editorial review, with a new external test added; reference checks next",
-   "trying": "High-throughput peptide screens often report that pairs of positions cooperate inside an enzyme's active site. But detection floors and saturation curve the readout, and fitting straight-line models to curved data invents fake pair effects. We fit the assay's curve and a simple position-by-position score together, on families of peptides kept apart, and only then test for real pair effects.",
-   "impact": "Protein engineers and drug designers screening tens of thousands of peptides could tell real cooperative effects from assay artefacts before chasing them in the lab. On a 41,550-peptide protease screen, modelling the curve made most apparent pair effects in one enzyme vanish, while a smaller, real difference between two related enzymes survived.",
-   "big_picture": "Much of the bewildering complexity in high-throughput biology may come from how measurements bend simple additive rules, not from the biology itself. Treating complexity as guilty until proven innocent lets scientists trust the simple rules that dominate. It also helps them focus experiments on the genuine molecular cooperation that is left, across proteases, kinases and binding proteins.",
+   "stage": "Draft in editorial review after adding an external test; reference checks next",
+   "trying": "High-throughput peptide screens often report pairwise interactions between positions in an enzyme's active site. However, detection floors and saturation curve the assay readout, and fitting linear models to curved data creates spurious interactions. We jointly fit the assay's response curve and an additive position-by-position model, holding out separate peptide families, before testing for genuine pairwise effects.",
+   "impact": "Protein engineers and drug designers screening large peptide libraries could distinguish genuine epistasis from assay artefacts before following them up experimentally. On a 41,550-peptide protease screen, accounting for the assay curve eliminated most apparent pairwise effects in one enzyme, while a smaller, genuine difference between two related enzymes remained.",
+   "big_picture": "Much of the apparent complexity in high-throughput biology may stem from nonlinear measurement scales rather than the underlying biochemistry. Modelling the measurement curve first makes it easier to rely on the simple additive rules that explain most of the data, and to focus follow-up experiments on the smaller set of genuine interactions across proteases, kinases, and binding proteins.",
    "process": {
     "nodes": [
      {
@@ -176,7 +176,7 @@
   {
    "slug": "multicollis-07-twinpeaks",
    "status": "failure",
-   "title": "Low-rank maps of protein mutation landscapes lost to existing methods",
+   "title": "Low-rank models of protein mutation landscapes",
    "repo": "Multicollis-maximalis · track 07",
    "date": "2026-12-10",
    "tags": [
@@ -185,8 +185,8 @@
     "epistasis"
    ],
    "verdict": "dropped",
-   "tried": "We built monotone rank-2 models of combinatorial mutation landscapes to separate real epistasis from nonlinear scale effects, tested on influenza antibody and other protein datasets, then in a final head-to-head against published methods.",
-   "why_failed": "Existing methods already matched or beat it: a published Gaussian-process model won on 10 of 10 and 9 of 10 test folds, and the new approach won only 1 of 7 extrapolation tasks. Its epistasis test also raised 51 false positives under asymmetric censoring.",
+   "tried": "We built monotone rank-2 models of combinatorial mutation landscapes to separate genuine epistasis from nonlinear scale effects. We evaluated them on influenza antibody and other protein datasets, then compared them head-to-head against published methods.",
+   "why_failed": "Existing methods consistently matched or outperformed ours. A published Gaussian-process model won on 10 of 10 and 9 of 10 test folds, while our model won only 1 of 7 extrapolation tasks. Its epistasis test also produced 51 false positives under asymmetric censoring.",
    "process": {
     "nodes": [
      {
@@ -257,7 +257,7 @@
   {
    "slug": "ribotriad",
    "status": "ongoing",
-   "title": "Which three-amino-acid stretches make ribosomes stall?",
+   "title": "Mapping three-amino-acid motifs that make ribosomes stall",
    "repo": "RiboTriad",
    "date": "2026-12-10",
    "tags": [
@@ -266,10 +266,10 @@
     "yeast",
     "interpretable models"
    ],
-   "stage": "Manuscript typeset; awaiting final author read and sign-off before release",
-   "trying": "Ribosomes slow down on certain peptide sequences, and the helper protein eIF5A rescues some of these stalls. We build a transparent, layered model (single codons, then amino-acid pairs, then pairs of three-residue stretches) to show that three-residue effects are real and carry over to unseen yeast gene families, not artefacts of abundance, batch or related genes.",
-   "impact": "Researchers studying translation, and people designing genes for protein production, would get a readable list of tripeptide motifs that slow ribosomes when eIF5A is missing. The model passed all 30 pre-registered checks on held-out genes, and three-residue effects stayed below zero on every negative control. A neural network still predicts better overall, so this is an interpretable map, not the most accurate predictor.",
-   "big_picture": "How fast a ribosome reads each stretch of a gene affects protein folding, yield and quality control, and eIF5A is linked to ageing, cancer and rare disease. Showing that short sequence motifs, beyond single codons and pairs, shape stalling in a way that carries across genes gives a firmer footing for reading translation speed from sequence.",
+   "stage": "Manuscript typeset; awaiting final author read and sign-off",
+   "trying": "Ribosomes slow down on certain peptide sequences, and the translation factor eIF5A helps resolve some of these stalls. We built a layered, interpretable model — adding single codons, then amino-acid pairs, then three-residue motifs — to test whether tripeptide effects generalise to unseen yeast gene families rather than reflecting expression levels, batch effects, or sequence homology.",
+   "impact": "Translation biologists and researchers designing genes for protein expression get a clear list of tripeptide motifs that stall ribosomes when eIF5A is depleted. The model passed all 30 pre-registered checks on held-out genes, and tripeptide effects stayed below zero on every negative control. A neural network still achieves higher overall accuracy, so this serves as an interpretable catalogue rather than the strongest black-box predictor.",
+   "big_picture": "Local translation speed affects protein folding, yield, and quality control, and eIF5A is implicated in ageing, cancer, and rare disease. Showing that tripeptide motifs influence stalling consistently across unrelated genes makes it easier to predict and understand translation kinetics directly from sequence.",
    "process": {
     "nodes": [
      {
@@ -356,7 +356,7 @@
   {
    "slug": "weft-phase",
    "status": "ongoing",
-   "title": "Seeing which way DNA faces on the nucleosome, with no nucleosome map",
+   "title": "Inferring nucleosome DNA orientation without a nucleosome map",
    "repo": "weft-phase",
    "date": "2026-12-10",
    "tags": [
@@ -365,10 +365,10 @@
     "cfdna",
     "mutagenesis"
    ],
-   "stage": "Main figures built after the pivot to pooled analysis; full manuscript draft next",
-   "trying": "DNA wrapped on a nucleosome turns its minor groove in and out every ~10.3 bp, and this shapes where mutations, viral insertions, UV damage and plasma DNA cuts land. We detect that rhythm and its orientation from thousands of pooled events, using a template learned once from mouse cells. An early attempt to call it at single sites was dropped after failing its pre-set test.",
-   "impact": "Researchers with only a list of events (tumour mutations, viral integration sites, DNA damage, cell-free DNA fragment ends) could measure nucleosome geometry without a matched map for that tissue. This includes the germline and blood plasma, where such maps are hard to get. It also flags silent 1-bp shifts in public nucleosome maps. It ships as an installable command-line tool.",
-   "big_picture": "A single frozen mouse template correctly predicted in-versus-out orientation in all **10 of 10** held-out human test sets, with paired naked-DNA controls showing that the virus and UV signals come from chromatin. This suggests nucleosome geometry is a shared physical rule behind many kinds of DNA events, readable from sequence alone.",
+   "stage": "Main figures finished after switching to pooled analysis; manuscript draft next",
+   "trying": "DNA wrapped around a nucleosome rotates its minor groove inward and outward every ~10.3 bp, which biases where mutations, viral insertions, UV damage, and plasma DNA breaks occur. We measure this periodicity and its orientation across thousands of pooled events using a single template learned from mouse cells. An earlier attempt to call orientation at individual sites failed its pre-set check and was dropped.",
+   "impact": "Researchers with only event coordinates (tumour mutations, viral integration sites, DNA damage, or cell-free DNA ends) can measure nucleosome geometry without a matched nucleosome map for that tissue, including in the germline and blood plasma where maps are hard to obtain. The method also catches silent 1-bp coordinate shifts in public nucleosome maps, and is packaged as an installable command-line tool.",
+   "big_picture": "One fixed mouse template predicted inward-versus-outward orientation correctly in all **10 of 10** held-out human test sets, and paired naked-DNA controls confirmed that the viral and UV patterns depend on chromatin. This indicates that nucleosome geometry imposes a consistent physical constraint across many types of DNA damage and cleavage, detectable from sequence alone.",
    "process": {
     "nodes": [
      {
@@ -452,7 +452,7 @@
   {
    "slug": "weft-qec",
    "status": "ongoing",
-   "title": "Finding hidden multi-qubit error patterns in a quantum computer's error logs",
+   "title": "Detecting multi-qubit correlated errors in quantum error-correction logs",
    "repo": "weft-qec",
    "date": "2026-12-10",
    "tags": [
@@ -460,10 +460,10 @@
     "statistics",
     "hardware diagnostics"
    ],
-   "stage": "Held-out tests passed on one Google chip; manuscript writing about to begin",
-   "trying": "Quantum error correction produces streams of 'syndrome' flags. Standard statistics invent fake three-way error links whenever simpler error rates are slightly off, or when cosmic-ray bursts hit the chip. We move to a parity-based view where true three- and four-body error events stand alone, and use burst-aware tests that avoid conditioning on the very signal being tested.",
-   "impact": "Hardware teams could audit a chip for correlated faults that their error model leaves out, such as forbidden multi-qubit links and persistent hotspots, and feed them back into decoders. On Google surface-code data the test stayed calibrated, with 0 of 2,000 false hits on clean runs, and the top suspect error links recurred in all 10 held-out runs.",
-   "big_picture": "Quantum error correction only works if errors behave the way the decoder assumes. A trustworthy way to spot correlated, many-body errors in real hardware data helps check that assumption as devices scale. It borrows the same interaction-testing ideas used elsewhere in this program for DNA sequence. So far it has been tested on a single device and dataset.",
+   "stage": "Held-out tests passed on one Google processor; manuscript draft starting",
+   "trying": "Quantum error correction generates streams of syndrome flags. Standard statistical tests produce spurious three-way correlations whenever simpler error rates are slightly misestimated or when cosmic-ray bursts hit the chip. We work in a parity-based representation that isolates genuine three- and four-body error events, paired with burst-aware tests that avoid conditioning on the signal under test.",
+   "impact": "Hardware teams can audit processors for correlated faults missing from their error models, such as unexpected multi-qubit couplings and persistent hotspots, and feed those findings back into decoders. On Google surface-code data, the test stayed well calibrated (0 of 2,000 false positives on clean runs), and the top suspect error links recurred across all 10 held-out runs.",
+   "big_picture": "Quantum error correction relies on hardware errors behaving as the decoder assumes. A reliable test for correlated, multi-qubit faults lets teams check that assumption directly as devices scale. The method adapts the same interaction-testing framework used in our DNA sequence projects, though so far it has only been tested on one device and dataset.",
    "process": {
     "nodes": [
      {
@@ -564,7 +564,7 @@
   {
    "slug": "weft-repair",
    "status": "ongoing",
-   "title": "Hidden long-range sequence rules around cancer mutations, split by DNA symmetry",
+   "title": "Long-range sequence context around cancer mutations, split by DNA symmetry",
    "repo": "weft-repair",
    "date": "2026-12-10",
    "tags": [
@@ -573,10 +573,10 @@
     "cancer genomics",
     "dna repair"
    ],
-   "stage": "Draft through editorial review; reference checks and typesetting next",
-   "trying": "Standard mutation signatures look only at the bases right next to a mutation. We pair a fast scanner for interactions between more distant flanking bases with an exact split into strand-symmetric effects (DNA shape and stiffness) and strand-asymmetric ones (enzymes acting on one strand). The goal is to tell apart mechanisms that ordinary signatures blur together.",
-   "impact": "Cancer genomics groups could classify tumours by mutational process more sharply. Frozen strand-asymmetric templates told unseen tumours apart with AUC 0.83–0.96, against near-chance for standard flanking models. The same signal separates APOBEC mutation types that end as C>G from those ending as C>A or C>T, which points to how each lesion is copied past.",
-   "big_picture": "APOBEC enzymes are among the commonest drivers of mutation in human cancer. Early results suggest their downstream sequence fingerprint also appears in normal tissue and carries over to a yeast mutant. If confirmed, this ties a pattern seen in tumour genomes to a specific repair step, and offers a general way to read mechanism from sequence context.",
+   "stage": "Draft past editorial review; reference checks and typesetting next",
+   "trying": "Standard mutational signatures only consider bases immediately adjacent to a mutation. We combine a fast scan for interactions between more distant flanking bases with an exact decomposition into strand-symmetric effects (DNA shape and stiffness) and strand-asymmetric effects (enzymes acting on a single strand). This lets us separate mechanisms that conventional signatures conflate.",
+   "impact": "Cancer genomics groups could classify tumours by mutational process more accurately. Fixed strand-asymmetric templates separated unseen tumours with AUCs of 0.83–0.96, compared with near-chance performance from standard flanking models. The same signal distinguishes APOBEC lesions that resolve as C>G from those ending as C>A or C>T, pointing to differences in how each lesion is bypassed.",
+   "big_picture": "APOBEC enzymes are among the most common sources of mutation in human cancer. Preliminary results suggest their downstream sequence signature also appears in normal tissue and in a yeast mutant. If confirmed, this links a pattern observed in tumour genomes to a specific repair step and provides a general way to infer mechanism from extended sequence context.",
    "process": {
     "nodes": [
      {
@@ -650,7 +650,7 @@
    "slug": "demo-weft-repair",
    "status": "success",
    "demo": true,
-   "title": "Mutations remember sequence up to 15 bases away, and DNA's two strands tell different stories",
+   "title": "Cancer mutations reflect sequence 15 bases away, split by DNA strand",
    "repo": "weft-repair",
    "date": "2026-12-08",
    "tags": [
@@ -662,12 +662,12 @@
     {
      "src": "cards/demo-weft-repair/fig1b.png",
      "alt": "Arc diagram of 244 confirmed pairwise sequence interactions within ±15 bp of a mutated cytosine, APOBEC arcs above the axis and all other signatures below",
-     "caption": "Every confirmed long-range interaction around a mutated C. Arcs join the two flanking bases that act together. Pink and green: APOBEC; grey: everything else. Shaded: what standard ±2 and ±4 bp models can see."
+     "caption": "Confirmed long-range interactions around a mutated cytosine, with arcs linking pairs of interacting flanking bases. Pink and green show APOBEC; grey shows other signatures; shading marks the ±2 and ±4 bp windows used by standard models."
     }
    ],
-   "did": "We scanned every pair of bases within ±15 bp of millions of tumour mutations and found 244 interactions that replicate in unseen donors. Nearly all lie outside the ±2 bp window that standard mutation models look at. A symmetry split of these interactions separates **duplex DNA physics** (upstream, same on both strands) from **the cell's repair choice** (downstream, strand-specific). The split holds in pre-registered tests across tumours, germline genomes, normal tissue and yeast knockouts.",
-   "impact": "Mutation-rate models and signature tools can add a small number of long-range, interpretable terms. That sharpens tumour-etiology calls (unseen tumours classified at AUC 0.83–0.96) and the background rates used to find cancer driver genes.",
-   "big_picture": "Mutational signatures are fossil records of what damaged a genome. Here they read like a two-step story: an enzyme picks its target by DNA shape, then repair decides the outcome. That turns a catalogue of patterns into testable mechanism.",
+   "did": "We scanned every pair of bases within ±15 bp of millions of tumour mutations and found 244 interactions that replicate in unseen donors, nearly all outside the ±2 bp window used by standard models. Decomposing these interactions by strand symmetry separates **duplex DNA physics** (upstream, identical on both strands) from **cellular repair choice** (downstream, strand-specific). This split holds in pre-registered tests across tumours, germline genomes, normal tissue, and yeast knockouts.",
+   "impact": "Mutation-rate models and signature tools can incorporate a small set of interpretable long-range terms, improving tumour-aetiology classification (AUC 0.83–0.96 on unseen tumours) and refining the background rate estimates used to identify cancer driver genes.",
+   "big_picture": "Mutational signatures record the history of DNA damage in a genome. Separating strand-symmetric from strand-asymmetric effects splits that record into two stages: target selection driven by DNA shape, followed by the repair pathway that determines the final base change.",
    "doi": "10.0000/demo.placeholder",
    "process": {
     "nodes": [
@@ -755,7 +755,7 @@
   {
    "slug": "chromatin-repair",
    "status": "failure",
-   "title": "Do nucleosomes leave a 10-bp rhythm in where DNA repair goes wrong? No",
+   "title": "Testing for a 10-bp nucleosome rhythm in DNA repair errors",
    "repo": "chromatin-repair",
    "date": "2026-12-06",
    "tags": [
@@ -764,8 +764,8 @@
     "cancer genomics"
    ],
    "verdict": "killed",
-   "tried": "We looked for a roughly 10.3-bp nucleosome rhythm in the position of repair-pathway mutations and breakpoints. The contrasts compared end-joining pathways, circular versus linear amplicons, and two APOBEC mutation types across cancer donors.",
-   "why_failed": "No contrast cleared the pre-set bar (a donor-replicated rhythm at p ≤ 0.01 with a 3-fold effect) once local sequence, recurrent breakpoints and donor clustering were controlled. The best signal only reached p ≈ 0.06, too weak to justify a full climb.",
+   "tried": "We searched for a ~10.3-bp nucleosome periodicity in the positions of DNA repair mutations and breakpoints across cancer genomes, comparing end-joining pathways, circular versus linear amplicons, and two APOBEC mutation classes.",
+   "why_failed": "Once we controlled for local sequence, recurrent breakpoints, and donor clustering, none of the comparisons met our pre-set threshold (a donor-replicated periodicity at p ≤ 0.01 with a 3-fold effect). The strongest signal reached only p ≈ 0.06, so we stopped early.",
    "process": {
     "nodes": [
      {
@@ -799,8 +799,8 @@
      },
      {
       "id": "stop",
-      "label": "Killed at first gate",
-      "sub": "$0 spent",
+      "label": "Stopped early",
+      "sub": "first check failed",
       "kind": "stop"
      }
     ],
@@ -839,7 +839,7 @@
   {
    "slug": "multicollis-01-nhanes-extremal",
    "status": "failure",
-   "title": "Do extreme blood-test values cascade across organs and predict death? Not in NHANES",
+   "title": "Extreme blood-biomarker cascades and 5-year mortality in NHANES",
    "repo": "Multicollis-maximalis · track 01",
    "date": "2026-12-06",
    "tags": [
@@ -848,8 +848,8 @@
     "mortality"
    ],
    "verdict": "dropped",
-   "tried": "We fitted extreme-value graph models to 27 routine blood biomarkers from 18,365 US adults, looking for tail failures that spread across organs. We then asked whether a cascade score improves 5-year mortality prediction.",
-   "why_failed": "The biomarkers' joint tails were nearly Gaussian, and none of 298 organ pairs passed the strict replicated test. The cascade score added nothing over a standard age, sex and clinical baseline (C-index +0.0001), and even a flexible machine-learning model found no extra signal.",
+   "tried": "We fitted extreme-value graphical models to 27 routine blood biomarkers from 18,365 US adults to look for extreme abnormalities that co-occur across organs, then tested whether a resulting cascade score improves 5-year mortality prediction.",
+   "why_failed": "The joint tails of the biomarkers were nearly Gaussian, and none of the 298 organ pairs replicated under our strict threshold. The cascade score added nothing to a standard age, sex, and clinical baseline (C-index +0.0001), and a flexible machine-learning check found no hidden signal either.",
    "process": {
     "nodes": [
      {
@@ -884,7 +884,7 @@
      {
       "id": "stop",
       "label": "Dropped",
-      "sub": "vaults never opened",
+      "sub": "held-out data unused",
       "kind": "stop"
      }
     ],
@@ -915,7 +915,7 @@
   {
    "slug": "weft-hillclimb-07-radon",
    "status": "failure",
-   "title": "Finding RNA stems that standard folding software misses: every candidate failed",
+   "title": "Finding non-canonical RNA stems missed by standard folding tools",
    "repo": "weft-hillclimb · track 07",
    "date": "2026-12-05",
    "tags": [
@@ -924,8 +924,8 @@
     "pseudoknots"
    ],
    "verdict": "dropped",
-   "tried": "We built a method to find non-canonical RNA stems and pseudoknots that standard folding software is blind to, and tested it on bacterial terminators, a deletion of the NusA protein, and viral frameshift pseudoknots.",
-   "why_failed": "Every target the method claimed was actually found by simpler tools: a 6-letter motif search beat it on the terminator tetraloops (p = 2.7e-9), and folding energy alone matched it. The pseudoknot and NusA tests were clean negatives, and the strand-asymmetry signal vanished with a small parameter change.",
+   "tried": "We built an alignment-free method to detect non-canonical RNA stems and pseudoknots missed by standard folding software, and tested it on bacterial terminators, a NusA deletion dataset, and viral frameshift pseudoknots.",
+   "why_failed": "Simpler tools already accounted for every candidate it flagged: a 6-letter motif search beat it on terminator tetraloops (p = 2.7e-9), and standard folding energy matched it. Both the pseudoknot and NusA tests came back negative, and the strand-asymmetry signal disappeared under a small parameter change.",
    "process": {
     "nodes": [
      {
@@ -966,7 +966,7 @@
      {
       "id": "stop",
       "label": "Dropped",
-      "sub": "vaults never opened",
+      "sub": "held-out data unused",
       "kind": "stop"
      }
     ],
@@ -1013,7 +1013,7 @@
   {
    "slug": "weft-audit",
    "status": "failure",
-   "title": "Can a residual scan find blind spots in modern DNA and RNA models? Mostly no",
+   "title": "Scanning deep DNA and RNA models for missed short-range sequence patterns",
    "repo": "weft-audit",
    "date": "2026-12-04",
    "tags": [
@@ -1022,8 +1022,8 @@
     "regulatory dna"
    ],
    "verdict": "killed",
-   "tried": "We built a calibrated scanner that looks for leftover short-range sequence patterns that deep DNA and RNA models miss, then ran it on splicing, germline mutation and promoter models. The statistical machinery itself passed every calibration check.",
-   "why_failed": "Only 1 of 3 target areas showed a gap, and that one was a lab artefact: it came from synthetic plasmid junctions and did not transfer to real human promoters (r = −0.06). Models trained on large real datasets already absorb this local syntax, so the niche was too narrow to build on.",
+   "tried": "We built a calibrated residual scanner to find short-range sequence patterns missed by deep DNA and RNA models, and ran it on splicing, germline mutation, and promoter models. The statistical test itself passed all calibration checks.",
+   "why_failed": "Only one of the three domains showed any leftover signal, and it turned out to be an experimental artefact from synthetic plasmid junctions that did not transfer to native human promoters (r = −0.06). Models trained on large real datasets already capture this local syntax, leaving no practical gap to exploit.",
    "process": {
     "nodes": [
      {
@@ -1117,7 +1117,7 @@
   {
    "slug": "weft-epidemiology",
    "status": "failure",
-   "title": "Epistasis in drug resistance: the statistics broke before the biology could be tested",
+   "title": "Testing for epistatic drug-resistance mutations in bacterial genomes",
    "repo": "weft-epidemiology",
    "date": "2026-12-02",
    "tags": [
@@ -1126,8 +1126,8 @@
     "bacterial genomics"
    ],
    "verdict": "killed",
-   "tried": "We tried to detect interacting resistance mutations in tuberculosis, gonorrhoea and pneumococcus using a mixed model that corrects for relatedness between isolates, starting with calibration checks on null data.",
-   "why_failed": "The method gave far too many false positives on null data (family-wise error 0.54 against a 0.065 target), and a key safety check did not behave as designed. Separately, most planned datasets lacked enough variation or power, including all three control cases, so the test could not be run.",
+   "tried": "We set out to detect interacting drug-resistance mutations in tuberculosis, gonorrhoea, and pneumococcus using a mixed model that corrects for isolate relatedness, beginning with calibration checks on null data.",
+   "why_failed": "The model produced far too many false positives under the null (family-wise error 0.54 against a 0.065 target), and a key calibration check failed. At the same time, most of the planned datasets lacked sufficient genetic variation or statistical power, including all three control cases, so we stopped before running any discovery tests.",
    "process": {
     "nodes": [
      {
@@ -1200,7 +1200,7 @@
   {
    "slug": "weft-microbe",
    "status": "failure",
-   "title": "Bacterial DNA methylation and RNA terminator structure: gains were artefacts or too narrow",
+   "title": "Sequence context in bacterial DNA methylation and RNA terminators",
    "repo": "weft-microbe",
    "date": "2026-12-02",
    "tags": [
@@ -1209,8 +1209,8 @@
     "rna structure"
    ],
    "verdict": "killed",
-   "tried": "We looked for sequence-context effects in two places: bacterial DNA methylation read by nanopore sequencing, and the shape of RNA 3' ends and terminator hairpins. The RNA tests ran in E. coli and were then tried on B. subtilis.",
-   "why_failed": "The RNA hairpin signals did not replicate (p = 0.09 in E. coli, and a negative gain when carried over to B. subtilis), and methylation effects stayed inside the motif, not in the flanks. The one apparent win was mostly a G-content drift in the sequencer, too narrow to justify a full tool.",
+   "tried": "We tested for extended sequence-context effects in two bacterial settings: nanopore calls of DNA methylation, and the structure of RNA 3' ends and terminator hairpins in E. coli with a follow-up check in B. subtilis.",
+   "why_failed": "The RNA hairpin signals did not hold up (p = 0.09 in E. coli, and a negative gain on B. subtilis), and the methylation effects were confined to the core motif rather than the flanking sequence. The one apparent basecaller improvement was mostly a G-content scaling drift in the sequencer, leaving nothing broad enough to build a tool around.",
    "process": {
     "nodes": [
      {
@@ -1295,7 +1295,7 @@
   {
    "slug": "weft-chimera",
    "status": "failure",
-   "title": "Hunting hairpin and cruciform DNA signatures in cancer repair junctions: nothing held up",
+   "title": "Searching for hairpin and cruciform DNA signatures at cancer repair junctions",
    "repo": "weft-chimera",
    "date": "2026-12-01",
    "tags": [
@@ -1304,8 +1304,8 @@
     "cancer genomics"
    ],
    "verdict": "killed",
-   "tried": "We tested whether sequence pairs at repair junctions carry the signature of hairpin or cruciform DNA, using break-mapping data, tumour genomes with repair-deficient versus proficient donors, and extrachromosomal circle datasets.",
-   "why_failed": "The one apparent hit in break-mapping data was a repeat artefact: the flagged regions overlapped simple repeats up to 83% of the time, and a trivial 3-mer score separated them (AUROC up to 0.97). The tumour and circle comparisons found no significant pairs at all.",
+   "tried": "We tested whether sequence pairs around repair junctions show signatures of hairpin or cruciform DNA, using break-mapping data, repair-deficient versus repair-proficient tumour genomes, and extrachromosomal DNA circle datasets.",
+   "why_failed": "The only apparent hit in the break-mapping data turned out to be a repeat artefact: flagged regions overlapped simple repeats up to 83% of the time and were easily separated by a basic 3-mer score (AUROC up to 0.97). The tumour and circle comparisons yielded no significant pairs.",
    "process": {
     "nodes": [
      {

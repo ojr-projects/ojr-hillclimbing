@@ -1,14 +1,14 @@
 {
   "slug": "ribotriad",
   "status": "ongoing",
-  "title": "Which three-amino-acid stretches make ribosomes stall?",
+  "title": "Mapping three-amino-acid motifs that make ribosomes stall",
   "repo": "RiboTriad",
   "date": "2026-12-10",
   "tags": ["translation", "ribosome profiling", "yeast", "interpretable models"],
-  "stage": "Manuscript typeset; awaiting final author read and sign-off before release",
-  "trying": "Ribosomes slow down on certain peptide sequences, and the helper protein eIF5A rescues some of these stalls. We build a transparent, layered model (single codons, then amino-acid pairs, then pairs of three-residue stretches) to show that three-residue effects are real and carry over to unseen yeast gene families, not artefacts of abundance, batch or related genes.",
-  "impact": "Researchers studying translation, and people designing genes for protein production, would get a readable list of tripeptide motifs that slow ribosomes when eIF5A is missing. The model passed all 30 pre-registered checks on held-out genes, and three-residue effects stayed below zero on every negative control. A neural network still predicts better overall, so this is an interpretable map, not the most accurate predictor.",
-  "big_picture": "How fast a ribosome reads each stretch of a gene affects protein folding, yield and quality control, and eIF5A is linked to ageing, cancer and rare disease. Showing that short sequence motifs, beyond single codons and pairs, shape stalling in a way that carries across genes gives a firmer footing for reading translation speed from sequence.",
+  "stage": "Manuscript typeset; awaiting final author read and sign-off",
+  "trying": "Ribosomes slow down on certain peptide sequences, and the translation factor eIF5A helps resolve some of these stalls. We built a layered, interpretable model — adding single codons, then amino-acid pairs, then three-residue motifs — to test whether tripeptide effects generalise to unseen yeast gene families rather than reflecting expression levels, batch effects, or sequence homology.",
+  "impact": "Translation biologists and researchers designing genes for protein expression get a clear list of tripeptide motifs that stall ribosomes when eIF5A is depleted. The model passed all 30 pre-registered checks on held-out genes, and tripeptide effects stayed below zero on every negative control. A neural network still achieves higher overall accuracy, so this serves as an interpretable catalogue rather than the strongest black-box predictor.",
+  "big_picture": "Local translation speed affects protein folding, yield, and quality control, and eIF5A is implicated in ageing, cancer, and rare disease. Showing that tripeptide motifs influence stalling consistently across unrelated genes makes it easier to predict and understand translation kinetics directly from sequence.",
   "process": {
     "nodes": [
       { "id": "data", "label": "Yeast Ribo-seq", "sub": "eIF5A depletion vs WT", "kind": "data" },

@@ -1,14 +1,14 @@
 {
   "slug": "eccdna",
   "status": "ongoing",
-  "title": "Reading DNA repair history one broken-and-rejoined junction at a time",
+  "title": "Reading DNA repair history at individual chromosome junctions",
   "repo": "eccdna_investigation",
   "date": "2026-12-10",
   "tags": ["dna repair", "cancer genomics", "ecdna", "polq"],
-  "stage": "Full draft written and sense-checked; editorial and figure review under way",
-  "trying": "Every place where a broken chromosome was stitched back together keeps a small sequence scar that hints at which repair enzyme did the work. We score each junction on its own, with calibrated odds for each repair pathway and an explicit 'repeat artefact' bin, instead of summarising a whole tumour with one signature. We also ask how cancer's circular amplified DNA gets sealed shut.",
-  "impact": "A per-junction readout of **Polθ** (POLQ) activity could help pick patients for Polθ inhibitors now in clinical trials, including tumours that look repair-proficient on standard tests. In cell lines it separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes it so far matches, but does not beat, the existing ID6 indel signature.",
-  "big_picture": "Cancer genomes are full of rearrangements, and how they were repaired shapes both how tumours evolve and which drugs might work. In 439 untouched metastatic patients, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests amplified cancer DNA copies itself in from distant parts of the amplicon as it is rebuilt, though the exact mechanism is still open.",
+  "stage": "Full draft written; editorial and figure review underway",
+  "trying": "When a broken chromosome is rejoined, the junction retains a short sequence scar that points to the repair enzyme involved. Rather than summarising a whole tumour with a single signature, we score each junction individually, giving calibrated probabilities for each repair pathway plus a separate category for repeat artefacts. We also examine how circular amplified DNA in tumours is joined together.",
+  "impact": "A per-junction readout of **Polθ** (POLQ) activity could help select patients for Polθ inhibitors currently in clinical trials, including tumours that appear repair-proficient on standard tests. In cell lines, the model separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes, it currently matches the existing ID6 indel signature without improving on it.",
+  "big_picture": "Cancer genomes accumulate extensive rearrangements, and the pathways used to repair them influence both tumour evolution and drug sensitivity. Across 439 held-out metastatic tumours, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests that amplified DNA often incorporates sequence copied from distant parts of the same amplicon during reassembly, though the exact mechanism remains unclear.",
   "process": {
     "nodes": [
       { "id": "data", "label": "Repair junctions", "sub": "cell lines + tumours", "kind": "data" },

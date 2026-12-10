@@ -1,7 +1,7 @@
 {
   "slug": "weft-epidemiology",
   "status": "failure",
-  "title": "Epistasis in drug resistance: the statistics broke before the biology could be tested",
+  "title": "Testing for epistatic drug-resistance mutations in bacterial genomes",
   "repo": "weft-epidemiology",
   "date": "2026-12-02",
   "tags": [
@@ -10,8 +10,8 @@
     "bacterial genomics"
   ],
   "verdict": "killed",
-  "tried": "We tried to detect interacting resistance mutations in tuberculosis, gonorrhoea and pneumococcus using a mixed model that corrects for relatedness between isolates, starting with calibration checks on null data.",
-  "why_failed": "The method gave far too many false positives on null data (family-wise error 0.54 against a 0.065 target), and a key safety check did not behave as designed. Separately, most planned datasets lacked enough variation or power, including all three control cases, so the test could not be run.",
+  "tried": "We set out to detect interacting drug-resistance mutations in tuberculosis, gonorrhoea, and pneumococcus using a mixed model that corrects for isolate relatedness, beginning with calibration checks on null data.",
+  "why_failed": "The model produced far too many false positives under the null (family-wise error 0.54 against a 0.065 target), and a key calibration check failed. At the same time, most of the planned datasets lacked sufficient genetic variation or statistical power, including all three control cases, so we stopped before running any discovery tests.",
   "process": {
     "nodes": [
       {

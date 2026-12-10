@@ -1,14 +1,14 @@
 {
   "slug": "weft-phase",
   "status": "ongoing",
-  "title": "Seeing which way DNA faces on the nucleosome, with no nucleosome map",
+  "title": "Inferring nucleosome DNA orientation without a nucleosome map",
   "repo": "weft-phase",
   "date": "2026-12-10",
   "tags": ["chromatin", "nucleosomes", "cfdna", "mutagenesis"],
-  "stage": "Main figures built after the pivot to pooled analysis; full manuscript draft next",
-  "trying": "DNA wrapped on a nucleosome turns its minor groove in and out every ~10.3 bp, and this shapes where mutations, viral insertions, UV damage and plasma DNA cuts land. We detect that rhythm and its orientation from thousands of pooled events, using a template learned once from mouse cells. An early attempt to call it at single sites was dropped after failing its pre-set test.",
-  "impact": "Researchers with only a list of events (tumour mutations, viral integration sites, DNA damage, cell-free DNA fragment ends) could measure nucleosome geometry without a matched map for that tissue. This includes the germline and blood plasma, where such maps are hard to get. It also flags silent 1-bp shifts in public nucleosome maps. It ships as an installable command-line tool.",
-  "big_picture": "A single frozen mouse template correctly predicted in-versus-out orientation in all **10 of 10** held-out human test sets, with paired naked-DNA controls showing that the virus and UV signals come from chromatin. This suggests nucleosome geometry is a shared physical rule behind many kinds of DNA events, readable from sequence alone.",
+  "stage": "Main figures finished after switching to pooled analysis; manuscript draft next",
+  "trying": "DNA wrapped around a nucleosome rotates its minor groove inward and outward every ~10.3 bp, which biases where mutations, viral insertions, UV damage, and plasma DNA breaks occur. We measure this periodicity and its orientation across thousands of pooled events using a single template learned from mouse cells. An earlier attempt to call orientation at individual sites failed its pre-set check and was dropped.",
+  "impact": "Researchers with only event coordinates (tumour mutations, viral integration sites, DNA damage, or cell-free DNA ends) can measure nucleosome geometry without a matched nucleosome map for that tissue, including in the germline and blood plasma where maps are hard to obtain. The method also catches silent 1-bp coordinate shifts in public nucleosome maps, and is packaged as an installable command-line tool.",
+  "big_picture": "One fixed mouse template predicted inward-versus-outward orientation correctly in all **10 of 10** held-out human test sets, and paired naked-DNA controls confirmed that the viral and UV patterns depend on chromatin. This indicates that nucleosome geometry imposes a consistent physical constraint across many types of DNA damage and cleavage, detectable from sequence alone.",
   "process": {
     "nodes": [
       { "id": "events", "label": "Genomic events", "sub": "mutations, virus, cfDNA", "kind": "data" },

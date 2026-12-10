@@ -1,7 +1,7 @@
 {
   "slug": "chromatin-repair",
   "status": "failure",
-  "title": "Do nucleosomes leave a 10-bp rhythm in where DNA repair goes wrong? No",
+  "title": "Testing for a 10-bp nucleosome rhythm in DNA repair errors",
   "repo": "chromatin-repair",
   "date": "2026-12-06",
   "tags": [
@@ -10,8 +10,8 @@
     "cancer genomics"
   ],
   "verdict": "killed",
-  "tried": "We looked for a roughly 10.3-bp nucleosome rhythm in the position of repair-pathway mutations and breakpoints. The contrasts compared end-joining pathways, circular versus linear amplicons, and two APOBEC mutation types across cancer donors.",
-  "why_failed": "No contrast cleared the pre-set bar (a donor-replicated rhythm at p ≤ 0.01 with a 3-fold effect) once local sequence, recurrent breakpoints and donor clustering were controlled. The best signal only reached p ≈ 0.06, too weak to justify a full climb.",
+  "tried": "We searched for a ~10.3-bp nucleosome periodicity in the positions of DNA repair mutations and breakpoints across cancer genomes, comparing end-joining pathways, circular versus linear amplicons, and two APOBEC mutation classes.",
+  "why_failed": "Once we controlled for local sequence, recurrent breakpoints, and donor clustering, none of the comparisons met our pre-set threshold (a donor-replicated periodicity at p ≤ 0.01 with a 3-fold effect). The strongest signal reached only p ≈ 0.06, so we stopped early.",
   "process": {
     "nodes": [
       {
@@ -45,8 +45,8 @@
       },
       {
         "id": "stop",
-        "label": "Killed at first gate",
-        "sub": "$0 spent",
+        "label": "Stopped early",
+        "sub": "first check failed",
         "kind": "stop"
       }
     ],

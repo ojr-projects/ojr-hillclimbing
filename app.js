@@ -12,8 +12,8 @@ const LINKS = [
 const TRACKS = ["success", "ongoing", "failure"];
 const HASH = { success: "successes", ongoing: "ongoing", failure: "failures" };
 const EMPTY = {
-  success: "No successes yet: nothing has reached a preprint. See Ongoing for what's close.",
-  ongoing: "Nothing climbing right now.",
+  success: "No preprints yet. Check Ongoing to see what's close.",
+  ongoing: "Nothing in progress right now.",
   failure: "No failures logged yet.",
 };
 

@@ -1,7 +1,7 @@
 {
   "slug": "multicollis-07-twinpeaks",
   "status": "failure",
-  "title": "Low-rank maps of protein mutation landscapes lost to existing methods",
+  "title": "Low-rank models of protein mutation landscapes",
   "repo": "Multicollis-maximalis · track 07",
   "date": "2026-12-10",
   "tags": [
@@ -10,8 +10,8 @@
     "epistasis"
   ],
   "verdict": "dropped",
-  "tried": "We built monotone rank-2 models of combinatorial mutation landscapes to separate real epistasis from nonlinear scale effects, tested on influenza antibody and other protein datasets, then in a final head-to-head against published methods.",
-  "why_failed": "Existing methods already matched or beat it: a published Gaussian-process model won on 10 of 10 and 9 of 10 test folds, and the new approach won only 1 of 7 extrapolation tasks. Its epistasis test also raised 51 false positives under asymmetric censoring.",
+  "tried": "We built monotone rank-2 models of combinatorial mutation landscapes to separate genuine epistasis from nonlinear scale effects. We evaluated them on influenza antibody and other protein datasets, then compared them head-to-head against published methods.",
+  "why_failed": "Existing methods consistently matched or outperformed ours. A published Gaussian-process model won on 10 of 10 and 9 of 10 test folds, while our model won only 1 of 7 extrapolation tasks. Its epistasis test also produced 51 false positives under asymmetric censoring.",
   "process": {
     "nodes": [
       {

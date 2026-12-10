@@ -1,14 +1,14 @@
 {
   "slug": "weft-qec",
   "status": "ongoing",
-  "title": "Finding hidden multi-qubit error patterns in a quantum computer's error logs",
+  "title": "Detecting multi-qubit correlated errors in quantum error-correction logs",
   "repo": "weft-qec",
   "date": "2026-12-10",
   "tags": ["quantum error correction", "statistics", "hardware diagnostics"],
-  "stage": "Held-out tests passed on one Google chip; manuscript writing about to begin",
-  "trying": "Quantum error correction produces streams of 'syndrome' flags. Standard statistics invent fake three-way error links whenever simpler error rates are slightly off, or when cosmic-ray bursts hit the chip. We move to a parity-based view where true three- and four-body error events stand alone, and use burst-aware tests that avoid conditioning on the very signal being tested.",
-  "impact": "Hardware teams could audit a chip for correlated faults that their error model leaves out, such as forbidden multi-qubit links and persistent hotspots, and feed them back into decoders. On Google surface-code data the test stayed calibrated, with 0 of 2,000 false hits on clean runs, and the top suspect error links recurred in all 10 held-out runs.",
-  "big_picture": "Quantum error correction only works if errors behave the way the decoder assumes. A trustworthy way to spot correlated, many-body errors in real hardware data helps check that assumption as devices scale. It borrows the same interaction-testing ideas used elsewhere in this program for DNA sequence. So far it has been tested on a single device and dataset.",
+  "stage": "Held-out tests passed on one Google processor; manuscript draft starting",
+  "trying": "Quantum error correction generates streams of syndrome flags. Standard statistical tests produce spurious three-way correlations whenever simpler error rates are slightly misestimated or when cosmic-ray bursts hit the chip. We work in a parity-based representation that isolates genuine three- and four-body error events, paired with burst-aware tests that avoid conditioning on the signal under test.",
+  "impact": "Hardware teams can audit processors for correlated faults missing from their error models, such as unexpected multi-qubit couplings and persistent hotspots, and feed those findings back into decoders. On Google surface-code data, the test stayed well calibrated (0 of 2,000 false positives on clean runs), and the top suspect error links recurred across all 10 held-out runs.",
+  "big_picture": "Quantum error correction relies on hardware errors behaving as the decoder assumes. A reliable test for correlated, multi-qubit faults lets teams check that assumption directly as devices scale. The method adapts the same interaction-testing framework used in our DNA sequence projects, though so far it has only been tested on one device and dataset.",
   "process": {
     "nodes": [
       { "id": "data", "label": "Surface-code logs", "sub": "Google d5 & d7", "kind": "data" },

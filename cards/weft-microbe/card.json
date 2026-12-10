@@ -1,7 +1,7 @@
 {
   "slug": "weft-microbe",
   "status": "failure",
-  "title": "Bacterial DNA methylation and RNA terminator structure: gains were artefacts or too narrow",
+  "title": "Sequence context in bacterial DNA methylation and RNA terminators",
   "repo": "weft-microbe",
   "date": "2026-12-02",
   "tags": [
@@ -10,8 +10,8 @@
     "rna structure"
   ],
   "verdict": "killed",
-  "tried": "We looked for sequence-context effects in two places: bacterial DNA methylation read by nanopore sequencing, and the shape of RNA 3' ends and terminator hairpins. The RNA tests ran in E. coli and were then tried on B. subtilis.",
-  "why_failed": "The RNA hairpin signals did not replicate (p = 0.09 in E. coli, and a negative gain when carried over to B. subtilis), and methylation effects stayed inside the motif, not in the flanks. The one apparent win was mostly a G-content drift in the sequencer, too narrow to justify a full tool.",
+  "tried": "We tested for extended sequence-context effects in two bacterial settings: nanopore calls of DNA methylation, and the structure of RNA 3' ends and terminator hairpins in E. coli with a follow-up check in B. subtilis.",
+  "why_failed": "The RNA hairpin signals did not hold up (p = 0.09 in E. coli, and a negative gain on B. subtilis), and the methylation effects were confined to the core motif rather than the flanking sequence. The one apparent basecaller improvement was mostly a G-content scaling drift in the sequencer, leaving nothing broad enough to build a tool around.",
   "process": {
     "nodes": [
       {

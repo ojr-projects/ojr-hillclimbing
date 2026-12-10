@@ -1,7 +1,7 @@
 {
   "slug": "weft-audit",
   "status": "failure",
-  "title": "Can a residual scan find blind spots in modern DNA and RNA models? Mostly no",
+  "title": "Scanning deep DNA and RNA models for missed short-range sequence patterns",
   "repo": "weft-audit",
   "date": "2026-12-04",
   "tags": [
@@ -10,8 +10,8 @@
     "regulatory dna"
   ],
   "verdict": "killed",
-  "tried": "We built a calibrated scanner that looks for leftover short-range sequence patterns that deep DNA and RNA models miss, then ran it on splicing, germline mutation and promoter models. The statistical machinery itself passed every calibration check.",
-  "why_failed": "Only 1 of 3 target areas showed a gap, and that one was a lab artefact: it came from synthetic plasmid junctions and did not transfer to real human promoters (r = −0.06). Models trained on large real datasets already absorb this local syntax, so the niche was too narrow to build on.",
+  "tried": "We built a calibrated residual scanner to find short-range sequence patterns missed by deep DNA and RNA models, and ran it on splicing, germline mutation, and promoter models. The statistical test itself passed all calibration checks.",
+  "why_failed": "Only one of the three domains showed any leftover signal, and it turned out to be an experimental artefact from synthetic plasmid junctions that did not transfer to native human promoters (r = −0.06). Models trained on large real datasets already capture this local syntax, leaving no practical gap to exploit.",
   "process": {
     "nodes": [
       {

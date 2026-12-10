@@ -1,14 +1,14 @@
 {
   "slug": "weft-repair",
   "status": "ongoing",
-  "title": "Hidden long-range sequence rules around cancer mutations, split by DNA symmetry",
+  "title": "Long-range sequence context around cancer mutations, split by DNA symmetry",
   "repo": "weft-repair",
   "date": "2026-12-10",
   "tags": ["mutational signatures", "apobec", "cancer genomics", "dna repair"],
-  "stage": "Draft through editorial review; reference checks and typesetting next",
-  "trying": "Standard mutation signatures look only at the bases right next to a mutation. We pair a fast scanner for interactions between more distant flanking bases with an exact split into strand-symmetric effects (DNA shape and stiffness) and strand-asymmetric ones (enzymes acting on one strand). The goal is to tell apart mechanisms that ordinary signatures blur together.",
-  "impact": "Cancer genomics groups could classify tumours by mutational process more sharply. Frozen strand-asymmetric templates told unseen tumours apart with AUC 0.83–0.96, against near-chance for standard flanking models. The same signal separates APOBEC mutation types that end as C>G from those ending as C>A or C>T, which points to how each lesion is copied past.",
-  "big_picture": "APOBEC enzymes are among the commonest drivers of mutation in human cancer. Early results suggest their downstream sequence fingerprint also appears in normal tissue and carries over to a yeast mutant. If confirmed, this ties a pattern seen in tumour genomes to a specific repair step, and offers a general way to read mechanism from sequence context.",
+  "stage": "Draft past editorial review; reference checks and typesetting next",
+  "trying": "Standard mutational signatures only consider bases immediately adjacent to a mutation. We combine a fast scan for interactions between more distant flanking bases with an exact decomposition into strand-symmetric effects (DNA shape and stiffness) and strand-asymmetric effects (enzymes acting on a single strand). This lets us separate mechanisms that conventional signatures conflate.",
+  "impact": "Cancer genomics groups could classify tumours by mutational process more accurately. Fixed strand-asymmetric templates separated unseen tumours with AUCs of 0.83–0.96, compared with near-chance performance from standard flanking models. The same signal distinguishes APOBEC lesions that resolve as C>G from those ending as C>A or C>T, pointing to differences in how each lesion is bypassed.",
+  "big_picture": "APOBEC enzymes are among the most common sources of mutation in human cancer. Preliminary results suggest their downstream sequence signature also appears in normal tissue and in a yeast mutant. If confirmed, this links a pattern observed in tumour genomes to a specific repair step and provides a general way to infer mechanism from extended sequence context.",
   "process": {
     "nodes": [
       { "id": "data", "label": "Mutation catalogues", "sub": "cancer, germline, yeast", "kind": "data" },

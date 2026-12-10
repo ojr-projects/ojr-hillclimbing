@@ -1,7 +1,7 @@
 {
   "slug": "weft-chimera",
   "status": "failure",
-  "title": "Hunting hairpin and cruciform DNA signatures in cancer repair junctions: nothing held up",
+  "title": "Searching for hairpin and cruciform DNA signatures at cancer repair junctions",
   "repo": "weft-chimera",
   "date": "2026-12-01",
   "tags": [
@@ -10,8 +10,8 @@
     "cancer genomics"
   ],
   "verdict": "killed",
-  "tried": "We tested whether sequence pairs at repair junctions carry the signature of hairpin or cruciform DNA, using break-mapping data, tumour genomes with repair-deficient versus proficient donors, and extrachromosomal circle datasets.",
-  "why_failed": "The one apparent hit in break-mapping data was a repeat artefact: the flagged regions overlapped simple repeats up to 83% of the time, and a trivial 3-mer score separated them (AUROC up to 0.97). The tumour and circle comparisons found no significant pairs at all.",
+  "tried": "We tested whether sequence pairs around repair junctions show signatures of hairpin or cruciform DNA, using break-mapping data, repair-deficient versus repair-proficient tumour genomes, and extrachromosomal DNA circle datasets.",
+  "why_failed": "The only apparent hit in the break-mapping data turned out to be a repeat artefact: flagged regions overlapped simple repeats up to 83% of the time and were easily separated by a basic 3-mer score (AUROC up to 0.97). The tumour and circle comparisons yielded no significant pairs.",
   "process": {
     "nodes": [
       {
