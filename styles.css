@@ -193,3 +193,8 @@ details.proc summary:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
   .neon .flick,.neon .flick2,.board-hum,.feed.slide-l,.feed.slide-r{animation:none}
 }
+
+/* rich process timeline: natural size, scrolls sideways on phones rather than shrinking to illegible */
+.proc-fig svg.rich{width:100%;min-width:560px;max-width:820px}
+.proc-full{display:block;text-align:right;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink-soft);text-decoration:none}
+.proc-full:hover{color:var(--ink)}

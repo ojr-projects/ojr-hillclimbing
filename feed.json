@@ -18,72 +18,416 @@
    "impact": "A per-junction readout of **Polθ** (POLQ) activity could help select patients for Polθ inhibitors currently in clinical trials, including tumours that appear repair-proficient on standard tests. In cell lines, the model separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes, it currently matches the existing ID6 indel signature without improving on it.",
    "big_picture": "Cancer genomes accumulate extensive rearrangements, and the pathways used to repair them influence both tumour evolution and drug sensitivity. Across 439 held-out metastatic tumours, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests that amplified DNA often incorporates sequence copied from distant parts of the same amplicon during reassembly, though the exact mechanism remains unclear.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Repair junctions",
-      "sub": "cell lines + tumours",
-      "kind": "data"
+      "id": "sb",
+      "label": "Sandbox",
+      "sub": "open climbing on the development data"
      },
      {
-      "id": "model",
-      "label": "Per-junction model",
-      "sub": "odds per repair pathway"
+      "id": "a1",
+      "label": "Audit 1 (3 passes)",
+      "sub": "read-only review; GO needed to open the validation holdout"
      },
      {
-      "id": "cells",
-      "label": "Polθ cell lines",
-      "sub": "held-out test",
-      "kind": "pass"
+      "id": "val",
+      "label": "Validation holdout",
+      "sub": "one locked look"
      },
      {
-      "id": "pan",
-      "label": "Pan-cancer genomes",
-      "sub": "matches ID6, no gain",
-      "kind": "pass"
+      "id": "a2",
+      "label": "Audit 2",
+      "sub": "replication check; final-test pre-registration"
      },
      {
-      "id": "amp",
-      "label": "Amplicon holdout",
-      "sub": "439 patients, 5×",
-      "kind": "pass"
+      "id": "vf",
+      "label": "Final test set",
+      "sub": "cell lines + PCAWG: one look, spent"
      },
      {
-      "id": "draft",
-      "label": "Manuscript review",
-      "sub": "editorial pass",
-      "kind": "warn"
+      "id": "sb2",
+      "label": "Sandbox (new arm)",
+      "sub": "amplicon search on HMF development data only"
      },
      {
-      "id": "pre",
-      "label": "Preprint"
+      "id": "a4",
+      "label": "Audit 4",
+      "sub": "pre-unseal review"
+     },
+     {
+      "id": "hmf",
+      "label": "HMF final test",
+      "sub": "one look, then spent"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "model"
-     ],
-     [
-      "model",
-      "cells"
-     ],
-     [
-      "cells",
-      "pan"
-     ],
-     [
-      "pan",
-      "amp"
-     ],
-     [
-      "amp",
-      "draft"
-     ],
-     [
-      "draft",
-      "pre"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation · cell lines 32, PCAWG 516, HMF 439",
+      "look": "valrun"
+     },
+     {
+      "label": "final test · cell lines 30, PCAWG 516",
+      "look": "vaultrun"
+     },
+     {
+      "label": "final test · HMF amplicons 439",
+      "look": "hmfrun"
+     }
+    ],
+    "events": [
+     {
+      "id": "v01",
+      "stage": "sb",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "splits",
+      "date": "4 Dec 10:11"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "split ledger 93280423"
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "cell-line model"
+     },
+     {
+      "id": "v03",
+      "type": "version",
+      "label": "v0.3",
+      "sub": "freeze",
+      "date": "11:47"
+     },
+     {
+      "id": "a11",
+      "stage": "a1",
+      "type": "audit",
+      "label": "1.1",
+      "verdict": "nogo",
+      "steers": "HCCSSCHPcswrcp"
+     },
+     {
+      "id": "v04",
+      "type": "version",
+      "label": "v0.4",
+      "sub": "fixes",
+      "date": "13:50"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "prereg 21d8b70"
+     },
+     {
+      "id": "a12",
+      "type": "audit",
+      "label": "1.2",
+      "verdict": "nogo",
+      "steers": "HCCrws"
+     },
+     {
+      "id": "v05",
+      "type": "version",
+      "label": "v0.5",
+      "sub": "evaluator"
+     },
+     {
+      "id": "a13",
+      "type": "audit",
+      "label": "1.3",
+      "verdict": "conditional",
+      "steers": "HR"
+     },
+     {
+      "id": "v051",
+      "type": "version",
+      "label": "v0.5.1",
+      "sub": "text fix"
+     },
+     {
+      "id": "valrun",
+      "stage": "val",
+      "type": "run",
+      "label": "validation run",
+      "sub": "4/7 tests passed",
+      "note": "14:38"
+     },
+     {
+      "id": "a2",
+      "stage": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "conditional",
+      "steers": "HHHr"
+     },
+     {
+      "id": "v053",
+      "type": "version",
+      "label": "v0.5.3",
+      "sub": "prep"
+     },
+     {
+      "id": "lk2",
+      "type": "lock",
+      "label": "prereg a8b351c"
+     },
+     {
+      "id": "vaultrun",
+      "stage": "vf",
+      "type": "run",
+      "label": "final test run",
+      "sub": "4/4 tests passed",
+      "note": "15:40"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "go",
+      "steers": "wrwpH",
+      "note": "Steer 31 (a data-access safeguard for any future Hartwig data request) remains open"
+     },
+     {
+      "id": "v054",
+      "stage": "sb2",
+      "type": "version",
+      "label": "v0.5.4",
+      "sub": "release"
+     },
+     {
+      "id": "v06d",
+      "type": "version",
+      "label": "v0.6-dev",
+      "sub": "search"
+     },
+     {
+      "id": "v060",
+      "type": "version",
+      "label": "v0.6.0",
+      "sub": "freeze",
+      "date": "16:33"
+     },
+     {
+      "id": "lk3",
+      "type": "lock",
+      "label": "prereg edc1faf"
+     },
+     {
+      "id": "a4",
+      "stage": "a4",
+      "type": "audit",
+      "label": "4",
+      "verdict": "conditional",
+      "steers": "Wph"
+     },
+     {
+      "id": "unseal",
+      "type": "version",
+      "label": "unseal 809e3d4",
+      "flag": "post"
+     },
+     {
+      "id": "hmfrun",
+      "stage": "hmf",
+      "type": "run",
+      "label": "HMF run",
+      "sub": "2/2 tests passed",
+      "date": "19:14",
+      "note": "No post-run audit pass (automatic clearance)"
+     },
+     {
+      "id": "end",
+      "type": "end",
+      "label": "ongoing",
+      "outcome": "ongoing"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Family 1: cell-line Pol-theta ranking + templating collapse",
+      "from": "v02",
+      "to": "vaultrun",
+      "end": "merge",
+      "tests": {
+       "valrun": "++",
+       "vaultrun": "++"
+      }
+     },
+     {
+      "label": "Family 2: pan-cancer BRCA1/2 detection vs ID6 and exact MH",
+      "from": "v03",
+      "to": "vaultrun",
+      "end": "merge",
+      "tests": {
+       "valrun": "++",
+       "vaultrun": "++"
+      }
+     },
+     {
+      "label": "Family 3: amplicon-class ecDNA vs BFB contrasts",
+      "from": "v03",
+      "to": "valrun",
+      "end": "kill",
+      "tests": {
+       "valrun": "---"
+      },
+      "note": "contradicted on validation, retired; HMF final test kept sealed"
+     },
+     {
+      "label": "early-vs-late timing shift",
+      "from": "v03",
+      "to": "a11",
+      "end": "kill",
+      "style": "dashed",
+      "note": "withdrawn: uncalibrated (S4)"
+     },
+     {
+      "label": "POLQ / shieldin mRNA support",
+      "from": "v03",
+      "to": "a11",
+      "end": "kill",
+      "style": "dashed",
+      "note": "withdrawn: tissue confounding (S3)"
+     },
+     {
+      "label": "long-read eccDNA aim",
+      "from": "v01",
+      "to": "v03",
+      "end": "kill",
+      "style": "dashed",
+      "note": "never run (needs raw long reads)"
+     },
+     {
+      "label": "Family 4: focal-amplicon template search",
+      "from": "v06d",
+      "to": "hmfrun",
+      "end": "merge",
+      "tests": {
+       "hmfrun": "++"
+      }
+     },
+     {
+      "label": "1-mismatch local templating",
+      "from": "v06d",
+      "to": "v060",
+      "end": "kill",
+      "style": "dashed",
+      "note": "stopped: +1.51 points; not promoted"
+     }
+    ],
+    "comb": [
+     {
+      "at": "a11",
+      "mark": "fail",
+      "text": "absolute alt-EJ collapse in POLQ KO failed (S6)"
+     },
+     {
+      "at": "a11",
+      "mark": "narrow",
+      "text": "'#1, beats ID6' -> statistical tie (S2)"
+     },
+     {
+      "at": "a11",
+      "mark": "fail",
+      "text": "POLQ mRNA criterion not met (S3)"
+     },
+     {
+      "at": "a11",
+      "mark": "narrow",
+      "text": "shrinkage-confounded class contrasts (S5)"
+     },
+     {
+      "at": "a11",
+      "mark": "narrow",
+      "text": "same-batch splits -> technical replication (S7)"
+     },
+     {
+      "at": "a12",
+      "mark": "narrow",
+      "text": "value beyond ID6 -> non-inferiority only (S16)"
+     },
+     {
+      "at": "a12",
+      "mark": "narrow",
+      "text": "pooled ecDNA-vs-BFB alt-EJ = composition (S17)"
+     },
+     {
+      "at": "a12",
+      "mark": "narrow",
+      "text": "chance null misreported (S18)"
+     },
+     {
+      "at": "a13",
+      "mark": "narrow",
+      "text": "'falsified' -> contradicted vs inconclusive (S21)"
+     },
+     {
+      "at": "a13",
+      "mark": "narrow",
+      "text": "hard-coded significance sentence removed (S22)"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "amplicon-class tests failed (0/3)"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "share vs ID6 fraction not non-inferior"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "no value beyond burden + ID6 (p = 0.48)"
+     },
+     {
+      "at": "a2",
+      "mark": "narrow",
+      "text": "validation-seen findings not promoted (S25)"
+     },
+     {
+      "at": "vaultrun",
+      "mark": "fail",
+      "text": "no value beyond burden + ID6 (p = 0.90)"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "docstring errata E1-E4 (S27)"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "claim boundaries stated verbatim (S29)"
+     },
+     {
+      "at": "v06d",
+      "mark": "deviation",
+      "text": "1-mismatch templating not promoted"
+     },
+     {
+      "at": "a4",
+      "mark": "narrow",
+      "text": "'hallmark of template switching' withdrawn (S32)"
+     },
+     {
+      "at": "a4",
+      "mark": "narrow",
+      "text": "'distant' -> 'non-local'; no mechanism claim (S32)"
+     },
+     {
+      "at": "hmfrun",
+      "mark": "gap",
+      "text": "HMF data-access crosswalk gate still open (S31)"
+     }
     ]
    }
   },
@@ -104,72 +448,325 @@
    "impact": "Protein engineers and drug designers screening large peptide libraries could distinguish genuine epistasis from assay artefacts before following them up experimentally. On a 41,550-peptide protease screen, accounting for the assay curve eliminated most apparent pairwise effects in one enzyme, while a smaller, genuine difference between two related enzymes remained.",
    "big_picture": "Much of the apparent complexity in high-throughput biology may stem from nonlinear measurement scales rather than the underlying biochemistry. Modelling the measurement curve first makes it easier to rely on the simple additive rules that explain most of the data, and to focus follow-up experiments on the smaller set of genuine interactions across proteases, kinases, and binding proteins.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Peptide screens",
-      "sub": "protease + kinase",
-      "kind": "data"
+      "id": "sandbox",
+      "label": "Sandbox",
+      "sub": "open climbing on the development data"
      },
      {
-      "id": "model",
-      "label": "Curve + additive fit",
-      "sub": "families kept apart"
+      "id": "audit1",
+      "label": "Audit 1",
+      "sub": "read-only review; GO needed to open the validation holdout"
      },
      {
-      "id": "sim",
-      "label": "Simulated nulls",
-      "sub": "~5% false positives",
-      "kind": "pass"
+      "id": "val",
+      "label": "Validation holdout",
+      "sub": "one locked look"
      },
      {
-      "id": "held",
-      "label": "Held-out families",
-      "sub": "unseen peptides",
-      "kind": "pass"
+      "id": "preunseal",
+      "label": "Pre-unseal audit",
+      "sub": "final pre-registration audited; one estimator fix, re-locked"
      },
      {
-      "id": "ext",
-      "label": "External BH3 test",
-      "sub": "no re-tuning",
-      "kind": "pass"
+      "id": "vault",
+      "label": "Final test set",
+      "sub": "one look, then spent"
      },
      {
-      "id": "draft",
-      "label": "Editorial review",
-      "sub": "draft + figures",
-      "kind": "warn"
-     },
-     {
-      "id": "pre",
-      "label": "Preprint"
+      "id": "promo",
+      "label": "Promotion",
+      "sub": "own repository"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "model"
-     ],
-     [
-      "model",
-      "sim"
-     ],
-     [
-      "sim",
-      "held"
-     ],
-     [
-      "held",
-      "ext"
-     ],
-     [
-      "ext",
-      "draft"
-     ],
-     [
-      "draft",
-      "pre"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation",
+      "look": "valrun"
+     },
+     {
+      "label": "final test",
+      "look": "vaultrun"
+     }
+    ],
+    "events": [
+     {
+      "id": "v01",
+      "stage": "sandbox",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "gate",
+      "date": "7 Dec"
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "splits"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "splits"
+     },
+     {
+      "id": "v03",
+      "type": "version",
+      "label": "v0.3",
+      "sub": "qPISA"
+     },
+     {
+      "id": "v04",
+      "type": "version",
+      "label": "v0.4",
+      "sub": "pTyr-Var"
+     },
+     {
+      "id": "v04f",
+      "type": "version",
+      "label": "v0.4",
+      "sub": "freeze"
+     },
+     {
+      "id": "a1",
+      "stage": "audit1",
+      "type": "audit",
+      "verdict": "nogo",
+      "label": "1",
+      "date": "8 Dec",
+      "steers": "CSCHwrwwp"
+     },
+     {
+      "id": "v05",
+      "type": "version",
+      "label": "v0.5",
+      "sub": "fixes"
+     },
+     {
+      "id": "a1b",
+      "type": "audit",
+      "verdict": "pass",
+      "label": "1+",
+      "steers": "Hwrp"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "prereg a7aff5fc"
+     },
+     {
+      "id": "valrun",
+      "stage": "val",
+      "type": "run",
+      "label": "validation run",
+      "sub": "7/9 tests passed",
+      "date": "9 Dec"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "verdict": "pass",
+      "label": "2",
+      "steers": "Hw"
+     },
+     {
+      "id": "v06",
+      "stage": "preunseal",
+      "type": "version",
+      "label": "v0.6",
+      "sub": "updates",
+      "flag": "post"
+     },
+     {
+      "id": "lk2",
+      "type": "lock",
+      "label": "v0.6.2"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "verdict": "nogo",
+      "label": "3",
+      "steers": "Sr"
+     },
+     {
+      "id": "v063",
+      "type": "version",
+      "label": "v0.6.3",
+      "sub": "fix",
+      "flag": "post"
+     },
+     {
+      "id": "lk3",
+      "type": "lock",
+      "label": "re-lock e84c3e48"
+     },
+     {
+      "id": "a3b",
+      "type": "audit",
+      "verdict": "go",
+      "label": "3+",
+      "steers": "r"
+     },
+     {
+      "id": "vaultrun",
+      "stage": "vault",
+      "type": "run",
+      "label": "final test run",
+      "sub": "8/8 + 22/22 provenance",
+      "date": "9 Dec"
+     },
+     {
+      "id": "lk4",
+      "type": "lock",
+      "label": "output e59e5cec"
+     },
+     {
+      "id": "a3f",
+      "type": "audit",
+      "verdict": "pass",
+      "label": "3F",
+      "steers": "w"
+     },
+     {
+      "id": "end",
+      "stage": "promo",
+      "type": "end",
+      "outcome": "promoted",
+      "label": "MonoPep",
+      "sub": "own repo"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Arm B: protease turnover → monotone floor + DPP4 vs DPF-3",
+      "from": "v01",
+      "to": "end",
+      "end": "merge",
+      "tests": {
+       "valrun": "+++++",
+       "vaultrun": "++++++"
+      }
+     },
+     {
+      "label": "Arm A-2: HLA-B44 immunopeptidome",
+      "from": "v02",
+      "to": "v03",
+      "end": "kill",
+      "style": "dashed",
+      "note": "fast-killed: 0 pair hits after decoy clean-up"
+     },
+     {
+      "label": "Arm A-1: mono-allelic HLA-I",
+      "from": "v03",
+      "to": "v04f",
+      "end": "kill",
+      "style": "dashed",
+      "note": "fast-killed: 36/36 → 0/36 pairs with detectability control"
+     },
+     {
+      "label": "pTyr-Var kinase / SH2 display → monotone link",
+      "from": "v04",
+      "to": "end",
+      "end": "merge",
+      "tests": {
+       "valrun": "++",
+       "vaultrun": "++"
+      }
+     },
+     {
+      "label": "pair-level localisation",
+      "from": "a1",
+      "to": "valrun",
+      "end": "kill",
+      "style": "dashed",
+      "note": "failed on validation, retired",
+      "tests": {
+       "valrun": "--"
+      }
+     }
+    ],
+    "comb": [
+     {
+      "at": "v02",
+      "mark": "fail",
+      "text": "Arm A-2 fast-kill"
+     },
+     {
+      "at": "v03",
+      "mark": "fail",
+      "text": "Arm A-1 fast-kill"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "pair scan fires on 8/8 replicate nulls"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "link change scored as specificity change"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "synthetic panel 3 at 0.36: gate could not fail"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'pocket rewiring', driver cells"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "pairwise mirage in kinase display"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "localisation and sign test failed (8/12, p = 0.194)"
+     },
+     {
+      "at": "valrun",
+      "mark": "narrow",
+      "text": "kinase gain replicates only at class level"
+     },
+     {
+      "at": "v06",
+      "mark": "narrow",
+      "text": "small-sample kinase overfit → v0.6 updates"
+     },
+     {
+      "at": "a3",
+      "mark": "fail",
+      "text": "additive leak scored as pairwise, +0.0073"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "validation re-run not independent of v0.6"
+     },
+     {
+      "at": "a3b",
+      "mark": "narrow",
+      "text": "dev gate rule relaxed after result seen"
+     },
+     {
+      "at": "a3f",
+      "mark": "narrow",
+      "text": "6-mer run exploratory only"
+     },
+     {
+      "at": "a3f",
+      "mark": "narrow",
+      "text": "no pair-level claim; DPF-3-only dissipation"
+     }
     ]
    }
   },
@@ -188,69 +785,190 @@
    "tried": "We built monotone rank-2 models of combinatorial mutation landscapes to separate genuine epistasis from nonlinear scale effects. We evaluated them on influenza antibody and other protein datasets, then compared them head-to-head against published methods.",
    "why_failed": "Existing methods consistently matched or outperformed ours. A published Gaussian-process model won on 10 of 10 and 9 of 10 test folds, while our model won only 1 of 7 extrapolation tasks. Its epistasis test also produced 51 false positives under asymmetric censoring.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Mutation landscapes",
-      "sub": "flu antibodies + more",
-      "kind": "data"
+      "id": "sb",
+      "label": "Sandbox",
+      "sub": "development pool only; vault locked on day 1"
      },
      {
-      "id": "m",
-      "label": "Rank-2 monotone models",
-      "sub": "passed internal checks",
-      "kind": "pass"
+      "id": "a1",
+      "label": "Audit 1",
+      "sub": "frozen candidate, read-only review"
      },
      {
-      "id": "aud",
-      "label": "Head-to-head vs published",
-      "sub": "incumbents tie or win",
-      "kind": "fail"
+      "id": "go",
+      "label": "Go probe",
+      "sub": "two follow-up falsification tests"
      },
      {
-      "id": "p1",
-      "label": "Epistasis contrast",
-      "sub": "51 false positives",
-      "kind": "fail"
-     },
-     {
-      "id": "p2",
-      "label": "Extrapolation tasks",
-      "sub": "won 1 of 7",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Dropped",
-      "sub": "held-out data unused",
-      "kind": "stop"
+      "id": "close",
+      "label": "Closed",
+      "sub": ""
      }
     ],
-    "edges": [
-     [
-      "data",
-      "m"
-     ],
-     [
-      "m",
-      "aud"
-     ],
-     [
-      "aud",
-      "p1"
-     ],
-     [
-      "aud",
-      "p2"
-     ],
-     [
-      "p1",
-      "stop"
-     ],
-     [
-      "p2",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v01",
+      "stage": "sb",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "oracle gate, hillclimb",
+      "date": "8 Dec"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "vault split"
+     },
+     {
+      "id": "lk2",
+      "type": "lock",
+      "label": "eval harness",
+      "note": "SHA256 441687e9 locked; never modified afterwards."
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "monotone rank-2, demixing"
+     },
+     {
+      "id": "v03",
+      "type": "version",
+      "label": "v0.3",
+      "sub": "freeze calibration"
+     },
+     {
+      "id": "m4",
+      "type": "audit",
+      "label": "M4",
+      "verdict": "conditional",
+      "note": "Internal payoff auditor: conditional pass, 5 routing defects fixed."
+     },
+     {
+      "id": "fz",
+      "type": "audit",
+      "label": "F",
+      "verdict": "pass",
+      "note": "Internal freeze reviewer: no leakage, harness lock intact."
+     },
+     {
+      "id": "a1",
+      "stage": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "CSCHHPRwwpc",
+      "date": "9 Dec",
+      "note": "AUDIT 1 not cleared: 7 blocking, 4 wording. Validation and final data stayed sealed."
+     },
+     {
+      "id": "gop",
+      "stage": "go",
+      "type": "version",
+      "label": "Go probe",
+      "sub": "Epistasis-dd, GSL manifold"
+     },
+     {
+      "id": "end",
+      "stage": "close",
+      "type": "end",
+      "label": "Twin Peaks",
+      "outcome": "dropped",
+      "sub": "falsified",
+      "date": "10 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Rank-2 monotone manifold models",
+      "from": "v01",
+      "to": "a1",
+      "end": "kill",
+      "note": "no edge over incumbent"
+     },
+     {
+      "label": "Candidate 1: Epistasis-dd + Grassmannian",
+      "from": "gop",
+      "end": "kill",
+      "note": "51 false positives under asymmetric floor"
+     },
+     {
+      "label": "Candidate 2: GSL manifold extrapolation",
+      "from": "gop",
+      "end": "kill",
+      "note": "won 1 of 7 extrapolation tasks"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v03",
+      "mark": "deviation",
+      "text": "thresholds retuned after inspecting shadow folds"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "structure test passed equally by 1D baselines"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "'blind demixing' circular; measured-target R2 = 0.11"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "GP incumbent won 10/10 and 9/10 held-out folds"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'parity theorem' withdrawn: only numerical runs"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "shadow-vault power was in-sample"
+     },
+     {
+      "at": "a1",
+      "mark": "deviation",
+      "text": "comparators were in-house re-implementations"
+     },
+     {
+      "at": "a1",
+      "mark": "gap",
+      "text": "iteration caps based on fold 0 only"
+     },
+     {
+      "at": "gop",
+      "mark": "fail",
+      "text": "single-trait beat shared-axis: 0.37 vs 0.02"
+     },
+     {
+      "at": "gop",
+      "mark": "fail",
+      "text": "floor null: 51 false positives"
+     },
+     {
+      "at": "gop",
+      "mark": "fail",
+      "text": "extrapolation: won 1/7; sparse N=500: lost 5/5"
+     }
     ]
    }
   },
@@ -271,85 +989,282 @@
    "impact": "Translation biologists and researchers designing genes for protein expression get a clear list of tripeptide motifs that stall ribosomes when eIF5A is depleted. The model passed all 30 pre-registered checks on held-out genes, and tripeptide effects stayed below zero on every negative control. A neural network still achieves higher overall accuracy, so this serves as an interpretable catalogue rather than the strongest black-box predictor.",
    "big_picture": "Local translation speed affects protein folding, yield, and quality control, and eIF5A is implicated in ageing, cancer, and rare disease. Showing that tripeptide motifs influence stalling consistently across unrelated genes makes it easier to predict and understand translation kinetics directly from sequence.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Yeast Ribo-seq",
-      "sub": "eIF5A depletion vs WT",
-      "kind": "data"
+      "id": "dev",
+      "label": "Development",
+      "sub": "open climbing on the development data"
      },
      {
-      "id": "model",
-      "label": "Codon → pair → triad",
-      "sub": "layered, shrunk model"
+      "id": "a1",
+      "label": "Audit 1",
+      "sub": "read-only review; GO needed to open the validation holdout"
      },
      {
-      "id": "purge",
-      "label": "Homology purge",
-      "sub": "no related test genes"
+      "id": "val",
+      "label": "Validation holdout",
+      "sub": "one locked look"
      },
      {
-      "id": "held",
-      "label": "Held-out genes",
-      "sub": "30/30 checks",
-      "kind": "pass"
+      "id": "vf",
+      "label": "Final test set",
+      "sub": "one look, then spent"
      },
      {
-      "id": "ctrl",
-      "label": "Negative controls",
-      "sub": "all below zero",
-      "kind": "pass"
-     },
-     {
-      "id": "nn",
-      "label": "Neural comparison",
-      "sub": "trails when pooled",
-      "kind": "warn"
-     },
-     {
-      "id": "sign",
-      "label": "Author sign-off",
-      "sub": "typeset PDF ready",
-      "kind": "warn"
-     },
-     {
-      "id": "rel",
-      "label": "Release + DOI"
+      "id": "promo",
+      "label": "Promotion",
+      "sub": "own repository and manuscript"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "model"
-     ],
-     [
-      "model",
-      "purge"
-     ],
-     [
-      "purge",
-      "held"
-     ],
-     [
-      "held",
-      "ctrl"
-     ],
-     [
-      "held",
-      "nn"
-     ],
-     [
-      "ctrl",
-      "sign"
-     ],
-     [
-      "nn",
-      "sign"
-     ],
-     [
-      "sign",
-      "rel"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation holdout",
+      "look": "valrun"
+     },
+     {
+      "label": "final test set",
+      "look": "vaultrun"
+     }
+    ],
+    "events": [
+     {
+      "id": "weft",
+      "stage": "dev",
+      "type": "version",
+      "label": "WEFT",
+      "sub": "ideas"
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "engine"
+     },
+     {
+      "id": "v03",
+      "type": "version",
+      "label": "v0.3",
+      "sub": "frozen",
+      "note": "audited commit 41508d6"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "v0.3 freeze"
+     },
+     {
+      "id": "a1",
+      "stage": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "PSSC~S~S~HHwwwrw",
+      "date": "6 Dec"
+     },
+     {
+      "id": "v05",
+      "type": "version",
+      "label": "v0.5",
+      "sub": "dense pairs",
+      "note": "audited commit afb9e6e"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "nogo",
+      "steers": "CCHrrww"
+     },
+     {
+      "id": "v06",
+      "type": "version",
+      "label": "v0.6",
+      "sub": "double-triad",
+      "note": "audited commit 074cc17"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "v0.6 prereg"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "go",
+      "steers": "HCwwp",
+      "date": "8 Dec"
+     },
+     {
+      "id": "lk2",
+      "type": "lock",
+      "label": "validation prereg"
+     },
+     {
+      "id": "valrun",
+      "stage": "val",
+      "type": "run",
+      "label": "validation run",
+      "sub": "32/32 gates",
+      "note": "commit e197f70"
+     },
+     {
+      "id": "a4",
+      "type": "audit",
+      "label": "4",
+      "verdict": "go",
+      "steers": "Hrwp"
+     },
+     {
+      "id": "lk3",
+      "type": "lock",
+      "label": "final-test prereg"
+     },
+     {
+      "id": "a5",
+      "stage": "vf",
+      "type": "audit",
+      "label": "5",
+      "verdict": "go",
+      "steers": "Hww"
+     },
+     {
+      "id": "vaultrun",
+      "type": "run",
+      "label": "final test run",
+      "sub": "30/30 gates",
+      "note": "commit 350e7b1"
+     },
+     {
+      "id": "a6",
+      "type": "audit",
+      "label": "6",
+      "verdict": "go",
+      "steers": "www"
+     },
+     {
+      "id": "end",
+      "stage": "promo",
+      "type": "end",
+      "label": "RiboTriad",
+      "outcome": "promoted",
+      "sub": "own repo + manuscript"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Double-triad model on dense pairs",
+      "from": "v02",
+      "to": "end",
+      "end": "merge",
+      "tests": {
+       "valrun": "++++++++++++++++++++++++++++++++-",
+       "vaultrun": "++++++++++++++++++++++++++++++-"
+      },
+      "note": "the last open dot in each tier is the 3-seed neural parity gate as originally written (demoted before validation)"
+     },
+     {
+      "label": "E. coli cohorts & cross-kingdom transfer",
+      "from": "v02",
+      "to": "a1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "excluded from scope (S5)"
+     },
+     {
+      "label": "Amari 2x2 'double dissociation'",
+      "from": "v02",
+      "to": "a1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "withdrawn (S6)"
+     },
+     {
+      "label": "single-library p-values as evidence",
+      "from": "v02",
+      "to": "a2",
+      "end": "kill",
+      "style": "dashed",
+      "note": "withdrawn; held-out LL instead (S2)"
+     },
+     {
+      "label": "sparse empirical-Bayes screening",
+      "from": "v03",
+      "to": "v05",
+      "end": "kill",
+      "style": "dashed",
+      "note": "lost to dense pairs, 0/5 folds"
+     },
+     {
+      "label": "128 biophysical harmonics",
+      "from": "v05",
+      "to": "vaultrun",
+      "end": "merge",
+      "style": "dashed",
+      "tests": {
+       "vaultrun": "+++"
+      },
+      "note": "demoted to secondary at audit 3 (3/5 folds); +24.21 nats, 3/3 at the final test"
+     },
+     {
+      "label": "3-seed neural parity gate",
+      "from": "v06",
+      "to": "lk2",
+      "end": "kill",
+      "style": "dashed",
+      "note": "demoted before validation (S23, S27)"
+     }
+    ],
+    "comb": [
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'cancels every bias'"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "non-commutativity"
+     },
+     {
+      "at": "a2",
+      "mark": "narrow",
+      "text": "uncapped O3 test"
+     },
+     {
+      "at": "a2",
+      "mark": "narrow",
+      "text": "calibration 'oracle'"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "'beats the MLP'"
+     },
+     {
+      "at": "a4",
+      "mark": "narrow",
+      "text": "O2 concordance"
+     },
+     {
+      "at": "a6",
+      "mark": "narrow",
+      "text": "O2 Spearman < null"
+     },
+     {
+      "at": "a6",
+      "mark": "narrow",
+      "text": "MLP leads pooled"
+     },
+     {
+      "at": "a6",
+      "mark": "deviation",
+      "text": "E. coli, Amari dropped from scope"
+     }
     ]
    }
   },
@@ -370,82 +1285,390 @@
    "impact": "Researchers with only event coordinates (tumour mutations, viral integration sites, DNA damage, or cell-free DNA ends) can measure nucleosome geometry without a matched nucleosome map for that tissue, including in the germline and blood plasma where maps are hard to obtain. The method also catches silent 1-bp coordinate shifts in public nucleosome maps, and is packaged as an installable command-line tool.",
    "big_picture": "One fixed mouse template predicted inward-versus-outward orientation correctly in all **10 of 10** held-out human test sets, and paired naked-DNA controls confirmed that the viral and UV patterns depend on chromatin. This indicates that nucleosome geometry imposes a consistent physical constraint across many types of DNA damage and cleavage, detectable from sequence alone.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "events",
-      "label": "Genomic events",
-      "sub": "mutations, virus, cfDNA",
-      "kind": "data"
+      "id": "scope",
+      "label": "Scope",
+      "sub": "pre-CP0 review"
      },
      {
-      "id": "tmpl",
-      "label": "Mouse template",
-      "sub": "no human map needed",
-      "kind": "data"
+      "id": "cp",
+      "label": "CP0 / CP1",
+      "sub": "splits, oracles, smoke test"
      },
      {
-      "id": "single",
-      "label": "Single-site detector",
-      "sub": "dropped early",
-      "kind": "fail"
+      "id": "sb",
+      "label": "Sandbox",
+      "sub": "open climbing on the development data"
      },
      {
-      "id": "pool",
-      "label": "Pooled phase scan",
-      "sub": "10.3 bp rhythm"
+      "id": "a1",
+      "label": "Audit 1",
+      "sub": "GO needed to open the validation holdout"
      },
      {
-      "id": "held",
-      "label": "Held-out chromosomes",
-      "sub": "10/10 arms",
-      "kind": "pass"
+      "id": "val",
+      "label": "Validation holdout",
+      "sub": "one locked look"
      },
      {
-      "id": "naked",
-      "label": "Naked-DNA controls",
-      "sub": "virus + UV paired",
-      "kind": "pass"
+      "id": "hard",
+      "label": "Hardening",
+      "sub": "refusing safeguards"
      },
      {
-      "id": "draft",
-      "label": "Manuscript draft",
-      "sub": "figures done",
-      "kind": "warn"
+      "id": "vf",
+      "label": "Final test set",
+      "sub": "one look, then spent"
      },
      {
-      "id": "pre",
-      "label": "Preprint"
+      "id": "rel",
+      "label": "Release",
+      "sub": "package, manuscript"
      }
     ],
-    "edges": [
-     [
-      "events",
-      "pool"
-     ],
-     [
-      "tmpl",
-      "pool"
-     ],
-     [
-      "single",
-      "pool"
-     ],
-     [
-      "pool",
-      "held"
-     ],
-     [
-      "held",
-      "naked"
-     ],
-     [
-      "naked",
-      "draft"
-     ],
-     [
-      "draft",
-      "pre"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation holdout",
+      "look": "valrun"
+     },
+     {
+      "label": "final test set",
+      "look": "vaultrun"
+     }
+    ],
+    "events": [
+     {
+      "id": "a1",
+      "stage": "scope",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "HCSSHH~SH*rw",
+      "date": "2 Dec"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "nogo",
+      "steers": "HHw"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "go"
+     },
+     {
+      "id": "lk0",
+      "stage": "cp",
+      "type": "lock",
+      "label": "splits locked"
+     },
+     {
+      "id": "a4",
+      "type": "audit",
+      "label": "4",
+      "verdict": "nogo",
+      "steers": "RCCw",
+      "date": "3 Dec"
+     },
+     {
+      "id": "a5",
+      "type": "audit",
+      "label": "5",
+      "verdict": "go"
+     },
+     {
+      "id": "cp1",
+      "type": "checkpoint",
+      "label": "CP1",
+      "sub": "smoke test",
+      "note": "Claim A (dyad-centred oscillation, pooled) carried on and became the method; Claim B was killed here"
+     },
+     {
+      "id": "a6",
+      "type": "audit",
+      "label": "6",
+      "verdict": "conditional",
+      "steers": "RPw"
+     },
+     {
+      "id": "v01",
+      "stage": "sb",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "cancer"
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "theory"
+     },
+     {
+      "id": "v03",
+      "type": "version",
+      "label": "v0.3",
+      "sub": "integration"
+     },
+     {
+      "id": "v04",
+      "type": "version",
+      "label": "v0.4-5",
+      "sub": "TF, damage"
+     },
+     {
+      "id": "v06",
+      "type": "version",
+      "label": "v0.6-7",
+      "sub": "nulls"
+     },
+     {
+      "id": "a7",
+      "stage": "a1",
+      "type": "audit",
+      "label": "7",
+      "verdict": "nogo",
+      "steers": "CCSRRRRHw",
+      "date": "4 Dec"
+     },
+     {
+      "id": "lkf",
+      "type": "lock",
+      "label": "freeze 0cce49b"
+     },
+     {
+      "id": "a8",
+      "type": "audit",
+      "label": "8",
+      "verdict": "conditional",
+      "steers": "w"
+     },
+     {
+      "id": "lkp",
+      "type": "lock",
+      "label": "prereg f718b07"
+     },
+     {
+      "id": "valrun",
+      "stage": "val",
+      "type": "run",
+      "label": "validation run",
+      "sub": "10/12 and 3/9 tests"
+     },
+     {
+      "id": "a9",
+      "type": "audit",
+      "label": "9",
+      "verdict": "conditional",
+      "steers": "PHws"
+     },
+     {
+      "id": "a10",
+      "stage": "hard",
+      "type": "audit",
+      "label": "10",
+      "verdict": "nogo",
+      "steers": "PPPh"
+     },
+     {
+      "id": "a11",
+      "type": "audit",
+      "label": "11",
+      "verdict": "nogo",
+      "steers": "Pw"
+     },
+     {
+      "id": "lk3",
+      "type": "lock",
+      "label": "lock eab2d7cc",
+      "note": "pre-unseal lock of 58 hashes"
+     },
+     {
+      "id": "a12",
+      "type": "audit",
+      "label": "12",
+      "verdict": "go",
+      "steers": "w"
+     },
+     {
+      "id": "vaultrun",
+      "stage": "vf",
+      "type": "run",
+      "label": "final test run",
+      "sub": "all pass",
+      "note": "10/10 · 1/1 + docking · 1/1 · 2/2 across four tallies"
+     },
+     {
+      "id": "a13",
+      "type": "audit",
+      "label": "13",
+      "verdict": "go",
+      "steers": "r",
+      "date": "5 Dec"
+     },
+     {
+      "id": "pkg",
+      "stage": "rel",
+      "type": "version",
+      "label": "package",
+      "sub": "c2cb1d2"
+     },
+     {
+      "id": "end",
+      "type": "end",
+      "label": "Manuscript",
+      "outcome": "ongoing",
+      "sub": "stages M1-M4 done"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Claim B: single-window phase-invariant detector",
+      "from": "cp1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "killed at CP1"
+     },
+     {
+      "label": "Track 1: cancer signatures",
+      "from": "v01",
+      "to": "end",
+      "end": "merge",
+      "tests": {
+       "valrun": "++++++------",
+       "vaultrun": "++++++"
+      }
+     },
+     {
+      "label": "Track 2: integration",
+      "from": "v03",
+      "to": "end",
+      "end": "merge",
+      "tests": {
+       "valrun": "++-+",
+       "vaultrun": "+++"
+      }
+     },
+     {
+      "label": "Track 4: damage, plasma DNA, germline",
+      "from": "v04",
+      "to": "end",
+      "end": "merge",
+      "tests": {
+       "valrun": "+++-+",
+       "vaultrun": "++++++"
+      }
+     },
+     {
+      "label": "Track 3: TF sites (3/20 on DEV)",
+      "from": "v04",
+      "to": "valrun",
+      "end": "kill",
+      "style": "dashed",
+      "tests": {
+       "valrun": "-----"
+      },
+      "note": "retired"
+     }
+    ],
+    "comb": [
+     {
+      "at": "cp1",
+      "mark": "fail",
+      "text": "Claim B killed (single window)"
+     },
+     {
+      "at": "cp1",
+      "mark": "deviation",
+      "text": "TA-AT channel not met (signed off)"
+     },
+     {
+      "at": "a7",
+      "mark": "narrow",
+      "text": "'240x' PFV ratio"
+     },
+     {
+      "at": "a7",
+      "mark": "narrow",
+      "text": "'9/9 at p = 0.001'"
+     },
+     {
+      "at": "a7",
+      "mark": "narrow",
+      "text": "'6-4PP cell/naked 23.2'"
+     },
+     {
+      "at": "a8",
+      "mark": "narrow",
+      "text": "'opposite-phase germline'"
+     },
+     {
+      "at": "a8",
+      "mark": "narrow",
+      "text": "'8/8 strengthen'"
+     },
+     {
+      "at": "a8",
+      "mark": "narrow",
+      "text": "pioneer eviction; TF boundary"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "HIV-1 (293T) retired"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "cfDNA midpoints retired"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "6 secondary somatic arms retired"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "TF sites 0/5, retired"
+     },
+     {
+      "at": "a9",
+      "mark": "deviation",
+      "text": "naked (6-4) recurs: 'consistent with'"
+     },
+     {
+      "at": "a9",
+      "mark": "gap",
+      "text": "uncommitted scripts (disclosed)"
+     },
+     {
+      "at": "a10",
+      "mark": "gap",
+      "text": "aborted pre-check (disclosed)"
+     },
+     {
+      "at": "a13",
+      "mark": "gap",
+      "text": "doc edit during run (disclosed)"
+     },
+     {
+      "at": "a13",
+      "mark": "gap",
+      "text": "EC2 reclaimed after archive"
+     },
+     {
+      "at": "pkg",
+      "mark": "deviation",
+      "text": "Steers 26, 30, 42 -> next audit"
+     }
     ]
    }
   },
@@ -465,99 +1688,332 @@
    "impact": "Hardware teams can audit processors for correlated faults missing from their error models, such as unexpected multi-qubit couplings and persistent hotspots, and feed those findings back into decoders. On Google surface-code data, the test stayed well calibrated (0 of 2,000 false positives on clean runs), and the top suspect error links recurred across all 10 held-out runs.",
    "big_picture": "Quantum error correction relies on hardware errors behaving as the decoder assumes. A reliable test for correlated, multi-qubit faults lets teams check that assumption directly as devices scale. The method adapts the same interaction-testing framework used in our DNA sequence projects, though so far it has only been tested on one device and dataset.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Surface-code logs",
-      "sub": "Google d5 & d7",
-      "kind": "data"
+      "id": "sb",
+      "label": "Sandbox",
+      "sub": "open climbing on the development data, 7 Dec"
      },
      {
-      "id": "dual",
-      "label": "Parity-space view",
-      "sub": "pure 3- & 4-body terms"
+      "id": "a1",
+      "label": "Audit 1",
+      "sub": "read-only review; GO needed, 8-10 Dec"
      },
      {
-      "id": "strat",
-      "label": "Burst-aware tests",
-      "sub": "no collider bias"
+      "id": "val",
+      "label": "Validation holdout",
+      "sub": "one locked look"
      },
      {
-      "id": "cal",
-      "label": "Null calibration",
-      "sub": "0/2,000 false hits",
-      "kind": "pass"
-     },
-     {
-      "id": "r43",
-      "label": "4- vs 3-body split",
-      "sub": "held-out round",
-      "kind": "pass"
-     },
-     {
-      "id": "hot",
-      "label": "Hardware hotspots",
-      "sub": "recur 10/10 runs",
-      "kind": "pass"
-     },
-     {
-      "id": "xz",
-      "label": "X/Z agreement",
-      "sub": "withdrawn",
-      "kind": "fail"
+      "id": "vf",
+      "label": "Final test set",
+      "sub": "check, one look, then spent"
      },
      {
       "id": "ms",
       "label": "Manuscript",
-      "sub": "about to start",
-      "kind": "warn"
-     },
-     {
-      "id": "pre",
-      "label": "Preprint"
+      "sub": "preparation; external check"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "dual"
-     ],
-     [
-      "dual",
-      "strat"
-     ],
-     [
-      "strat",
-      "cal"
-     ],
-     [
-      "strat",
-      "r43"
-     ],
-     [
-      "strat",
-      "hot"
-     ],
-     [
-      "strat",
-      "xz"
-     ],
-     [
-      "cal",
-      "ms"
-     ],
-     [
-      "r43",
-      "ms"
-     ],
-     [
-      "hot",
-      "ms"
-     ],
-     [
-      "ms",
-      "pre"
-     ]
+    "tiers": [
+     {
+      "label": "development · 8 runs",
+      "open": true
+     },
+     {
+      "label": "validation · 16 runs",
+      "look": "valrun"
+     },
+     {
+      "label": "final test · 20 runs",
+      "look": "vaultrun"
+     },
+     {
+      "label": "external archives (Sycamore d=5, 72-qubit repetition code d=29)",
+      "look": "xrun"
+     },
+     {
+      "label": "72-qubit surface-code archives (never opened)"
+     }
+    ],
+    "events": [
+     {
+      "id": "pi",
+      "stage": "sb",
+      "type": "checkpoint",
+      "label": "PI idea",
+      "date": "7 Dec"
+     },
+     {
+      "id": "pivot",
+      "type": "version",
+      "label": "parity-space pivot"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "splits locked"
+     },
+     {
+      "id": "v01",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "7 gates"
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "probe"
+     },
+     {
+      "id": "v03",
+      "type": "version",
+      "label": "v0.3",
+      "sub": "4-body"
+     },
+     {
+      "id": "v04",
+      "type": "version",
+      "label": "v0.4",
+      "sub": "polish"
+     },
+     {
+      "id": "lkf",
+      "type": "lock",
+      "label": "freeze"
+     },
+     {
+      "id": "a1",
+      "stage": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "HCCHSwwwwp",
+      "date": "8 Dec"
+     },
+     {
+      "id": "v05",
+      "type": "version",
+      "label": "v0.5",
+      "sub": "fixes"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "nogo",
+      "steers": "PHw"
+     },
+     {
+      "id": "lkr",
+      "type": "lock",
+      "label": "runner re-lock 6852431f",
+      "sub": "11 files"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "go",
+      "steers": "r",
+      "date": "10 Dec"
+     },
+     {
+      "id": "valrun",
+      "stage": "val",
+      "type": "run",
+      "label": "validation run",
+      "sub": "16 runs; 8/9 tests passed"
+     },
+     {
+      "id": "a2b",
+      "type": "audit",
+      "label": "A2",
+      "verdict": "nogo",
+      "steers": "Hw"
+     },
+     {
+      "id": "route1",
+      "stage": "vf",
+      "type": "version",
+      "label": "Route 1",
+      "sub": "H2 out",
+      "flag": "post"
+     },
+     {
+      "id": "lkp",
+      "type": "lock",
+      "label": "lock 2c022d56",
+      "note": "pre-unseal lock"
+     },
+     {
+      "id": "pu",
+      "type": "audit",
+      "label": "PU",
+      "verdict": "go",
+      "steers": "p"
+     },
+     {
+      "id": "vaultrun",
+      "type": "run",
+      "label": "final test run",
+      "sub": "20 runs; 8/8 tests passed"
+     },
+     {
+      "id": "a3b",
+      "type": "audit",
+      "label": "A3",
+      "verdict": "go",
+      "steers": "w"
+     },
+     {
+      "id": "promo",
+      "stage": "ms",
+      "type": "checkpoint",
+      "label": "promotion",
+      "sub": "21/21 SHA256 checks"
+     },
+     {
+      "id": "xauth",
+      "type": "checkpoint",
+      "label": "PI authorises",
+      "sub": "separate external check"
+     },
+     {
+      "id": "xlock",
+      "type": "lock",
+      "label": "prereg dc05636",
+      "note": "external-check pre-registration"
+     },
+     {
+      "id": "xrun",
+      "type": "run",
+      "label": "external run",
+      "sub": "14 runs; 30fb235",
+      "note": "Sycamore x10, 72-qubit repetition code x4; read once from a cache outside the repository"
+     },
+     {
+      "id": "end",
+      "type": "end",
+      "label": "Manuscript",
+      "outcome": "ongoing",
+      "sub": "stages M1-M4"
+     }
+    ],
+    "arms": [
+     {
+      "label": "H1 calibration · H3 four-/three-body ratio · H4 triples & hotspots (pre-registered)",
+      "from": "a3",
+      "to": "vaultrun",
+      "end": "merge",
+      "tests": {
+       "valrun": "++++++++",
+       "vaultrun": "++++++++"
+      }
+     },
+     {
+      "label": "H2 X/Z stability of circuit-supported weights (pre-registered)",
+      "from": "a3",
+      "to": "valrun",
+      "end": "kill",
+      "tests": {
+       "valrun": "-"
+      },
+      "note": "failed 3 of 4 rounds, withdrawn; descriptive only, 4/5 below 0.90 again at the final test"
+     },
+     {
+      "label": "'SOTA' marginal-Wald baseline",
+      "from": "v02",
+      "to": "a1",
+      "end": "kill",
+      "note": "-> fair delta-method Wald added (S3)"
+     },
+     {
+      "label": "hits vs decoder prior as a hardware claim",
+      "from": "v02",
+      "to": "a1",
+      "end": "kill",
+      "note": "-> description of the prior only (S7)"
+     },
+     {
+      "label": "'genuine pure three-body' wording",
+      "from": "v03",
+      "to": "a1",
+      "end": "kill",
+      "note": "-> 'beyond the tested four-body term' (S8)"
+     },
+     {
+      "label": "leakage-mechanism reading of R4/3",
+      "from": "v04",
+      "to": "a1",
+      "end": "kill",
+      "note": "-> withdrawn; algebra only (S6)"
+     },
+     {
+      "label": "burst test that could not fail",
+      "from": "v04",
+      "to": "a1",
+      "end": "kill",
+      "note": "-> 2%/5% injection on real data (S2)"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v01",
+      "mark": "deviation",
+      "text": "bug fix: v0.1 review, 4 code fixes"
+     },
+     {
+      "at": "v02",
+      "mark": "deviation",
+      "text": "bug fix: v0.2 empty-cell stall, 100/1,236 cut"
+     },
+     {
+      "at": "v02",
+      "mark": "deviation",
+      "text": "bug fix: v0.2 optimiser stall -> exact gradient"
+     },
+     {
+      "at": "v03",
+      "mark": "deviation",
+      "text": "bug fix: v0.3 harness ratio 10:1 -> 35:1"
+     },
+     {
+      "at": "v03",
+      "mark": "deviation",
+      "text": "v0.3: Sycamore burst check never run"
+     },
+     {
+      "at": "v04",
+      "mark": "deviation",
+      "text": "bug fix: v0.4 duplicate quads removed (275)"
+     },
+     {
+      "at": "a2",
+      "mark": "deviation",
+      "text": "bug fix: end-to-end test, holdout flag"
+     },
+     {
+      "at": "valrun",
+      "mark": "fail",
+      "text": "H2 failed (3 of 4 rounds)"
+     },
+     {
+      "at": "route1",
+      "mark": "narrow",
+      "text": "4-body bound tightened: <= 1.60"
+     },
+     {
+      "at": "vaultrun",
+      "mark": "deviation",
+      "text": "H2 outliers located post hoc"
+     },
+     {
+      "at": "a3b",
+      "mark": "narrow",
+      "text": "literals: 10.752 and 4.30%"
+     }
     ]
    }
   },
@@ -578,71 +2034,400 @@
    "impact": "Cancer genomics groups could classify tumours by mutational process more accurately. Fixed strand-asymmetric templates separated unseen tumours with AUCs of 0.83–0.96, compared with near-chance performance from standard flanking models. The same signal distinguishes APOBEC lesions that resolve as C>G from those ending as C>A or C>T, pointing to differences in how each lesion is bypassed.",
    "big_picture": "APOBEC enzymes are among the most common sources of mutation in human cancer. Preliminary results suggest their downstream sequence signature also appears in normal tissue and in a yeast mutant. If confirmed, this links a pattern observed in tumour genomes to a specific repair step and provides a general way to infer mechanism from extended sequence context.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Mutation catalogues",
-      "sub": "cancer, germline, yeast",
-      "kind": "data"
+      "id": "sandbox",
+      "label": "Sandbox",
+      "sub": "open climbing on the development data"
      },
      {
-      "id": "scan",
-      "label": "Fast context scan",
-      "sub": "distant base pairs"
+      "id": "audit1",
+      "label": "Audit 1",
+      "sub": "read-only review; GO needed to open the validation holdout"
      },
      {
-      "id": "sym",
-      "label": "Symmetry split",
-      "sub": "duplex vs one strand"
+      "id": "val",
+      "label": "Validation holdout",
+      "sub": "one locked look"
      },
      {
-      "id": "held",
-      "label": "Held-out tumours",
-      "sub": "27/27 decisions",
-      "kind": "pass"
+      "id": "preunseal",
+      "label": "Pre-unseal audit",
+      "sub": "final pre-registration audited"
      },
      {
-      "id": "normal",
-      "label": "Normal tissue + yeast",
-      "sub": "consistent, caveated",
-      "kind": "warn"
+      "id": "vault",
+      "label": "Final test set",
+      "sub": "one look, then spent"
      },
      {
-      "id": "refs",
-      "label": "Reference checks",
-      "sub": "then typesetting",
-      "kind": "warn"
+      "id": "p3",
+      "label": "Phase 3",
+      "sub": "new pre-registered datasets; audit 4"
      },
      {
-      "id": "pre",
-      "label": "Preprint"
+      "id": "merge",
+      "label": "Merge",
+      "sub": "unified flagship manuscript"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "scan"
-     ],
-     [
-      "scan",
-      "sym"
-     ],
-     [
-      "sym",
-      "held"
-     ],
-     [
-      "held",
-      "normal"
-     ],
-     [
-      "normal",
-      "refs"
-     ],
-     [
-      "refs",
-      "pre"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation",
+      "look": "valrun"
+     },
+     {
+      "label": "final test",
+      "look": "vaultrun"
+     }
+    ],
+    "events": [
+     {
+      "id": "v01",
+      "stage": "sandbox",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "V4 engine",
+      "date": "4 Dec"
+     },
+     {
+      "id": "a0",
+      "type": "checkpoint",
+      "label": "A-0",
+      "sub": "kill gate passed"
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "KO · RFD"
+     },
+     {
+      "id": "v02b",
+      "type": "version",
+      "label": "v0.2b",
+      "sub": "freeze"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "v0.2b freeze"
+     },
+     {
+      "id": "a1",
+      "stage": "audit1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "HPWSC~wsw~ws~w"
+     },
+     {
+      "id": "a1p",
+      "type": "audit",
+      "label": "1+",
+      "verdict": "nogo",
+      "steers": "SCCPRww~p"
+     },
+     {
+      "id": "fix",
+      "type": "version",
+      "label": "fix",
+      "sub": "steers 1–19"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "nogo",
+      "steers": "HSshw"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "nogo",
+      "steers": "Ss"
+     },
+     {
+      "id": "dry",
+      "type": "checkpoint",
+      "label": "DEV dry run",
+      "sub": "9/9 tests"
+     },
+     {
+      "id": "a4",
+      "type": "audit",
+      "label": "4",
+      "verdict": "go",
+      "steers": "p"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "pre-registration",
+      "stage": "val"
+     },
+     {
+      "id": "valrun",
+      "stage": "val",
+      "type": "run",
+      "label": "validation run",
+      "sub": "9/9 tests passed"
+     },
+     {
+      "id": "aA2",
+      "type": "audit",
+      "label": "A2",
+      "verdict": "go",
+      "steers": "www"
+     },
+     {
+      "id": "v04",
+      "stage": "preunseal",
+      "type": "version",
+      "label": "v04",
+      "sub": "lock"
+     },
+     {
+      "id": "aPU",
+      "type": "audit",
+      "label": "PU",
+      "verdict": "go",
+      "steers": "h"
+     },
+     {
+      "id": "vaultrun",
+      "stage": "vault",
+      "type": "run",
+      "label": "final test run",
+      "sub": "9/9 tests"
+     },
+     {
+      "id": "aA3",
+      "type": "audit",
+      "label": "A3",
+      "verdict": "go",
+      "steers": "w"
+     },
+     {
+      "id": "p3t",
+      "stage": "p3",
+      "type": "checkpoint",
+      "label": "Phase 3 triage",
+      "sub": "new data · 6 Dec"
+     },
+     {
+      "id": "p3a",
+      "type": "run",
+      "label": "P3-A",
+      "sub": "germline DNM+HGDP 8/12"
+     },
+     {
+      "id": "p3b",
+      "type": "run",
+      "label": "P3-B",
+      "sub": "POG570 4→5/5 after strand fix"
+     },
+     {
+      "id": "p3e",
+      "type": "run",
+      "label": "P3-E",
+      "sub": "yeast Ung1+AID 5/10"
+     },
+     {
+      "id": "p3c",
+      "type": "run",
+      "label": "P3-C",
+      "sub": "normal tissue 9/16"
+     },
+     {
+      "id": "aA4",
+      "type": "audit",
+      "label": "A4",
+      "verdict": "conditional",
+      "steers": "WSPhwssrrwp",
+      "date": "8 Dec"
+     },
+     {
+      "id": "end",
+      "stage": "merge",
+      "type": "end",
+      "label": "Flagship merge",
+      "outcome": "ongoing",
+      "sub": "merged 8 Dec",
+      "date": "8 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "germline arm: 1000G chr22 → chr18 → chr20",
+      "from": "a0",
+      "to": "aA4",
+      "end": "merge",
+      "tests": {
+       "valrun": "++++",
+       "vaultrun": "++++",
+       "p3a": "++++----++++"
+      }
+     },
+     {
+      "label": "replication arm (H3): OK-seq strand",
+      "from": "v02",
+      "to": "aA4",
+      "end": "merge",
+      "tests": {
+       "p3b": "+++++"
+      },
+      "note": "v1 strand test fixed after audit (4/5 → 5/5)"
+     },
+     {
+      "label": "knockout arm: UNG2/REV1 clones → yeast",
+      "from": "v02",
+      "to": "aA4",
+      "end": "merge",
+      "style": "dashed",
+      "tests": {
+       "p3e": "+++++-----"
+      }
+     },
+     {
+      "label": "small-N rescue (Zou 2021)",
+      "from": "v02",
+      "to": "a1p",
+      "end": "kill",
+      "style": "dashed",
+      "note": "'6.0× rescue' used unequal thresholds; exploratory only"
+     },
+     {
+      "label": "non-APOBEC: Stone's throw",
+      "from": "v02b",
+      "to": "a1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "'universal Pyr>G law' contradicted by its own table; germline part kept"
+     },
+     {
+      "label": "expression",
+      "from": "v02",
+      "to": "a1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "Xena n = 11 dropped; moved to POG570 RNA-seq in P3-B"
+     },
+     {
+      "label": "LOO-Radon hairpin",
+      "from": "v04",
+      "to": "aPU",
+      "end": "kill",
+      "style": "dashed",
+      "note": "DEV only, not promoted"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "A3A vs A3B mixture"
+     },
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "indirect Markov chain"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'REV1 primer grip'"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'algebraically polar'"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'C>A vs C>T dead null'"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "v1 burn → scope ruling"
+     },
+     {
+      "at": "a1p",
+      "mark": "narrow",
+      "text": "'4.65× rescue' factored"
+     },
+     {
+      "at": "a2",
+      "mark": "narrow",
+      "text": "few-cluster donor test"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "model-SE equivalence"
+     },
+     {
+      "at": "aA3",
+      "mark": "narrow",
+      "text": "post hoc 86/14 split"
+     },
+     {
+      "at": "aA3",
+      "mark": "narrow",
+      "text": "DEV 0.93 as the size"
+     },
+     {
+      "at": "p3b",
+      "mark": "fail",
+      "text": "P3-B v1 strand bug"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "unpenalised NNLS QC"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "'NanoSeq replicates'"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "Moore as independent"
+     },
+     {
+      "at": "p3e",
+      "mark": "fail",
+      "text": "YTCW > RTCW"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "'specificity boundary'"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "'proves' post-Ung1"
+     },
+     {
+      "at": "p3t",
+      "mark": "deviation",
+      "text": "P3-D, P3-F not run"
+     },
+     {
+      "at": "p3t",
+      "mark": "deviation",
+      "text": "quarantined datasets"
+     }
     ]
    }
   },
@@ -670,85 +2455,399 @@
    "big_picture": "Mutational signatures record the history of DNA damage in a genome. Separating strand-symmetric from strand-asymmetric effects splits that record into two stages: target selection driven by DNA shape, followed by the repair pathway that determines the final base change.",
    "doi": "10.0000/demo.placeholder",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "pcawg",
-      "label": "PCAWG tumours",
-      "sub": "1,831 donors",
-      "kind": "data"
+      "id": "sandbox",
+      "label": "Sandbox",
+      "sub": "open climbing on the development data"
      },
      {
-      "id": "scan",
-      "label": "Exhaustive scan",
-      "sub": "all pairs ±15 bp"
+      "id": "audit1",
+      "label": "Audit 1",
+      "sub": "read-only review; GO needed to open the validation holdout"
      },
      {
-      "id": "held",
-      "label": "Held-out donors",
-      "sub": "244 / 275 replicate",
-      "kind": "pass"
+      "id": "val",
+      "label": "Validation holdout",
+      "sub": "one locked look"
      },
      {
-      "id": "ext",
-      "label": "External tumours",
-      "sub": "252 / 275 replicate",
-      "kind": "pass"
+      "id": "preunseal",
+      "label": "Pre-unseal audit",
+      "sub": "final pre-registration audited"
      },
      {
-      "id": "sym",
-      "label": "Symmetry split",
-      "sub": "RC-even vs RC-odd"
+      "id": "vault",
+      "label": "Final test set",
+      "sub": "one look, then spent"
      },
      {
-      "id": "prereg",
-      "label": "Pre-registered tests",
-      "sub": "locked before running"
+      "id": "p3",
+      "label": "Phase 3",
+      "sub": "new pre-registered datasets; audit 4"
      },
      {
-      "id": "germ",
-      "label": "Germline + normal tissue",
-      "kind": "pass"
-     },
-     {
-      "id": "yeast",
-      "label": "Yeast knockouts",
-      "sub": "causal check",
-      "kind": "pass"
+      "id": "merge",
+      "label": "Merge",
+      "sub": "unified flagship manuscript"
      }
     ],
-    "edges": [
-     [
-      "pcawg",
-      "scan"
-     ],
-     [
-      "scan",
-      "held"
-     ],
-     [
-      "scan",
-      "ext"
-     ],
-     [
-      "held",
-      "sym"
-     ],
-     [
-      "ext",
-      "sym"
-     ],
-     [
-      "sym",
-      "prereg"
-     ],
-     [
-      "prereg",
-      "germ"
-     ],
-     [
-      "prereg",
-      "yeast"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation",
+      "look": "valrun"
+     },
+     {
+      "label": "final test",
+      "look": "vaultrun"
+     }
+    ],
+    "events": [
+     {
+      "id": "v01",
+      "stage": "sandbox",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "V4 engine",
+      "date": "4 Dec"
+     },
+     {
+      "id": "a0",
+      "type": "checkpoint",
+      "label": "A-0",
+      "sub": "kill gate passed"
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "KO · RFD"
+     },
+     {
+      "id": "v02b",
+      "type": "version",
+      "label": "v0.2b",
+      "sub": "freeze"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "v0.2b freeze"
+     },
+     {
+      "id": "a1",
+      "stage": "audit1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "HPWSC~wsw~ws~w"
+     },
+     {
+      "id": "a1p",
+      "type": "audit",
+      "label": "1+",
+      "verdict": "nogo",
+      "steers": "SCCPRww~p"
+     },
+     {
+      "id": "fix",
+      "type": "version",
+      "label": "fix",
+      "sub": "steers 1–19"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "nogo",
+      "steers": "HSshw"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "nogo",
+      "steers": "Ss"
+     },
+     {
+      "id": "dry",
+      "type": "checkpoint",
+      "label": "DEV dry run",
+      "sub": "9/9 tests"
+     },
+     {
+      "id": "a4",
+      "type": "audit",
+      "label": "4",
+      "verdict": "go",
+      "steers": "p"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "pre-registration",
+      "stage": "val"
+     },
+     {
+      "id": "valrun",
+      "stage": "val",
+      "type": "run",
+      "label": "validation run",
+      "sub": "9/9 tests passed"
+     },
+     {
+      "id": "aA2",
+      "type": "audit",
+      "label": "A2",
+      "verdict": "go",
+      "steers": "www"
+     },
+     {
+      "id": "v04",
+      "stage": "preunseal",
+      "type": "version",
+      "label": "v04",
+      "sub": "lock"
+     },
+     {
+      "id": "aPU",
+      "type": "audit",
+      "label": "PU",
+      "verdict": "go",
+      "steers": "h"
+     },
+     {
+      "id": "vaultrun",
+      "stage": "vault",
+      "type": "run",
+      "label": "final test run",
+      "sub": "9/9 tests"
+     },
+     {
+      "id": "aA3",
+      "type": "audit",
+      "label": "A3",
+      "verdict": "go",
+      "steers": "w"
+     },
+     {
+      "id": "p3t",
+      "stage": "p3",
+      "type": "checkpoint",
+      "label": "Phase 3 triage",
+      "sub": "new data · 6 Dec"
+     },
+     {
+      "id": "p3a",
+      "type": "run",
+      "label": "P3-A",
+      "sub": "germline DNM+HGDP 8/12"
+     },
+     {
+      "id": "p3b",
+      "type": "run",
+      "label": "P3-B",
+      "sub": "POG570 4→5/5 after strand fix"
+     },
+     {
+      "id": "p3e",
+      "type": "run",
+      "label": "P3-E",
+      "sub": "yeast Ung1+AID 5/10"
+     },
+     {
+      "id": "p3c",
+      "type": "run",
+      "label": "P3-C",
+      "sub": "normal tissue 9/16"
+     },
+     {
+      "id": "aA4",
+      "type": "audit",
+      "label": "A4",
+      "verdict": "conditional",
+      "steers": "WSPhwssrrwp",
+      "date": "8 Dec"
+     },
+     {
+      "id": "end",
+      "stage": "merge",
+      "type": "end",
+      "label": "preprint",
+      "outcome": "promoted",
+      "date": "8 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "germline arm: 1000G chr22 → chr18 → chr20",
+      "from": "a0",
+      "to": "aA4",
+      "end": "merge",
+      "tests": {
+       "valrun": "++++",
+       "vaultrun": "++++",
+       "p3a": "++++----++++"
+      }
+     },
+     {
+      "label": "replication arm (H3): OK-seq strand",
+      "from": "v02",
+      "to": "aA4",
+      "end": "merge",
+      "tests": {
+       "p3b": "+++++"
+      },
+      "note": "v1 strand test fixed after audit (4/5 → 5/5)"
+     },
+     {
+      "label": "knockout arm: UNG2/REV1 clones → yeast",
+      "from": "v02",
+      "to": "aA4",
+      "end": "merge",
+      "style": "dashed",
+      "tests": {
+       "p3e": "+++++-----"
+      }
+     },
+     {
+      "label": "small-N rescue (Zou 2021)",
+      "from": "v02",
+      "to": "a1p",
+      "end": "kill",
+      "style": "dashed",
+      "note": "'6.0× rescue' used unequal thresholds; exploratory only"
+     },
+     {
+      "label": "non-APOBEC: Stone's throw",
+      "from": "v02b",
+      "to": "a1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "'universal Pyr>G law' contradicted by its own table; germline part kept"
+     },
+     {
+      "label": "expression",
+      "from": "v02",
+      "to": "a1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "Xena n = 11 dropped; moved to POG570 RNA-seq in P3-B"
+     },
+     {
+      "label": "LOO-Radon hairpin",
+      "from": "v04",
+      "to": "aPU",
+      "end": "kill",
+      "style": "dashed",
+      "note": "DEV only, not promoted"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "A3A vs A3B mixture"
+     },
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "indirect Markov chain"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'REV1 primer grip'"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'algebraically polar'"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'C>A vs C>T dead null'"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "v1 burn → scope ruling"
+     },
+     {
+      "at": "a1p",
+      "mark": "narrow",
+      "text": "'4.65× rescue' factored"
+     },
+     {
+      "at": "a2",
+      "mark": "narrow",
+      "text": "few-cluster donor test"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "model-SE equivalence"
+     },
+     {
+      "at": "aA3",
+      "mark": "narrow",
+      "text": "post hoc 86/14 split"
+     },
+     {
+      "at": "aA3",
+      "mark": "narrow",
+      "text": "DEV 0.93 as the size"
+     },
+     {
+      "at": "p3b",
+      "mark": "fail",
+      "text": "P3-B v1 strand bug"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "unpenalised NNLS QC"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "'NanoSeq replicates'"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "Moore as independent"
+     },
+     {
+      "at": "p3e",
+      "mark": "fail",
+      "text": "YTCW > RTCW"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "'specificity boundary'"
+     },
+     {
+      "at": "aA4",
+      "mark": "narrow",
+      "text": "'proves' post-Ung1"
+     },
+     {
+      "at": "p3t",
+      "mark": "deviation",
+      "text": "P3-D, P3-F not run"
+     },
+     {
+      "at": "p3t",
+      "mark": "deviation",
+      "text": "quarantined datasets"
+     }
     ]
    }
   },
@@ -767,72 +2866,104 @@
    "tried": "We searched for a ~10.3-bp nucleosome periodicity in the positions of DNA repair mutations and breakpoints across cancer genomes, comparing end-joining pathways, circular versus linear amplicons, and two APOBEC mutation classes.",
    "why_failed": "Once we controlled for local sequence, recurrent breakpoints, and donor clustering, none of the comparisons met our pre-set threshold (a donor-replicated periodicity at p ≤ 0.01 with a 3-fold effect). The strongest signal reached only p ≈ 0.06, so we stopped early.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "PCAWG + HMF cancers",
-      "sub": "breakpoints + SNVs",
-      "kind": "data"
+      "id": "hold",
+      "label": "Scaffold",
+      "sub": "on hold until upstream tracks cleared audit"
      },
      {
-      "id": "ctl",
-      "label": "Controls",
-      "sub": "sequence, motif, donors"
+      "id": "g0",
+      "label": "Gate 0 smoke",
+      "sub": "development data only, no downloads"
      },
      {
-      "id": "a",
-      "label": "End-joining contrasts",
-      "sub": "no 10 bp phase",
-      "kind": "fail"
-     },
-     {
-      "id": "b",
-      "label": "Circular DNA contrasts",
-      "sub": "no 10 bp phase",
-      "kind": "fail"
-     },
-     {
-      "id": "c",
-      "label": "APOBEC mutation types",
-      "sub": "flat rhythm",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Stopped early",
-      "sub": "first check failed",
-      "kind": "stop"
+      "id": "close",
+      "label": "Closed",
+      "sub": "fast-kill"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "ctl"
-     ],
-     [
-      "ctl",
-      "a"
-     ],
-     [
-      "ctl",
-      "b"
-     ],
-     [
-      "ctl",
-      "c"
-     ],
-     [
-      "a",
-      "stop"
-     ],
-     [
-      "b",
-      "stop"
-     ],
-     [
-      "c",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v00",
+      "stage": "hold",
+      "type": "version",
+      "label": "v0.0",
+      "sub": "scaffold",
+      "date": "4 Dec"
+     },
+     {
+      "id": "lk1",
+      "stage": "g0",
+      "type": "lock",
+      "label": "split guard",
+      "date": "6 Dec",
+      "note": "Cross-repo development-only split locked in code and protocol."
+     },
+     {
+      "id": "v01",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "Gate 0 run",
+      "note": "Both arms run; all 3 oracle-fail checks passed; internal review caught a variance-scaling bug and it was fixed."
+     },
+     {
+      "id": "end",
+      "stage": "close",
+      "type": "end",
+      "label": "chromatin-repair",
+      "outcome": "killed",
+      "sub": "Gate 0 fast-kill",
+      "date": "6 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Arm A: TMEJ vs c-NHEJ, ecDNA closure",
+      "from": "v01",
+      "end": "kill",
+      "note": "no 10.3-bp phasing; best R_nb 1.34 (needed 3)"
+     },
+     {
+      "label": "Arm B: REV1 SBS13 C>G vs C>T",
+      "from": "v01",
+      "end": "kill",
+      "note": "rotational signal flat; p_swap 0.064"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "Arm A: no contrast reached R_nb >= 3 or p_swap <= 0.01"
+     },
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "Arm B: C>G vs C>T, R_nb = 0.50, p = 0.86"
+     },
+     {
+      "at": "v01",
+      "mark": "narrow",
+      "text": "recurrent-breakpoint spike (p = 0.001) vanished on dedup"
+     },
+     {
+      "at": "v01",
+      "mark": "deviation",
+      "text": "swap-test scaling bug fixed (p 0.005 -> 0.013)"
+     }
     ]
    }
   },
@@ -851,64 +2982,125 @@
    "tried": "We fitted extreme-value graphical models to 27 routine blood biomarkers from 18,365 US adults to look for extreme abnormalities that co-occur across organs, then tested whether a resulting cascade score improves 5-year mortality prediction.",
    "why_failed": "The joint tails of the biomarkers were nearly Gaussian, and none of the 298 organ pairs replicated under our strict threshold. The cascade score added nothing to a standard age, sex, and clinical baseline (C-index +0.0001), and a flexible machine-learning check found no hidden signal either.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "NHANES 1999-2018",
-      "sub": "27 biomarkers",
-      "kind": "data"
+      "id": "pre",
+      "label": "Pre-flight",
+      "sub": "locks and self-test before any real run"
      },
      {
-      "id": "null",
-      "label": "Copula null",
-      "sub": "tails near-Gaussian"
+      "id": "gate",
+      "label": "v0.1 gate",
+      "sub": "pre-registered falsification, development data"
      },
      {
-      "id": "g1",
-      "label": "Cross-organ tail pairs",
-      "sub": "0 of 298 replicate",
-      "kind": "fail"
-     },
-     {
-      "id": "g2",
-      "label": "5-year mortality",
-      "sub": "C-index change ~0",
-      "kind": "fail"
-     },
-     {
-      "id": "ml",
-      "label": "Machine-learning check",
-      "sub": "no hidden signal",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Dropped",
-      "sub": "held-out data unused",
-      "kind": "stop"
+      "id": "close",
+      "label": "Closed",
+      "sub": ""
      }
     ],
-    "edges": [
-     [
-      "data",
-      "null"
-     ],
-     [
-      "null",
-      "g1"
-     ],
-     [
-      "g1",
-      "g2"
-     ],
-     [
-      "g2",
-      "ml"
-     ],
-     [
-      "ml",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v00",
+      "stage": "pre",
+      "type": "version",
+      "label": "v0.0",
+      "sub": "scaffold",
+      "date": "6 Dec"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "split protocol 0ecbd77f"
+     },
+     {
+      "id": "lk2",
+      "type": "lock",
+      "label": "data checksums f199b77b",
+      "note": "137 raw files checksummed."
+     },
+     {
+      "id": "lk3",
+      "type": "lock",
+      "label": "eval harness 34055695",
+      "note": "Locked after its self-test passed all four oracle-fail and positive-control checks."
+     },
+     {
+      "id": "v01",
+      "stage": "gate",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "gate run"
+     },
+     {
+      "id": "rv",
+      "type": "audit",
+      "label": "R",
+      "verdict": "pass",
+      "note": "Internal clean-context review: no bugs, sign errors or leakage."
+     },
+     {
+      "id": "end",
+      "stage": "close",
+      "type": "end",
+      "label": "NHANES extremal",
+      "outcome": "dropped",
+      "sub": "v0.1 kill",
+      "date": "6 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Arm 1: tail emergence vs t-copula null",
+      "from": "v01",
+      "end": "kill",
+      "note": "0 / 298 pairs replicated (needed 3)"
+     },
+     {
+      "label": "Arm 2: 5-year mortality discrimination",
+      "from": "v01",
+      "end": "kill",
+      "note": "dC = -0.0001 over baseline"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "tails near-Gaussian: nu = 22.8"
+     },
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "0 / 298 pairs pass the strict replicated bound"
+     },
+     {
+      "at": "v01",
+      "mark": "narrow",
+      "text": "relaxed bound: 7 pairs, only 1 replicates"
+     },
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "cascade score: dC = -0.0001 (CI -0.0007..+0.0006)"
+     },
+     {
+      "at": "v01",
+      "mark": "fail",
+      "text": "boosted-tree benchmark also no gain: +0.0016, p = 0.42"
+     }
     ]
    }
   },
@@ -927,86 +3119,157 @@
    "tried": "We built an alignment-free method to detect non-canonical RNA stems and pseudoknots missed by standard folding software, and tested it on bacterial terminators, a NusA deletion dataset, and viral frameshift pseudoknots.",
    "why_failed": "Simpler tools already accounted for every candidate it flagged: a 6-letter motif search beat it on terminator tetraloops (p = 2.7e-9), and standard folding energy matched it. Both the pseudoknot and NusA tests came back negative, and the strand-asymmetry signal disappeared under a small parameter change.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Bacterial + viral RNA",
-      "sub": "Rend-seq, frameshifts",
-      "kind": "data"
+      "id": "sb",
+      "label": "Sandbox",
+      "sub": "synthetic gate, then open climbing on development data"
      },
      {
-      "id": "m",
-      "label": "Boltzmann stem finder",
-      "sub": "alignment-free"
+      "id": "fz",
+      "label": "Audit 1",
+      "sub": "frozen candidate, read-only review"
      },
      {
-      "id": "a",
-      "label": "Terminator tetraloops",
-      "sub": "simple motif wins",
-      "kind": "fail"
-     },
-     {
-      "id": "b",
-      "label": "Strand asymmetry",
-      "sub": "p 0.004 to 0.17",
-      "kind": "fail"
-     },
-     {
-      "id": "c",
-      "label": "Viral pseudoknots",
-      "sub": "noise",
-      "kind": "fail"
-     },
-     {
-      "id": "d",
-      "label": "NusA deletion",
-      "sub": "gain −0.011",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Dropped",
-      "sub": "held-out data unused",
-      "kind": "stop"
+      "id": "park",
+      "label": "Parked",
+      "sub": ""
      }
     ],
-    "edges": [
-     [
-      "data",
-      "m"
-     ],
-     [
-      "m",
-      "a"
-     ],
-     [
-      "m",
-      "b"
-     ],
-     [
-      "m",
-      "c"
-     ],
-     [
-      "m",
-      "d"
-     ],
-     [
-      "a",
-      "stop"
-     ],
-     [
-      "b",
-      "stop"
-     ],
-     [
-      "c",
-      "stop"
-     ],
-     [
-      "d",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v01",
+      "stage": "sb",
+      "type": "version",
+      "label": "v0.1",
+      "sub": "synthetic gate",
+      "date": "4 Dec",
+      "note": "Four adversarial nulls plus planted hairpins."
+     },
+     {
+      "id": "v02",
+      "type": "version",
+      "label": "v0.2",
+      "sub": "real-data gate"
+     },
+     {
+      "id": "v03",
+      "type": "version",
+      "label": "v0.3",
+      "sub": "triads, pillars C+D"
+     },
+     {
+      "id": "lk1",
+      "stage": "fz",
+      "type": "lock",
+      "label": "script locks",
+      "note": "SHA256 locks on the split protocol and all analysis scripts; 59/59 parity checks passed."
+     },
+     {
+      "id": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "CCCSSSHrwwprcp",
+      "note": "NO-GO on opening the validation holdout: 7 blocking, 7 wording."
+     },
+     {
+      "id": "end",
+      "stage": "park",
+      "type": "end",
+      "label": "WEFT-Radon",
+      "outcome": "dropped",
+      "sub": "parked",
+      "date": "5 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Pillar A: terminator stems and tetraloops",
+      "from": "v01",
+      "to": "a1",
+      "end": "kill",
+      "note": "not RNAfold-blind: a 6-mer regex does better"
+     },
+     {
+      "label": "Pillar B: WT vs dnusA",
+      "from": "v02",
+      "to": "v03",
+      "end": "kill",
+      "style": "dashed",
+      "note": "no gain over RNAfold (dR2 = -0.011)"
+     },
+     {
+      "label": "Pillar C: Mikl pseudoknots",
+      "from": "v03",
+      "end": "kill",
+      "style": "dashed",
+      "note": "3/8 backbones positive, 5/8 negative"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v02",
+      "mark": "fail",
+      "text": "WT vs dnusA: dR2 = -0.0113 vs RNAfold + U-tract"
+     },
+     {
+      "at": "v03",
+      "mark": "fail",
+      "text": "Pillar C: gains of mixed sign"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "loop-pairing null rejected 12-73% of the time"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "6-mer regex beats the method (p = 2.7e-9)"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "s=3 pair statistics fire without any pairing"
+     },
+     {
+      "at": "a1",
+      "mark": "fail",
+      "text": "no valid E. coli validation holdout exists"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "B. subtilis GU-vs-AC hit fragile: +2.64 -> +0.95"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'RNAfold-blind' and 'breakthrough' withdrawn"
+     },
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "'centred' estimator not centred (-0.41 offset)"
+     },
+     {
+      "at": "a1",
+      "mark": "gap",
+      "text": "seal documentation gaps"
+     }
     ]
    }
   },
@@ -1025,92 +3288,261 @@
    "tried": "We built a calibrated residual scanner to find short-range sequence patterns missed by deep DNA and RNA models, and ran it on splicing, germline mutation, and promoter models. The statistical test itself passed all calibration checks.",
    "why_failed": "Only one of the three domains showed any leftover signal, and it turned out to be an experimental artefact from synthetic plasmid junctions that did not transfer to native human promoters (r = −0.06). Models trained on large real datasets already capture this local syntax, leaving no practical gap to exploit.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Splicing, mutation, promoters",
-      "sub": "3 target areas",
-      "kind": "data"
+      "id": "pre",
+      "label": "Scoping",
+      "sub": "plan, specs, data provenance"
      },
      {
-      "id": "cal",
-      "label": "Calibration checks",
-      "sub": "nulls + broken oracles",
-      "kind": "pass"
+      "id": "cp0a",
+      "label": "Checkpoint 0a",
+      "sub": "splits and calibration data"
      },
      {
-      "id": "scan",
-      "label": "Residual scan",
-      "sub": "pre-registered bar"
+      "id": "cp0b",
+      "label": "Checkpoint 0b",
+      "sub": "calibration gate"
      },
      {
-      "id": "spl",
-      "label": "Splicing model",
-      "sub": "no gap left",
-      "kind": "fail"
+      "id": "cp1",
+      "label": "Checkpoint 1",
+      "sub": "dev-data smoke test"
      },
      {
-      "id": "mut",
-      "label": "Germline rates",
-      "sub": "below bar",
-      "kind": "fail"
-     },
-     {
-      "id": "pro",
-      "label": "Promoter assay",
-      "sub": "synthetic artefact",
-      "kind": "warn"
-     },
-     {
-      "id": "ext",
-      "label": "Real K562 promoters",
-      "sub": "r = −0.06",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Killed",
-      "sub": "clean stop",
-      "kind": "stop"
+      "id": "kill",
+      "label": "Attribution and kill"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "cal"
-     ],
-     [
-      "cal",
-      "scan"
-     ],
-     [
-      "scan",
-      "spl"
-     ],
-     [
-      "scan",
-      "mut"
-     ],
-     [
-      "scan",
-      "pro"
-     ],
-     [
-      "pro",
-      "ext"
-     ],
-     [
-      "spl",
-      "stop"
-     ],
-     [
-      "mut",
-      "stop"
-     ],
-     [
-      "ext",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v0",
+      "stage": "pre",
+      "type": "version",
+      "label": "Scaffold",
+      "sub": "4-floor auditor plan",
+      "date": "1 Dec"
+     },
+     {
+      "id": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "HH*HHCCHSPwwp",
+      "date": "2 Dec"
+     },
+     {
+      "id": "v1",
+      "type": "version",
+      "label": "Pass 1 fixes",
+      "sub": "steers 1, 3–12"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "conditional",
+      "steers": "Cpw"
+     },
+     {
+      "id": "lk0",
+      "stage": "cp0a",
+      "type": "lock",
+      "label": "20 manifests"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "nogo",
+      "steers": "CSHPw"
+     },
+     {
+      "id": "v2",
+      "type": "version",
+      "label": "CP0a fixes",
+      "sub": "steers 16–20"
+     },
+     {
+      "id": "lk1",
+      "type": "lock",
+      "label": "24 manifests",
+      "date": "3 Dec"
+     },
+     {
+      "id": "a4",
+      "type": "audit",
+      "label": "4",
+      "verdict": "conditional",
+      "steers": "Cw"
+     },
+     {
+      "id": "v3",
+      "stage": "cp0b",
+      "type": "version",
+      "label": "Stage-1 auditor",
+      "sub": "null suites"
+     },
+     {
+      "id": "a5",
+      "type": "audit",
+      "label": "5",
+      "verdict": "nogo",
+      "steers": "PCCCw"
+     },
+     {
+      "id": "v4",
+      "type": "version",
+      "label": "CP0b fixes",
+      "sub": "steers 23–27"
+     },
+     {
+      "id": "gA",
+      "type": "checkpoint",
+      "label": "Gate A rerun",
+      "sub": "23/23 null cells"
+     },
+     {
+      "id": "a6",
+      "type": "audit",
+      "label": "6",
+      "verdict": "conditional",
+      "steers": "PCw"
+     },
+     {
+      "id": "frz",
+      "stage": "cp1",
+      "type": "checkpoint",
+      "label": "CP1 freeze",
+      "sub": "Gate B: 1 of 3"
+     },
+     {
+      "id": "a7",
+      "type": "audit",
+      "label": "7",
+      "verdict": "nogo",
+      "steers": "RCrrrw"
+     },
+     {
+      "id": "s31",
+      "stage": "kill",
+      "type": "version",
+      "label": "Attribution run",
+      "sub": "promoter signal",
+      "date": "4 Dec"
+     },
+     {
+      "id": "end",
+      "stage": "kill",
+      "type": "end",
+      "label": "Killed",
+      "outcome": "killed",
+      "sub": "clean kill",
+      "date": "4 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Habitat 1 (first data): MFASS exons",
+      "from": "v1",
+      "to": "lk1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "demoted: 161 effective rows after paralog filter"
+     },
+     {
+      "label": "Habitat 1: splicing, Pangolin vs SpliceAI",
+      "from": "lk1",
+      "to": "frz",
+      "end": "kill",
+      "note": "no boostable residual: ΔR² ≈ 0 vs 0.005 bar"
+     },
+     {
+      "label": "Habitat 2: germline mutation (Baymer)",
+      "from": "lk0",
+      "to": "frz",
+      "end": "kill",
+      "note": "+0.00056 bits/site vs 0.002 bar"
+     },
+     {
+      "label": "Habitat 3: core promoters (HARPE)",
+      "from": "lk0",
+      "to": "s31",
+      "end": "kill",
+      "note": "passed as written; no transfer to native promoters (r = −0.06)"
+     },
+     {
+      "label": "Control: Loop-seq",
+      "from": "v3",
+      "to": "frz",
+      "end": "kill",
+      "style": "dashed",
+      "note": "non-gating control; inconclusive"
+     }
+    ],
+    "comb": [
+     {
+      "at": "a1",
+      "mark": "deviation",
+      "text": "Go gate could not fail; rewritten"
+     },
+     {
+      "at": "a1",
+      "mark": "deviation",
+      "text": "prior-exposure steer waived by O.J.R."
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "post hoc floor withdrawn; Habitat 1 swapped"
+     },
+     {
+      "at": "a5",
+      "mark": "gap",
+      "text": "failing runs not in git"
+     },
+     {
+      "at": "a5",
+      "mark": "narrow",
+      "text": "oracles passed by hard-coded branch"
+     },
+     {
+      "at": "a6",
+      "mark": "gap",
+      "text": "approval existed only in builder's words"
+     },
+     {
+      "at": "frz",
+      "mark": "fail",
+      "text": "Gate B: 1 of 3 habitats passed"
+     },
+     {
+      "at": "a7",
+      "mark": "narrow",
+      "text": "'Roulette ceiling' comparison uncalibrated"
+     },
+     {
+      "at": "a7",
+      "mark": "narrow",
+      "text": "Loop-seq 'pass' only suggestive"
+     },
+     {
+      "at": "s31",
+      "mark": "fail",
+      "text": "promoter signal: plasmid artefact"
+     }
     ]
    }
   },
@@ -1129,71 +3561,154 @@
    "tried": "We set out to detect interacting drug-resistance mutations in tuberculosis, gonorrhoea, and pneumococcus using a mixed model that corrects for isolate relatedness, beginning with calibration checks on null data.",
    "why_failed": "The model produced far too many false positives under the null (family-wise error 0.54 against a 0.065 target), and a key calibration check failed. At the same time, most of the planned datasets lacked sufficient genetic variation or statistical power, including all three control cases, so we stopped before running any discovery tests.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Resistance genomes",
-      "sub": "TB, gonorrhoea, pneumococcus",
-      "kind": "data"
+      "id": "pre",
+      "label": "Pre-CP0",
+      "sub": "scope, maths, split design"
      },
      {
-      "id": "mod",
-      "label": "Relatedness-corrected model"
+      "id": "cp0",
+      "label": "Checkpoint 0",
+      "sub": "calibration, power and abort rules"
      },
      {
-      "id": "cal",
-      "label": "Null calibration",
-      "sub": "FWER 0.54 vs 0.065",
-      "kind": "fail"
-     },
-     {
-      "id": "pan",
-      "label": "Neutral SNP panels",
-      "sub": "7 of 100 needed",
-      "kind": "fail"
-     },
-     {
-      "id": "pow",
-      "label": "Power per dataset",
-      "sub": "most arms aborted",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Closed",
-      "sub": "no discovery run",
-      "kind": "stop"
+      "id": "kill",
+      "label": "Decision"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "mod"
-     ],
-     [
-      "mod",
-      "cal"
-     ],
-     [
-      "mod",
-      "pan"
-     ],
-     [
-      "data",
-      "pow"
-     ],
-     [
-      "cal",
-      "stop"
-     ],
-     [
-      "pan",
-      "stop"
-     ],
-     [
-      "pow",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v0",
+      "stage": "pre",
+      "type": "version",
+      "label": "Seed repo",
+      "sub": "pre-CP0 plan",
+      "date": "2 Dec"
+     },
+     {
+      "id": "a0",
+      "type": "audit",
+      "label": "0",
+      "verdict": "nogo",
+      "steers": "PCSHSHSSSwpc"
+     },
+     {
+      "id": "v1",
+      "type": "version",
+      "label": "Steer fixes",
+      "sub": "steers 1–12"
+     },
+     {
+      "id": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "go",
+      "steers": "wp"
+     },
+     {
+      "id": "cp0",
+      "stage": "cp0",
+      "type": "checkpoint",
+      "label": "CP0 run",
+      "sub": "Gate 1 fail; arms abort"
+     },
+     {
+      "id": "end",
+      "stage": "kill",
+      "type": "end",
+      "label": "Closed at CP0",
+      "outcome": "killed",
+      "sub": "zero CP1 contrasts run",
+      "date": "2 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Pillar 1: LMM-residual WEFT",
+      "from": "v1",
+      "to": "cp0",
+      "end": "kill",
+      "note": "synthetic FWER 0.538 vs ≤ 0.065 bar; one toggle-off check failed"
+     },
+     {
+      "label": "Pillar 2: sister-clade MIC contrasts",
+      "from": "v1",
+      "end": "kill",
+      "style": "dashed",
+      "note": "locked behind Pillar 1; cancelled with it"
+     },
+     {
+      "label": "CRyPTIC M. tuberculosis",
+      "from": "a1",
+      "to": "cp0",
+      "end": "kill",
+      "note": "4/7 arms aborted, incl. all 3 masking controls"
+     },
+     {
+      "label": "GISP N. gonorrhoeae",
+      "from": "a1",
+      "to": "cp0",
+      "end": "kill",
+      "note": "0/5 arms survived power checks"
+     },
+     {
+      "label": "S. pneumoniae",
+      "from": "a1",
+      "to": "cp0",
+      "end": "kill",
+      "style": "dashed",
+      "note": "dropped: no small direct data bundle"
+     }
+    ],
+    "comb": [
+     {
+      "at": "v0",
+      "mark": "narrow",
+      "text": "standalone tip-level contrast: counterexample"
+     },
+     {
+      "at": "a0",
+      "mark": "deviation",
+      "text": "Gate 2 passed by lookup, not estimator"
+     },
+     {
+      "at": "a0",
+      "mark": "deviation",
+      "text": "Pillar 2 had no power rule"
+     },
+     {
+      "at": "cp0",
+      "mark": "fail",
+      "text": "synthetic FWER 0.538 (bar ≤ 0.065)"
+     },
+     {
+      "at": "cp0",
+      "mark": "fail",
+      "text": "shuffle oracle did not inflate error"
+     },
+     {
+      "at": "cp0",
+      "mark": "fail",
+      "text": "7 of 100 neutral panels buildable"
+     },
+     {
+      "at": "cp0",
+      "mark": "fail",
+      "text": "primary masking controls aborted"
+     }
     ]
    }
   },
@@ -1212,83 +3727,258 @@
    "tried": "We tested for extended sequence-context effects in two bacterial settings: nanopore calls of DNA methylation, and the structure of RNA 3' ends and terminator hairpins in E. coli with a follow-up check in B. subtilis.",
    "why_failed": "The RNA hairpin signals did not hold up (p = 0.09 in E. coli, and a negative gain on B. subtilis), and the methylation effects were confined to the core motif rather than the flanking sequence. The one apparent basecaller improvement was mostly a G-content scaling drift in the sequencer, leaving nothing broad enough to build a tool around.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "data",
-      "label": "Bacterial sequencing",
-      "sub": "methylation + RNA ends",
-      "kind": "data"
+      "id": "plan",
+      "label": "Planning",
+      "sub": "scope and gates drafted, audited twice"
      },
      {
-      "id": "a",
-      "label": "Methylation flanks",
-      "sub": "2 hits, none outside motif",
-      "kind": "fail"
+      "id": "cp0",
+      "label": "CP0 set-up",
+      "sub": "splits, null panel, power"
      },
      {
-      "id": "b",
-      "label": "Basecaller audit",
-      "sub": "passed its bar",
-      "kind": "warn"
-     },
-     {
-      "id": "c",
-      "label": "G-content check",
-      "sub": "mostly scale artefact",
-      "kind": "fail"
-     },
-     {
-      "id": "d",
-      "label": "RNA stems, E. coli",
-      "sub": "p = 0.09",
-      "kind": "fail"
-     },
-     {
-      "id": "e",
-      "label": "B. subtilis hold-out",
-      "sub": "gain −0.015",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Closed",
-      "sub": "too narrow",
-      "kind": "stop"
+      "id": "cp1",
+      "label": "CP1 kill gates",
+      "sub": "one smoke run, then audit"
      }
     ],
-    "edges": [
-     [
-      "data",
-      "a"
-     ],
-     [
-      "data",
-      "b"
-     ],
-     [
-      "b",
-      "c"
-     ],
-     [
-      "data",
-      "d"
-     ],
-     [
-      "d",
-      "e"
-     ],
-     [
-      "a",
-      "stop"
-     ],
-     [
-      "c",
-      "stop"
-     ],
-     [
-      "e",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation",
+      "look": "cp1run"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v01",
+      "stage": "plan",
+      "type": "checkpoint",
+      "label": "plan",
+      "date": "1 Dec"
+     },
+     {
+      "id": "v02",
+      "type": "checkpoint",
+      "label": "safeguards"
+     },
+     {
+      "id": "a0",
+      "type": "audit",
+      "label": "0",
+      "verdict": "nogo",
+      "date": "2 Dec",
+      "steers": "CSChPCRRR*Crwp",
+      "note": "Plan audit before any data work: 13 requests, one waived by the owner."
+     },
+     {
+      "id": "v03",
+      "type": "checkpoint",
+      "label": "re-plan",
+      "note": "Gates 2 and 4 removed; accessions verified."
+     },
+     {
+      "id": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "conditional",
+      "steers": "SC",
+      "note": "Re-check of the plan: 5 requests closed, 2 new."
+     },
+     {
+      "id": "v04",
+      "type": "checkpoint",
+      "label": "audit fixes"
+     },
+     {
+      "id": "cp0",
+      "stage": "cp0",
+      "type": "checkpoint",
+      "label": "CP0",
+      "sub": "splits, nulls"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "split hashes"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "conditional",
+      "steers": "PSS",
+      "note": "Deliberately short audit of CP0 so the kill gates could run quickly."
+     },
+     {
+      "id": "cp1run",
+      "stage": "cp1",
+      "type": "run",
+      "label": "CP1 gate run",
+      "sub": "3A, 3C, 1A failed; 1B passed",
+      "note": "Validation-grade strains were used here (B. subtilis, DC3000); the final-test strains were never touched."
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "conditional",
+      "steers": "RRPwwp",
+      "note": "Gate verdicts stood; the headline finding was not supported."
+     },
+     {
+      "id": "end",
+      "type": "end",
+      "label": "WEFT-Microbe",
+      "outcome": "killed",
+      "sub": "closed at CP1",
+      "date": "2 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Gate 2",
+      "from": "v01",
+      "to": "v03",
+      "end": "kill",
+      "style": "dashed",
+      "note": "deleted: never well defined"
+     },
+     {
+      "label": "Gate 4",
+      "from": "v01",
+      "to": "v03",
+      "end": "kill",
+      "style": "dashed",
+      "note": "removed: not anchored"
+     },
+     {
+      "label": "Sub-gate 3B: NusA terminators",
+      "from": "v03",
+      "to": "cp0",
+      "end": "kill",
+      "note": "aborted at CP0: thinning left N = 201"
+     },
+     {
+      "label": "Sub-gate 3A: hairpin positive control",
+      "from": "v03",
+      "to": "cp1run",
+      "end": "kill",
+      "note": "best contrast p = 0.086",
+      "tests": {
+       "cp1run": "-"
+      }
+     },
+     {
+      "label": "Sub-gate 3C: RNAfold residuals",
+      "from": "v03",
+      "to": "cp1run",
+      "end": "kill",
+      "note": "held-out dR2 = -0.015 (needed +0.03)",
+      "tests": {
+       "cp1run": "-"
+      }
+     },
+     {
+      "label": "Arm 1A: 6mA flanking modulation",
+      "from": "v03",
+      "to": "cp1run",
+      "end": "kill",
+      "note": "2 of 3 hits needed; none outside motif",
+      "tests": {
+       "cp1run": "-"
+      }
+     },
+     {
+      "label": "Arm 1B: caller audit",
+      "from": "v03",
+      "to": "a3",
+      "end": "kill",
+      "note": "passed its rule; closed: mostly a G-content effect",
+      "tests": {
+       "cp1run": "+"
+      }
+     }
+    ],
+    "comb": [
+     {
+      "at": "a0",
+      "mark": "narrow",
+      "text": "Gate 2 deleted; Gate 4 removed from the first stage"
+     },
+     {
+      "at": "a0",
+      "mark": "deviation",
+      "text": "no track-level kill rule: waived by the owner"
+     },
+     {
+      "at": "cp0",
+      "mark": "fail",
+      "text": "Sub-gate 3B aborted: thinned N = 201, needed 500"
+     },
+     {
+      "at": "a2",
+      "mark": "gap",
+      "text": "6mA baseline built on the wrong reference genome version"
+     },
+     {
+      "at": "a2",
+      "mark": "deviation",
+      "text": "non-failing control arms waived by the owner"
+     },
+     {
+      "at": "a2",
+      "mark": "deviation",
+      "text": "CP0 builder and auditor from the same model family"
+     },
+     {
+      "at": "cp1run",
+      "mark": "fail",
+      "text": "3A hairpin control: p = 0.086, 0.154, 0.661 (needed <= 0.05)"
+     },
+     {
+      "at": "cp1run",
+      "mark": "fail",
+      "text": "3C held-out gain -0.015 vs +0.03 needed"
+     },
+     {
+      "at": "cp1run",
+      "mark": "fail",
+      "text": "1A: top hit (+12) persists in methylase knockout"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "'epistasis' claim withdrawn: log-additive R2 = 0.457"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "headline gain +0.443 qualified: cubic G-count alone 0.373"
+     },
+     {
+      "at": "a3",
+      "mark": "narrow",
+      "text": "untraceable diagnostic numbers deleted"
+     },
+     {
+      "at": "a3",
+      "mark": "deviation",
+      "text": "'pre-named order 2' reworded to 'chosen'"
+     },
+     {
+      "at": "a3",
+      "mark": "deviation",
+      "text": "deployment null inconclusive at 50 reps (5/50)"
+     }
     ]
    }
   },
@@ -1307,75 +3997,173 @@
    "tried": "We tested whether sequence pairs around repair junctions show signatures of hairpin or cruciform DNA, using break-mapping data, repair-deficient versus repair-proficient tumour genomes, and extrachromosomal DNA circle datasets.",
    "why_failed": "The only apparent hit in the break-mapping data turned out to be a repeat artefact: flagged regions overlapped simple repeats up to 83% of the time and were easily separated by a basic 3-mer score (AUROC up to 0.97). The tumour and circle comparisons yielded no significant pairs.",
    "process": {
-    "nodes": [
+    "stages": [
      {
-      "id": "s1",
-      "label": "Break-mapping data",
-      "sub": "cruciform + H-DNA",
-      "kind": "data"
+      "id": "cp0",
+      "label": "Checkpoint 0",
+      "sub": "splits, controls, nulls"
      },
      {
-      "id": "pc",
-      "label": "PCAWG tumours",
-      "sub": "repair-deficient vs not",
-      "kind": "data"
+      "id": "cp1",
+      "label": "Checkpoint 1",
+      "sub": "dev-data smoke test of three gates"
      },
      {
-      "id": "ec",
-      "label": "eccDNA datasets",
-      "sub": "tumour vs normal",
-      "kind": "data"
-     },
-     {
-      "id": "g1",
-      "label": "Geometry test",
-      "sub": "repeat artefact",
-      "kind": "fail"
-     },
-     {
-      "id": "g2",
-      "label": "Tumour contrast",
-      "sub": "0 significant calls",
-      "kind": "fail"
-     },
-     {
-      "id": "g3",
-      "label": "Circle contrast",
-      "sub": "0 significant calls",
-      "kind": "fail"
-     },
-     {
-      "id": "stop",
-      "label": "Killed",
-      "sub": "pivot declined",
-      "kind": "stop"
+      "id": "kill",
+      "label": "Decision"
      }
     ],
-    "edges": [
-     [
-      "s1",
-      "g1"
-     ],
-     [
-      "pc",
-      "g2"
-     ],
-     [
-      "ec",
-      "g3"
-     ],
-     [
-      "g1",
-      "stop"
-     ],
-     [
-      "g2",
-      "stop"
-     ],
-     [
-      "g3",
-      "stop"
-     ]
+    "tiers": [
+     {
+      "label": "development",
+      "open": true
+     },
+     {
+      "label": "validation"
+     },
+     {
+      "label": "final test"
+     }
+    ],
+    "events": [
+     {
+      "id": "v0",
+      "stage": "cp0",
+      "type": "version",
+      "label": "Scaffold",
+      "sub": "CP0 ready",
+      "date": "1 Dec"
+     },
+     {
+      "id": "lk0",
+      "type": "lock",
+      "label": "splits + controls"
+     },
+     {
+      "id": "a1",
+      "type": "audit",
+      "label": "1",
+      "verdict": "nogo",
+      "steers": "cSSPHHwwCwwww"
+     },
+     {
+      "id": "r1",
+      "type": "version",
+      "label": "CP0 repair",
+      "sub": "steers 1–13"
+     },
+     {
+      "id": "a2",
+      "type": "audit",
+      "label": "2",
+      "verdict": "conditional",
+      "steers": "CrHcw"
+     },
+     {
+      "id": "r2",
+      "type": "version",
+      "label": "CP0 repair 2",
+      "sub": "steers 14–18"
+     },
+     {
+      "id": "a3",
+      "type": "audit",
+      "label": "3",
+      "verdict": "go"
+     },
+     {
+      "id": "cp1",
+      "stage": "cp1",
+      "type": "checkpoint",
+      "label": "CP1 smoke test",
+      "sub": "Gate 1 pass, 2A and 2B fail"
+     },
+     {
+      "id": "a4",
+      "type": "audit",
+      "label": "4",
+      "verdict": "nogo",
+      "steers": "RRrrPh"
+     },
+     {
+      "id": "end",
+      "stage": "kill",
+      "type": "end",
+      "label": "Killed",
+      "outcome": "killed",
+      "sub": "pivot also declined",
+      "date": "1 Dec"
+     }
+    ],
+    "arms": [
+     {
+      "label": "Gate 1: S1 END-seq non-B geometry",
+      "from": "cp1",
+      "to": "a4",
+      "end": "kill",
+      "note": "apparent pass collapsed: saturated contrasts, repeat-driven"
+     },
+     {
+      "label": "Gate 2A: PCAWG HRD trans-junction scan",
+      "from": "cp1",
+      "to": "cp1",
+      "end": "kill",
+      "note": "0 hits at FWER < 0.01 over 3 arms, 13 contrasts"
+     },
+     {
+      "label": "Gate 2B: eccDNA + long-read replication",
+      "from": "cp1",
+      "to": "a4",
+      "end": "kill",
+      "note": "0 within-study hits; substitute datasets"
+     }
+    ],
+    "comb": [
+     {
+      "at": "a1",
+      "mark": "narrow",
+      "text": "oracle-fail check did not show safeguards necessary"
+     },
+     {
+      "at": "a1",
+      "mark": "gap",
+      "text": "reported delta was a hard-coded literal"
+     },
+     {
+      "at": "a2",
+      "mark": "narrow",
+      "text": "no positive control for factorial mode"
+     },
+     {
+      "at": "cp1",
+      "mark": "fail",
+      "text": "Gate 2A: 0 FWER < 0.01 calls"
+     },
+     {
+      "at": "cp1",
+      "mark": "fail",
+      "text": "Gate 2B within-study: 0 calls"
+     },
+     {
+      "at": "a4",
+      "mark": "narrow",
+      "text": "Gate 1 'strong pass' not supported"
+     },
+     {
+      "at": "a4",
+      "mark": "narrow",
+      "text": "eccDNA 'partial positive' uninterpretable"
+     },
+     {
+      "at": "a4",
+      "mark": "deviation",
+      "text": "Gate 2B ran on substitute datasets"
+     },
+     {
+      "at": "a4",
+      "mark": "gap",
+      "text": "split manifest had no generating script"
+     }
     ]
    }
   }

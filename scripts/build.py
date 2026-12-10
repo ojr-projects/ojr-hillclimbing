@@ -61,6 +61,12 @@ def check(card: dict, folder: Path) -> list[str]:
                 errs.append(f"headline image not found: {src}")
 
     proc = card["process"]
+    if proc.get("svg"):
+        if not (folder / proc["svg"]).is_file():
+            errs.append(f"process.svg not found: {proc['svg']}")
+        return errs
+    if "events" in proc:
+        return errs + check_timeline(proc)
     nodes = proc.get("nodes") or []
     ids = [n.get("id") for n in nodes]
     if not nodes:
@@ -92,6 +98,62 @@ def check(card: dict, folder: Path) -> list[str]:
 
     if any(i not in state and dfs(i) for i in ids):
         errs.append("process edges contain a cycle")
+    return errs
+
+
+EV_TYPES = {"audit", "version", "checkpoint", "run", "lock", "end"}
+VERDICTS_AUDIT = {"nogo", "go", "pass", "conditional"}
+OUTCOMES = {"promoted", "ongoing", "parked", "killed", "dropped"}
+ARM_ENDS = {"merge", "kill", "open"}
+COMB_MARKS = {"fail", "narrow", "deviation", "gap"}
+STEERS = re.compile(r"^(?:[hscprwHSCPRW][*~]?)*$")
+
+
+def check_timeline(p: dict) -> list[str]:
+    errs: list[str] = []
+    ev = p.get("events") or []
+    if len(ev) < 3:
+        errs.append("process.events needs at least 3 events")
+    ids = [e.get("id") for e in ev]
+    if None in ids or len(set(ids)) != len(ids):
+        errs.append("every event needs a unique id")
+    stage_ids = {s.get("id") for s in p.get("stages") or []}
+    for e in ev:
+        t, eid = e.get("type"), e.get("id")
+        if t not in EV_TYPES:
+            errs.append(f"event '{eid}': type must be one of {sorted(EV_TYPES)}")
+        if e.get("stage") and stage_ids and e["stage"] not in stage_ids:
+            errs.append(f"event '{eid}': unknown stage '{e['stage']}'")
+        if t == "audit" and e.get("verdict") not in VERDICTS_AUDIT:
+            errs.append(f"audit '{eid}': verdict must be one of {sorted(VERDICTS_AUDIT)}")
+        if t == "end" and e.get("outcome") not in OUTCOMES:
+            errs.append(f"end '{eid}': outcome must be one of {sorted(OUTCOMES)}")
+        if e.get("steers") and not STEERS.match(e["steers"].replace(" ", "")):
+            errs.append(f"event '{eid}': steers must use letters hscprw (UPPER = blocking) with optional * or ~")
+    if ev and ev[-1].get("type") != "end":
+        errs.append("the last event must be type 'end'")
+    pos = {i: k for k, i in enumerate(ids)}
+    for a in p.get("arms") or []:
+        lab = a.get("label", "?")
+        if a.get("from") not in pos:
+            errs.append(f"arm '{lab}': 'from' must be an event id")
+        if a.get("to") and a["to"] not in pos:
+            errs.append(f"arm '{lab}': 'to' must be an event id")
+        if a.get("end", "merge" if a.get("to") else "open") not in ARM_ENDS:
+            errs.append(f"arm '{lab}': end must be one of {sorted(ARM_ENDS)}")
+        if a.get("end") == "merge" and not a.get("to"):
+            errs.append(f"arm '{lab}': end 'merge' needs 'to'")
+        if a.get("from") in pos and a.get("to") in pos and pos[a["to"]] < pos[a["from"]]:
+            errs.append(f"arm '{lab}': 'to' comes before 'from'")
+        for at, s in (a.get("tests") or {}).items():
+            if at not in pos or not re.fullmatch(r"[+-]+", s):
+                errs.append(f"arm '{lab}': tests must map event ids to strings of + and -")
+    for c in p.get("comb") or []:
+        if c.get("at") not in pos or c.get("mark") not in COMB_MARKS or not c.get("text"):
+            errs.append(f"comb item needs at (event id), mark {sorted(COMB_MARKS)} and text: {c}")
+    for t in p.get("tiers") or []:
+        if t.get("look") and t["look"] not in pos:
+            errs.append(f"tier '{t.get('label')}': look must be an event id")
     return errs
 
 

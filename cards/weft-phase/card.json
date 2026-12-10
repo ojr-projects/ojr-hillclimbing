@@ -4,22 +4,401 @@
   "title": "Inferring nucleosome DNA orientation without a nucleosome map",
   "repo": "weft-phase",
   "date": "2026-12-10",
-  "tags": ["chromatin", "nucleosomes", "cfdna", "mutagenesis"],
+  "tags": [
+    "chromatin",
+    "nucleosomes",
+    "cfdna",
+    "mutagenesis"
+  ],
   "stage": "Main figures finished after switching to pooled analysis; manuscript draft next",
   "trying": "DNA wrapped around a nucleosome rotates its minor groove inward and outward every ~10.3 bp, which biases where mutations, viral insertions, UV damage, and plasma DNA breaks occur. We measure this periodicity and its orientation across thousands of pooled events using a single template learned from mouse cells. An earlier attempt to call orientation at individual sites failed its pre-set check and was dropped.",
   "impact": "Researchers with only event coordinates (tumour mutations, viral integration sites, DNA damage, or cell-free DNA ends) can measure nucleosome geometry without a matched nucleosome map for that tissue, including in the germline and blood plasma where maps are hard to obtain. The method also catches silent 1-bp coordinate shifts in public nucleosome maps, and is packaged as an installable command-line tool.",
   "big_picture": "One fixed mouse template predicted inward-versus-outward orientation correctly in all **10 of 10** held-out human test sets, and paired naked-DNA controls confirmed that the viral and UV patterns depend on chromatin. This indicates that nucleosome geometry imposes a consistent physical constraint across many types of DNA damage and cleavage, detectable from sequence alone.",
   "process": {
-    "nodes": [
-      { "id": "events", "label": "Genomic events", "sub": "mutations, virus, cfDNA", "kind": "data" },
-      { "id": "tmpl", "label": "Mouse template", "sub": "no human map needed", "kind": "data" },
-      { "id": "single", "label": "Single-site detector", "sub": "dropped early", "kind": "fail" },
-      { "id": "pool", "label": "Pooled phase scan", "sub": "10.3 bp rhythm" },
-      { "id": "held", "label": "Held-out chromosomes", "sub": "10/10 arms", "kind": "pass" },
-      { "id": "naked", "label": "Naked-DNA controls", "sub": "virus + UV paired", "kind": "pass" },
-      { "id": "draft", "label": "Manuscript draft", "sub": "figures done", "kind": "warn" },
-      { "id": "pre", "label": "Preprint" }
+    "stages": [
+      {
+        "id": "scope",
+        "label": "Scope",
+        "sub": "pre-CP0 review"
+      },
+      {
+        "id": "cp",
+        "label": "CP0 / CP1",
+        "sub": "splits, oracles, smoke test"
+      },
+      {
+        "id": "sb",
+        "label": "Sandbox",
+        "sub": "open climbing on the development data"
+      },
+      {
+        "id": "a1",
+        "label": "Audit 1",
+        "sub": "GO needed to open the validation holdout"
+      },
+      {
+        "id": "val",
+        "label": "Validation holdout",
+        "sub": "one locked look"
+      },
+      {
+        "id": "hard",
+        "label": "Hardening",
+        "sub": "refusing safeguards"
+      },
+      {
+        "id": "vf",
+        "label": "Final test set",
+        "sub": "one look, then spent"
+      },
+      {
+        "id": "rel",
+        "label": "Release",
+        "sub": "package, manuscript"
+      }
     ],
-    "edges": [["events","pool"], ["tmpl","pool"], ["single","pool"], ["pool","held"], ["held","naked"], ["naked","draft"], ["draft","pre"]]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation holdout",
+        "look": "valrun"
+      },
+      {
+        "label": "final test set",
+        "look": "vaultrun"
+      }
+    ],
+    "events": [
+      {
+        "id": "a1",
+        "stage": "scope",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "HCSSHH~SH*rw",
+        "date": "2 Dec"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "nogo",
+        "steers": "HHw"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "go"
+      },
+      {
+        "id": "lk0",
+        "stage": "cp",
+        "type": "lock",
+        "label": "splits locked"
+      },
+      {
+        "id": "a4",
+        "type": "audit",
+        "label": "4",
+        "verdict": "nogo",
+        "steers": "RCCw",
+        "date": "3 Dec"
+      },
+      {
+        "id": "a5",
+        "type": "audit",
+        "label": "5",
+        "verdict": "go"
+      },
+      {
+        "id": "cp1",
+        "type": "checkpoint",
+        "label": "CP1",
+        "sub": "smoke test",
+        "note": "Claim A (dyad-centred oscillation, pooled) carried on and became the method; Claim B was killed here"
+      },
+      {
+        "id": "a6",
+        "type": "audit",
+        "label": "6",
+        "verdict": "conditional",
+        "steers": "RPw"
+      },
+      {
+        "id": "v01",
+        "stage": "sb",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "cancer"
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "theory"
+      },
+      {
+        "id": "v03",
+        "type": "version",
+        "label": "v0.3",
+        "sub": "integration"
+      },
+      {
+        "id": "v04",
+        "type": "version",
+        "label": "v0.4-5",
+        "sub": "TF, damage"
+      },
+      {
+        "id": "v06",
+        "type": "version",
+        "label": "v0.6-7",
+        "sub": "nulls"
+      },
+      {
+        "id": "a7",
+        "stage": "a1",
+        "type": "audit",
+        "label": "7",
+        "verdict": "nogo",
+        "steers": "CCSRRRRHw",
+        "date": "4 Dec"
+      },
+      {
+        "id": "lkf",
+        "type": "lock",
+        "label": "freeze 0cce49b"
+      },
+      {
+        "id": "a8",
+        "type": "audit",
+        "label": "8",
+        "verdict": "conditional",
+        "steers": "w"
+      },
+      {
+        "id": "lkp",
+        "type": "lock",
+        "label": "prereg f718b07"
+      },
+      {
+        "id": "valrun",
+        "stage": "val",
+        "type": "run",
+        "label": "validation run",
+        "sub": "10/12 and 3/9 tests"
+      },
+      {
+        "id": "a9",
+        "type": "audit",
+        "label": "9",
+        "verdict": "conditional",
+        "steers": "PHws"
+      },
+      {
+        "id": "a10",
+        "stage": "hard",
+        "type": "audit",
+        "label": "10",
+        "verdict": "nogo",
+        "steers": "PPPh"
+      },
+      {
+        "id": "a11",
+        "type": "audit",
+        "label": "11",
+        "verdict": "nogo",
+        "steers": "Pw"
+      },
+      {
+        "id": "lk3",
+        "type": "lock",
+        "label": "lock eab2d7cc",
+        "note": "pre-unseal lock of 58 hashes"
+      },
+      {
+        "id": "a12",
+        "type": "audit",
+        "label": "12",
+        "verdict": "go",
+        "steers": "w"
+      },
+      {
+        "id": "vaultrun",
+        "stage": "vf",
+        "type": "run",
+        "label": "final test run",
+        "sub": "all pass",
+        "note": "10/10 · 1/1 + docking · 1/1 · 2/2 across four tallies"
+      },
+      {
+        "id": "a13",
+        "type": "audit",
+        "label": "13",
+        "verdict": "go",
+        "steers": "r",
+        "date": "5 Dec"
+      },
+      {
+        "id": "pkg",
+        "stage": "rel",
+        "type": "version",
+        "label": "package",
+        "sub": "c2cb1d2"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "label": "Manuscript",
+        "outcome": "ongoing",
+        "sub": "stages M1-M4 done"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Claim B: single-window phase-invariant detector",
+        "from": "cp1",
+        "end": "kill",
+        "style": "dashed",
+        "note": "killed at CP1"
+      },
+      {
+        "label": "Track 1: cancer signatures",
+        "from": "v01",
+        "to": "end",
+        "end": "merge",
+        "tests": {
+          "valrun": "++++++------",
+          "vaultrun": "++++++"
+        }
+      },
+      {
+        "label": "Track 2: integration",
+        "from": "v03",
+        "to": "end",
+        "end": "merge",
+        "tests": {
+          "valrun": "++-+",
+          "vaultrun": "+++"
+        }
+      },
+      {
+        "label": "Track 4: damage, plasma DNA, germline",
+        "from": "v04",
+        "to": "end",
+        "end": "merge",
+        "tests": {
+          "valrun": "+++-+",
+          "vaultrun": "++++++"
+        }
+      },
+      {
+        "label": "Track 3: TF sites (3/20 on DEV)",
+        "from": "v04",
+        "to": "valrun",
+        "end": "kill",
+        "style": "dashed",
+        "tests": {
+          "valrun": "-----"
+        },
+        "note": "retired"
+      }
+    ],
+    "comb": [
+      {
+        "at": "cp1",
+        "mark": "fail",
+        "text": "Claim B killed (single window)"
+      },
+      {
+        "at": "cp1",
+        "mark": "deviation",
+        "text": "TA-AT channel not met (signed off)"
+      },
+      {
+        "at": "a7",
+        "mark": "narrow",
+        "text": "'240x' PFV ratio"
+      },
+      {
+        "at": "a7",
+        "mark": "narrow",
+        "text": "'9/9 at p = 0.001'"
+      },
+      {
+        "at": "a7",
+        "mark": "narrow",
+        "text": "'6-4PP cell/naked 23.2'"
+      },
+      {
+        "at": "a8",
+        "mark": "narrow",
+        "text": "'opposite-phase germline'"
+      },
+      {
+        "at": "a8",
+        "mark": "narrow",
+        "text": "'8/8 strengthen'"
+      },
+      {
+        "at": "a8",
+        "mark": "narrow",
+        "text": "pioneer eviction; TF boundary"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "HIV-1 (293T) retired"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "cfDNA midpoints retired"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "6 secondary somatic arms retired"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "TF sites 0/5, retired"
+      },
+      {
+        "at": "a9",
+        "mark": "deviation",
+        "text": "naked (6-4) recurs: 'consistent with'"
+      },
+      {
+        "at": "a9",
+        "mark": "gap",
+        "text": "uncommitted scripts (disclosed)"
+      },
+      {
+        "at": "a10",
+        "mark": "gap",
+        "text": "aborted pre-check (disclosed)"
+      },
+      {
+        "at": "a13",
+        "mark": "gap",
+        "text": "doc edit during run (disclosed)"
+      },
+      {
+        "at": "a13",
+        "mark": "gap",
+        "text": "EC2 reclaimed after archive"
+      },
+      {
+        "at": "pkg",
+        "mark": "deviation",
+        "text": "Steers 26, 30, 42 -> next audit"
+      }
+    ]
   }
 }

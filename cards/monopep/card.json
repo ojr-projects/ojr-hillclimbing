@@ -4,21 +4,336 @@
   "title": "Separating true enzyme epistasis from nonlinear assay readouts",
   "repo": "MonoPep",
   "date": "2026-12-10",
-  "tags": ["peptide screens", "epistasis", "statistics", "enzymes"],
+  "tags": [
+    "peptide screens",
+    "epistasis",
+    "statistics",
+    "enzymes"
+  ],
   "stage": "Draft in editorial review after adding an external test; reference checks next",
   "trying": "High-throughput peptide screens often report pairwise interactions between positions in an enzyme's active site. However, detection floors and saturation curve the assay readout, and fitting linear models to curved data creates spurious interactions. We jointly fit the assay's response curve and an additive position-by-position model, holding out separate peptide families, before testing for genuine pairwise effects.",
   "impact": "Protein engineers and drug designers screening large peptide libraries could distinguish genuine epistasis from assay artefacts before following them up experimentally. On a 41,550-peptide protease screen, accounting for the assay curve eliminated most apparent pairwise effects in one enzyme, while a smaller, genuine difference between two related enzymes remained.",
   "big_picture": "Much of the apparent complexity in high-throughput biology may stem from nonlinear measurement scales rather than the underlying biochemistry. Modelling the measurement curve first makes it easier to rely on the simple additive rules that explain most of the data, and to focus follow-up experiments on the smaller set of genuine interactions across proteases, kinases, and binding proteins.",
   "process": {
-    "nodes": [
-      { "id": "data", "label": "Peptide screens", "sub": "protease + kinase", "kind": "data" },
-      { "id": "model", "label": "Curve + additive fit", "sub": "families kept apart" },
-      { "id": "sim", "label": "Simulated nulls", "sub": "~5% false positives", "kind": "pass" },
-      { "id": "held", "label": "Held-out families", "sub": "unseen peptides", "kind": "pass" },
-      { "id": "ext", "label": "External BH3 test", "sub": "no re-tuning", "kind": "pass" },
-      { "id": "draft", "label": "Editorial review", "sub": "draft + figures", "kind": "warn" },
-      { "id": "pre", "label": "Preprint" }
+    "stages": [
+      {
+        "id": "sandbox",
+        "label": "Sandbox",
+        "sub": "open climbing on the development data"
+      },
+      {
+        "id": "audit1",
+        "label": "Audit 1",
+        "sub": "read-only review; GO needed to open the validation holdout"
+      },
+      {
+        "id": "val",
+        "label": "Validation holdout",
+        "sub": "one locked look"
+      },
+      {
+        "id": "preunseal",
+        "label": "Pre-unseal audit",
+        "sub": "final pre-registration audited; one estimator fix, re-locked"
+      },
+      {
+        "id": "vault",
+        "label": "Final test set",
+        "sub": "one look, then spent"
+      },
+      {
+        "id": "promo",
+        "label": "Promotion",
+        "sub": "own repository"
+      }
     ],
-    "edges": [["data","model"], ["model","sim"], ["sim","held"], ["held","ext"], ["ext","draft"], ["draft","pre"]]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation",
+        "look": "valrun"
+      },
+      {
+        "label": "final test",
+        "look": "vaultrun"
+      }
+    ],
+    "events": [
+      {
+        "id": "v01",
+        "stage": "sandbox",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "gate",
+        "date": "7 Dec"
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "splits"
+      },
+      {
+        "id": "lk0",
+        "type": "lock",
+        "label": "splits"
+      },
+      {
+        "id": "v03",
+        "type": "version",
+        "label": "v0.3",
+        "sub": "qPISA"
+      },
+      {
+        "id": "v04",
+        "type": "version",
+        "label": "v0.4",
+        "sub": "pTyr-Var"
+      },
+      {
+        "id": "v04f",
+        "type": "version",
+        "label": "v0.4",
+        "sub": "freeze"
+      },
+      {
+        "id": "a1",
+        "stage": "audit1",
+        "type": "audit",
+        "verdict": "nogo",
+        "label": "1",
+        "date": "8 Dec",
+        "steers": "CSCHwrwwp"
+      },
+      {
+        "id": "v05",
+        "type": "version",
+        "label": "v0.5",
+        "sub": "fixes"
+      },
+      {
+        "id": "a1b",
+        "type": "audit",
+        "verdict": "pass",
+        "label": "1+",
+        "steers": "Hwrp"
+      },
+      {
+        "id": "lk1",
+        "type": "lock",
+        "label": "prereg a7aff5fc"
+      },
+      {
+        "id": "valrun",
+        "stage": "val",
+        "type": "run",
+        "label": "validation run",
+        "sub": "7/9 tests passed",
+        "date": "9 Dec"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "verdict": "pass",
+        "label": "2",
+        "steers": "Hw"
+      },
+      {
+        "id": "v06",
+        "stage": "preunseal",
+        "type": "version",
+        "label": "v0.6",
+        "sub": "updates",
+        "flag": "post"
+      },
+      {
+        "id": "lk2",
+        "type": "lock",
+        "label": "v0.6.2"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "verdict": "nogo",
+        "label": "3",
+        "steers": "Sr"
+      },
+      {
+        "id": "v063",
+        "type": "version",
+        "label": "v0.6.3",
+        "sub": "fix",
+        "flag": "post"
+      },
+      {
+        "id": "lk3",
+        "type": "lock",
+        "label": "re-lock e84c3e48"
+      },
+      {
+        "id": "a3b",
+        "type": "audit",
+        "verdict": "go",
+        "label": "3+",
+        "steers": "r"
+      },
+      {
+        "id": "vaultrun",
+        "stage": "vault",
+        "type": "run",
+        "label": "final test run",
+        "sub": "8/8 + 22/22 provenance",
+        "date": "9 Dec"
+      },
+      {
+        "id": "lk4",
+        "type": "lock",
+        "label": "output e59e5cec"
+      },
+      {
+        "id": "a3f",
+        "type": "audit",
+        "verdict": "pass",
+        "label": "3F",
+        "steers": "w"
+      },
+      {
+        "id": "end",
+        "stage": "promo",
+        "type": "end",
+        "outcome": "promoted",
+        "label": "MonoPep",
+        "sub": "own repo"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Arm B: protease turnover → monotone floor + DPP4 vs DPF-3",
+        "from": "v01",
+        "to": "end",
+        "end": "merge",
+        "tests": {
+          "valrun": "+++++",
+          "vaultrun": "++++++"
+        }
+      },
+      {
+        "label": "Arm A-2: HLA-B44 immunopeptidome",
+        "from": "v02",
+        "to": "v03",
+        "end": "kill",
+        "style": "dashed",
+        "note": "fast-killed: 0 pair hits after decoy clean-up"
+      },
+      {
+        "label": "Arm A-1: mono-allelic HLA-I",
+        "from": "v03",
+        "to": "v04f",
+        "end": "kill",
+        "style": "dashed",
+        "note": "fast-killed: 36/36 → 0/36 pairs with detectability control"
+      },
+      {
+        "label": "pTyr-Var kinase / SH2 display → monotone link",
+        "from": "v04",
+        "to": "end",
+        "end": "merge",
+        "tests": {
+          "valrun": "++",
+          "vaultrun": "++"
+        }
+      },
+      {
+        "label": "pair-level localisation",
+        "from": "a1",
+        "to": "valrun",
+        "end": "kill",
+        "style": "dashed",
+        "note": "failed on validation, retired",
+        "tests": {
+          "valrun": "--"
+        }
+      }
+    ],
+    "comb": [
+      {
+        "at": "v02",
+        "mark": "fail",
+        "text": "Arm A-2 fast-kill"
+      },
+      {
+        "at": "v03",
+        "mark": "fail",
+        "text": "Arm A-1 fast-kill"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "pair scan fires on 8/8 replicate nulls"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "link change scored as specificity change"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "synthetic panel 3 at 0.36: gate could not fail"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'pocket rewiring', driver cells"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "pairwise mirage in kinase display"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "localisation and sign test failed (8/12, p = 0.194)"
+      },
+      {
+        "at": "valrun",
+        "mark": "narrow",
+        "text": "kinase gain replicates only at class level"
+      },
+      {
+        "at": "v06",
+        "mark": "narrow",
+        "text": "small-sample kinase overfit → v0.6 updates"
+      },
+      {
+        "at": "a3",
+        "mark": "fail",
+        "text": "additive leak scored as pairwise, +0.0073"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "validation re-run not independent of v0.6"
+      },
+      {
+        "at": "a3b",
+        "mark": "narrow",
+        "text": "dev gate rule relaxed after result seen"
+      },
+      {
+        "at": "a3f",
+        "mark": "narrow",
+        "text": "6-mer run exploratory only"
+      },
+      {
+        "at": "a3f",
+        "mark": "narrow",
+        "text": "no pair-level claim; DPF-3-only dissipation"
+      }
+    ]
   }
 }

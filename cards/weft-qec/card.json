@@ -4,23 +4,342 @@
   "title": "Detecting multi-qubit correlated errors in quantum error-correction logs",
   "repo": "weft-qec",
   "date": "2026-12-10",
-  "tags": ["quantum error correction", "statistics", "hardware diagnostics"],
+  "tags": [
+    "quantum error correction",
+    "statistics",
+    "hardware diagnostics"
+  ],
   "stage": "Held-out tests passed on one Google processor; manuscript draft starting",
   "trying": "Quantum error correction generates streams of syndrome flags. Standard statistical tests produce spurious three-way correlations whenever simpler error rates are slightly misestimated or when cosmic-ray bursts hit the chip. We work in a parity-based representation that isolates genuine three- and four-body error events, paired with burst-aware tests that avoid conditioning on the signal under test.",
   "impact": "Hardware teams can audit processors for correlated faults missing from their error models, such as unexpected multi-qubit couplings and persistent hotspots, and feed those findings back into decoders. On Google surface-code data, the test stayed well calibrated (0 of 2,000 false positives on clean runs), and the top suspect error links recurred across all 10 held-out runs.",
   "big_picture": "Quantum error correction relies on hardware errors behaving as the decoder assumes. A reliable test for correlated, multi-qubit faults lets teams check that assumption directly as devices scale. The method adapts the same interaction-testing framework used in our DNA sequence projects, though so far it has only been tested on one device and dataset.",
   "process": {
-    "nodes": [
-      { "id": "data", "label": "Surface-code logs", "sub": "Google d5 & d7", "kind": "data" },
-      { "id": "dual", "label": "Parity-space view", "sub": "pure 3- & 4-body terms" },
-      { "id": "strat", "label": "Burst-aware tests", "sub": "no collider bias" },
-      { "id": "cal", "label": "Null calibration", "sub": "0/2,000 false hits", "kind": "pass" },
-      { "id": "r43", "label": "4- vs 3-body split", "sub": "held-out round", "kind": "pass" },
-      { "id": "hot", "label": "Hardware hotspots", "sub": "recur 10/10 runs", "kind": "pass" },
-      { "id": "xz", "label": "X/Z agreement", "sub": "withdrawn", "kind": "fail" },
-      { "id": "ms", "label": "Manuscript", "sub": "about to start", "kind": "warn" },
-      { "id": "pre", "label": "Preprint" }
+    "stages": [
+      {
+        "id": "sb",
+        "label": "Sandbox",
+        "sub": "open climbing on the development data, 7 Dec"
+      },
+      {
+        "id": "a1",
+        "label": "Audit 1",
+        "sub": "read-only review; GO needed, 8-10 Dec"
+      },
+      {
+        "id": "val",
+        "label": "Validation holdout",
+        "sub": "one locked look"
+      },
+      {
+        "id": "vf",
+        "label": "Final test set",
+        "sub": "check, one look, then spent"
+      },
+      {
+        "id": "ms",
+        "label": "Manuscript",
+        "sub": "preparation; external check"
+      }
     ],
-    "edges": [["data","dual"], ["dual","strat"], ["strat","cal"], ["strat","r43"], ["strat","hot"], ["strat","xz"], ["cal","ms"], ["r43","ms"], ["hot","ms"], ["ms","pre"]]
+    "tiers": [
+      {
+        "label": "development · 8 runs",
+        "open": true
+      },
+      {
+        "label": "validation · 16 runs",
+        "look": "valrun"
+      },
+      {
+        "label": "final test · 20 runs",
+        "look": "vaultrun"
+      },
+      {
+        "label": "external archives (Sycamore d=5, 72-qubit repetition code d=29)",
+        "look": "xrun"
+      },
+      {
+        "label": "72-qubit surface-code archives (never opened)"
+      }
+    ],
+    "events": [
+      {
+        "id": "pi",
+        "stage": "sb",
+        "type": "checkpoint",
+        "label": "PI idea",
+        "date": "7 Dec"
+      },
+      {
+        "id": "pivot",
+        "type": "version",
+        "label": "parity-space pivot"
+      },
+      {
+        "id": "lk0",
+        "type": "lock",
+        "label": "splits locked"
+      },
+      {
+        "id": "v01",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "7 gates"
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "probe"
+      },
+      {
+        "id": "v03",
+        "type": "version",
+        "label": "v0.3",
+        "sub": "4-body"
+      },
+      {
+        "id": "v04",
+        "type": "version",
+        "label": "v0.4",
+        "sub": "polish"
+      },
+      {
+        "id": "lkf",
+        "type": "lock",
+        "label": "freeze"
+      },
+      {
+        "id": "a1",
+        "stage": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "HCCHSwwwwp",
+        "date": "8 Dec"
+      },
+      {
+        "id": "v05",
+        "type": "version",
+        "label": "v0.5",
+        "sub": "fixes"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "nogo",
+        "steers": "PHw"
+      },
+      {
+        "id": "lkr",
+        "type": "lock",
+        "label": "runner re-lock 6852431f",
+        "sub": "11 files"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "go",
+        "steers": "r",
+        "date": "10 Dec"
+      },
+      {
+        "id": "valrun",
+        "stage": "val",
+        "type": "run",
+        "label": "validation run",
+        "sub": "16 runs; 8/9 tests passed"
+      },
+      {
+        "id": "a2b",
+        "type": "audit",
+        "label": "A2",
+        "verdict": "nogo",
+        "steers": "Hw"
+      },
+      {
+        "id": "route1",
+        "stage": "vf",
+        "type": "version",
+        "label": "Route 1",
+        "sub": "H2 out",
+        "flag": "post"
+      },
+      {
+        "id": "lkp",
+        "type": "lock",
+        "label": "lock 2c022d56",
+        "note": "pre-unseal lock"
+      },
+      {
+        "id": "pu",
+        "type": "audit",
+        "label": "PU",
+        "verdict": "go",
+        "steers": "p"
+      },
+      {
+        "id": "vaultrun",
+        "type": "run",
+        "label": "final test run",
+        "sub": "20 runs; 8/8 tests passed"
+      },
+      {
+        "id": "a3b",
+        "type": "audit",
+        "label": "A3",
+        "verdict": "go",
+        "steers": "w"
+      },
+      {
+        "id": "promo",
+        "stage": "ms",
+        "type": "checkpoint",
+        "label": "promotion",
+        "sub": "21/21 SHA256 checks"
+      },
+      {
+        "id": "xauth",
+        "type": "checkpoint",
+        "label": "PI authorises",
+        "sub": "separate external check"
+      },
+      {
+        "id": "xlock",
+        "type": "lock",
+        "label": "prereg dc05636",
+        "note": "external-check pre-registration"
+      },
+      {
+        "id": "xrun",
+        "type": "run",
+        "label": "external run",
+        "sub": "14 runs; 30fb235",
+        "note": "Sycamore x10, 72-qubit repetition code x4; read once from a cache outside the repository"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "label": "Manuscript",
+        "outcome": "ongoing",
+        "sub": "stages M1-M4"
+      }
+    ],
+    "arms": [
+      {
+        "label": "H1 calibration · H3 four-/three-body ratio · H4 triples & hotspots (pre-registered)",
+        "from": "a3",
+        "to": "vaultrun",
+        "end": "merge",
+        "tests": {
+          "valrun": "++++++++",
+          "vaultrun": "++++++++"
+        }
+      },
+      {
+        "label": "H2 X/Z stability of circuit-supported weights (pre-registered)",
+        "from": "a3",
+        "to": "valrun",
+        "end": "kill",
+        "tests": {
+          "valrun": "-"
+        },
+        "note": "failed 3 of 4 rounds, withdrawn; descriptive only, 4/5 below 0.90 again at the final test"
+      },
+      {
+        "label": "'SOTA' marginal-Wald baseline",
+        "from": "v02",
+        "to": "a1",
+        "end": "kill",
+        "note": "-> fair delta-method Wald added (S3)"
+      },
+      {
+        "label": "hits vs decoder prior as a hardware claim",
+        "from": "v02",
+        "to": "a1",
+        "end": "kill",
+        "note": "-> description of the prior only (S7)"
+      },
+      {
+        "label": "'genuine pure three-body' wording",
+        "from": "v03",
+        "to": "a1",
+        "end": "kill",
+        "note": "-> 'beyond the tested four-body term' (S8)"
+      },
+      {
+        "label": "leakage-mechanism reading of R4/3",
+        "from": "v04",
+        "to": "a1",
+        "end": "kill",
+        "note": "-> withdrawn; algebra only (S6)"
+      },
+      {
+        "label": "burst test that could not fail",
+        "from": "v04",
+        "to": "a1",
+        "end": "kill",
+        "note": "-> 2%/5% injection on real data (S2)"
+      }
+    ],
+    "comb": [
+      {
+        "at": "v01",
+        "mark": "deviation",
+        "text": "bug fix: v0.1 review, 4 code fixes"
+      },
+      {
+        "at": "v02",
+        "mark": "deviation",
+        "text": "bug fix: v0.2 empty-cell stall, 100/1,236 cut"
+      },
+      {
+        "at": "v02",
+        "mark": "deviation",
+        "text": "bug fix: v0.2 optimiser stall -> exact gradient"
+      },
+      {
+        "at": "v03",
+        "mark": "deviation",
+        "text": "bug fix: v0.3 harness ratio 10:1 -> 35:1"
+      },
+      {
+        "at": "v03",
+        "mark": "deviation",
+        "text": "v0.3: Sycamore burst check never run"
+      },
+      {
+        "at": "v04",
+        "mark": "deviation",
+        "text": "bug fix: v0.4 duplicate quads removed (275)"
+      },
+      {
+        "at": "a2",
+        "mark": "deviation",
+        "text": "bug fix: end-to-end test, holdout flag"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "H2 failed (3 of 4 rounds)"
+      },
+      {
+        "at": "route1",
+        "mark": "narrow",
+        "text": "4-body bound tightened: <= 1.60"
+      },
+      {
+        "at": "vaultrun",
+        "mark": "deviation",
+        "text": "H2 outliers located post hoc"
+      },
+      {
+        "at": "a3b",
+        "mark": "narrow",
+        "text": "literals: 10.752 and 4.30%"
+      }
+    ]
   }
 }

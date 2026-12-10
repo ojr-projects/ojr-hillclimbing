@@ -5,7 +5,11 @@
   "title": "Cancer mutations reflect sequence 15 bases away, split by DNA strand",
   "repo": "weft-repair",
   "date": "2026-12-08",
-  "tags": ["mutational signatures", "apobec", "epistasis"],
+  "tags": [
+    "mutational signatures",
+    "apobec",
+    "epistasis"
+  ],
   "headline": [
     {
       "src": "fig1b.png",
@@ -18,20 +22,399 @@
   "big_picture": "Mutational signatures record the history of DNA damage in a genome. Separating strand-symmetric from strand-asymmetric effects splits that record into two stages: target selection driven by DNA shape, followed by the repair pathway that determines the final base change.",
   "doi": "10.0000/demo.placeholder",
   "process": {
-    "nodes": [
-      { "id": "pcawg", "label": "PCAWG tumours", "sub": "1,831 donors", "kind": "data" },
-      { "id": "scan", "label": "Exhaustive scan", "sub": "all pairs ±15 bp" },
-      { "id": "held", "label": "Held-out donors", "sub": "244 / 275 replicate", "kind": "pass" },
-      { "id": "ext", "label": "External tumours", "sub": "252 / 275 replicate", "kind": "pass" },
-      { "id": "sym", "label": "Symmetry split", "sub": "RC-even vs RC-odd" },
-      { "id": "prereg", "label": "Pre-registered tests", "sub": "locked before running" },
-      { "id": "germ", "label": "Germline + normal tissue", "kind": "pass" },
-      { "id": "yeast", "label": "Yeast knockouts", "sub": "causal check", "kind": "pass" }
+    "stages": [
+      {
+        "id": "sandbox",
+        "label": "Sandbox",
+        "sub": "open climbing on the development data"
+      },
+      {
+        "id": "audit1",
+        "label": "Audit 1",
+        "sub": "read-only review; GO needed to open the validation holdout"
+      },
+      {
+        "id": "val",
+        "label": "Validation holdout",
+        "sub": "one locked look"
+      },
+      {
+        "id": "preunseal",
+        "label": "Pre-unseal audit",
+        "sub": "final pre-registration audited"
+      },
+      {
+        "id": "vault",
+        "label": "Final test set",
+        "sub": "one look, then spent"
+      },
+      {
+        "id": "p3",
+        "label": "Phase 3",
+        "sub": "new pre-registered datasets; audit 4"
+      },
+      {
+        "id": "merge",
+        "label": "Merge",
+        "sub": "unified flagship manuscript"
+      }
     ],
-    "edges": [
-      ["pcawg", "scan"], ["scan", "held"], ["scan", "ext"],
-      ["held", "sym"], ["ext", "sym"], ["sym", "prereg"],
-      ["prereg", "germ"], ["prereg", "yeast"]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation",
+        "look": "valrun"
+      },
+      {
+        "label": "final test",
+        "look": "vaultrun"
+      }
+    ],
+    "events": [
+      {
+        "id": "v01",
+        "stage": "sandbox",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "V4 engine",
+        "date": "4 Dec"
+      },
+      {
+        "id": "a0",
+        "type": "checkpoint",
+        "label": "A-0",
+        "sub": "kill gate passed"
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "KO · RFD"
+      },
+      {
+        "id": "v02b",
+        "type": "version",
+        "label": "v0.2b",
+        "sub": "freeze"
+      },
+      {
+        "id": "lk0",
+        "type": "lock",
+        "label": "v0.2b freeze"
+      },
+      {
+        "id": "a1",
+        "stage": "audit1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "HPWSC~wsw~ws~w"
+      },
+      {
+        "id": "a1p",
+        "type": "audit",
+        "label": "1+",
+        "verdict": "nogo",
+        "steers": "SCCPRww~p"
+      },
+      {
+        "id": "fix",
+        "type": "version",
+        "label": "fix",
+        "sub": "steers 1–19"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "nogo",
+        "steers": "HSshw"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "nogo",
+        "steers": "Ss"
+      },
+      {
+        "id": "dry",
+        "type": "checkpoint",
+        "label": "DEV dry run",
+        "sub": "9/9 tests"
+      },
+      {
+        "id": "a4",
+        "type": "audit",
+        "label": "4",
+        "verdict": "go",
+        "steers": "p"
+      },
+      {
+        "id": "lk1",
+        "type": "lock",
+        "label": "pre-registration",
+        "stage": "val"
+      },
+      {
+        "id": "valrun",
+        "stage": "val",
+        "type": "run",
+        "label": "validation run",
+        "sub": "9/9 tests passed"
+      },
+      {
+        "id": "aA2",
+        "type": "audit",
+        "label": "A2",
+        "verdict": "go",
+        "steers": "www"
+      },
+      {
+        "id": "v04",
+        "stage": "preunseal",
+        "type": "version",
+        "label": "v04",
+        "sub": "lock"
+      },
+      {
+        "id": "aPU",
+        "type": "audit",
+        "label": "PU",
+        "verdict": "go",
+        "steers": "h"
+      },
+      {
+        "id": "vaultrun",
+        "stage": "vault",
+        "type": "run",
+        "label": "final test run",
+        "sub": "9/9 tests"
+      },
+      {
+        "id": "aA3",
+        "type": "audit",
+        "label": "A3",
+        "verdict": "go",
+        "steers": "w"
+      },
+      {
+        "id": "p3t",
+        "stage": "p3",
+        "type": "checkpoint",
+        "label": "Phase 3 triage",
+        "sub": "new data · 6 Dec"
+      },
+      {
+        "id": "p3a",
+        "type": "run",
+        "label": "P3-A",
+        "sub": "germline DNM+HGDP 8/12"
+      },
+      {
+        "id": "p3b",
+        "type": "run",
+        "label": "P3-B",
+        "sub": "POG570 4→5/5 after strand fix"
+      },
+      {
+        "id": "p3e",
+        "type": "run",
+        "label": "P3-E",
+        "sub": "yeast Ung1+AID 5/10"
+      },
+      {
+        "id": "p3c",
+        "type": "run",
+        "label": "P3-C",
+        "sub": "normal tissue 9/16"
+      },
+      {
+        "id": "aA4",
+        "type": "audit",
+        "label": "A4",
+        "verdict": "conditional",
+        "steers": "WSPhwssrrwp",
+        "date": "8 Dec"
+      },
+      {
+        "id": "end",
+        "stage": "merge",
+        "type": "end",
+        "label": "preprint",
+        "outcome": "promoted",
+        "date": "8 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "germline arm: 1000G chr22 → chr18 → chr20",
+        "from": "a0",
+        "to": "aA4",
+        "end": "merge",
+        "tests": {
+          "valrun": "++++",
+          "vaultrun": "++++",
+          "p3a": "++++----++++"
+        }
+      },
+      {
+        "label": "replication arm (H3): OK-seq strand",
+        "from": "v02",
+        "to": "aA4",
+        "end": "merge",
+        "tests": {
+          "p3b": "+++++"
+        },
+        "note": "v1 strand test fixed after audit (4/5 → 5/5)"
+      },
+      {
+        "label": "knockout arm: UNG2/REV1 clones → yeast",
+        "from": "v02",
+        "to": "aA4",
+        "end": "merge",
+        "style": "dashed",
+        "tests": {
+          "p3e": "+++++-----"
+        }
+      },
+      {
+        "label": "small-N rescue (Zou 2021)",
+        "from": "v02",
+        "to": "a1p",
+        "end": "kill",
+        "style": "dashed",
+        "note": "'6.0× rescue' used unequal thresholds; exploratory only"
+      },
+      {
+        "label": "non-APOBEC: Stone's throw",
+        "from": "v02b",
+        "to": "a1",
+        "end": "kill",
+        "style": "dashed",
+        "note": "'universal Pyr>G law' contradicted by its own table; germline part kept"
+      },
+      {
+        "label": "expression",
+        "from": "v02",
+        "to": "a1",
+        "end": "kill",
+        "style": "dashed",
+        "note": "Xena n = 11 dropped; moved to POG570 RNA-seq in P3-B"
+      },
+      {
+        "label": "LOO-Radon hairpin",
+        "from": "v04",
+        "to": "aPU",
+        "end": "kill",
+        "style": "dashed",
+        "note": "DEV only, not promoted"
+      }
+    ],
+    "comb": [
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "A3A vs A3B mixture"
+      },
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "indirect Markov chain"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'REV1 primer grip'"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'algebraically polar'"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'C>A vs C>T dead null'"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "v1 burn → scope ruling"
+      },
+      {
+        "at": "a1p",
+        "mark": "narrow",
+        "text": "'4.65× rescue' factored"
+      },
+      {
+        "at": "a2",
+        "mark": "narrow",
+        "text": "few-cluster donor test"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "model-SE equivalence"
+      },
+      {
+        "at": "aA3",
+        "mark": "narrow",
+        "text": "post hoc 86/14 split"
+      },
+      {
+        "at": "aA3",
+        "mark": "narrow",
+        "text": "DEV 0.93 as the size"
+      },
+      {
+        "at": "p3b",
+        "mark": "fail",
+        "text": "P3-B v1 strand bug"
+      },
+      {
+        "at": "aA4",
+        "mark": "narrow",
+        "text": "unpenalised NNLS QC"
+      },
+      {
+        "at": "aA4",
+        "mark": "narrow",
+        "text": "'NanoSeq replicates'"
+      },
+      {
+        "at": "aA4",
+        "mark": "narrow",
+        "text": "Moore as independent"
+      },
+      {
+        "at": "p3e",
+        "mark": "fail",
+        "text": "YTCW > RTCW"
+      },
+      {
+        "at": "aA4",
+        "mark": "narrow",
+        "text": "'specificity boundary'"
+      },
+      {
+        "at": "aA4",
+        "mark": "narrow",
+        "text": "'proves' post-Ung1"
+      },
+      {
+        "at": "p3t",
+        "mark": "deviation",
+        "text": "P3-D, P3-F not run"
+      },
+      {
+        "at": "p3t",
+        "mark": "deviation",
+        "text": "quarantined datasets"
+      }
     ]
   }
 }

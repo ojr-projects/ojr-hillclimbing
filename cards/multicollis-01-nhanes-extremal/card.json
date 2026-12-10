@@ -13,64 +13,125 @@
   "tried": "We fitted extreme-value graphical models to 27 routine blood biomarkers from 18,365 US adults to look for extreme abnormalities that co-occur across organs, then tested whether a resulting cascade score improves 5-year mortality prediction.",
   "why_failed": "The joint tails of the biomarkers were nearly Gaussian, and none of the 298 organ pairs replicated under our strict threshold. The cascade score added nothing to a standard age, sex, and clinical baseline (C-index +0.0001), and a flexible machine-learning check found no hidden signal either.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "data",
-        "label": "NHANES 1999-2018",
-        "sub": "27 biomarkers",
-        "kind": "data"
+        "id": "pre",
+        "label": "Pre-flight",
+        "sub": "locks and self-test before any real run"
       },
       {
-        "id": "null",
-        "label": "Copula null",
-        "sub": "tails near-Gaussian"
+        "id": "gate",
+        "label": "v0.1 gate",
+        "sub": "pre-registered falsification, development data"
       },
       {
-        "id": "g1",
-        "label": "Cross-organ tail pairs",
-        "sub": "0 of 298 replicate",
-        "kind": "fail"
-      },
-      {
-        "id": "g2",
-        "label": "5-year mortality",
-        "sub": "C-index change ~0",
-        "kind": "fail"
-      },
-      {
-        "id": "ml",
-        "label": "Machine-learning check",
-        "sub": "no hidden signal",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Dropped",
-        "sub": "held-out data unused",
-        "kind": "stop"
+        "id": "close",
+        "label": "Closed",
+        "sub": ""
       }
     ],
-    "edges": [
-      [
-        "data",
-        "null"
-      ],
-      [
-        "null",
-        "g1"
-      ],
-      [
-        "g1",
-        "g2"
-      ],
-      [
-        "g2",
-        "ml"
-      ],
-      [
-        "ml",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v00",
+        "stage": "pre",
+        "type": "version",
+        "label": "v0.0",
+        "sub": "scaffold",
+        "date": "6 Dec"
+      },
+      {
+        "id": "lk1",
+        "type": "lock",
+        "label": "split protocol 0ecbd77f"
+      },
+      {
+        "id": "lk2",
+        "type": "lock",
+        "label": "data checksums f199b77b",
+        "note": "137 raw files checksummed."
+      },
+      {
+        "id": "lk3",
+        "type": "lock",
+        "label": "eval harness 34055695",
+        "note": "Locked after its self-test passed all four oracle-fail and positive-control checks."
+      },
+      {
+        "id": "v01",
+        "stage": "gate",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "gate run"
+      },
+      {
+        "id": "rv",
+        "type": "audit",
+        "label": "R",
+        "verdict": "pass",
+        "note": "Internal clean-context review: no bugs, sign errors or leakage."
+      },
+      {
+        "id": "end",
+        "stage": "close",
+        "type": "end",
+        "label": "NHANES extremal",
+        "outcome": "dropped",
+        "sub": "v0.1 kill",
+        "date": "6 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Arm 1: tail emergence vs t-copula null",
+        "from": "v01",
+        "end": "kill",
+        "note": "0 / 298 pairs replicated (needed 3)"
+      },
+      {
+        "label": "Arm 2: 5-year mortality discrimination",
+        "from": "v01",
+        "end": "kill",
+        "note": "dC = -0.0001 over baseline"
+      }
+    ],
+    "comb": [
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "tails near-Gaussian: nu = 22.8"
+      },
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "0 / 298 pairs pass the strict replicated bound"
+      },
+      {
+        "at": "v01",
+        "mark": "narrow",
+        "text": "relaxed bound: 7 pairs, only 1 replicates"
+      },
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "cascade score: dC = -0.0001 (CI -0.0007..+0.0006)"
+      },
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "boosted-tree benchmark also no gain: +0.0016, p = 0.42"
+      }
     ]
   }
 }

@@ -61,22 +61,41 @@ Per status:
 | `headline` | | | ✓ | 1–3 images `[{ "src": "fig1b.png", "alt": "…", "caption": "…" }]`, files in the card folder. Pick the most unusual, rich "shape of the data" panel — eye candy. Crop single panels out of composite figures. |
 | `doi` | | | ✓ | e.g. `10.1101/2026.12.01.123456` (button links to `https://doi.org/<doi>`); or `preprint_url` |
 
-### `process` — the process diagram
+### `process` — the under-the-hood timeline
 
-Rendered by `app.js` as a small left-to-right flow (top-to-bottom on phones). **No legend or caption text** — labels only.
+The cards are deliberately simple; the collapsed **Process** section is the contrast — the full audit trail as a dense, top-to-bottom "tangle of wires", in the visual grammar of the manuscripts' governance figures (`<repo>/figures/edfig*_governance.png`, made by `<repo>/scripts/plot_edfig*_governance.py`). `app.js` renders it from the JSON below. **No legend or caption** — every mark carries a hover tooltip instead. Reference example: `cards/monopep/card.json` (transcribed from `MonoPep/figures/edfig1_governance.png`).
+
+Sources, in order of preference: the repo's governance figure + its plotting script (the data is hard-coded/asserted there), `docs/audit/AUDIT_LOG*.md`, `AUDIT_STATE.md`, `LAB_NOTEBOOK.md`, `KILL_REPORT.md` / `PARKED.md`, `splits/`. Transcribe what happened — every audit pass, every request ("steer"), every arm and dead end, every sealed look — don't invent or round off. Short internal labels (version numbers, hashes, "Audit 3") are fine *here*; prose fields stay jargon-free.
 
 ```json
 "process": {
-  "nodes": [
-    { "id": "data",  "label": "PCAWG tumours",   "sub": "19 cohorts", "kind": "data" },
-    { "id": "scan",  "label": "Exhaustive scan", "sub": "±15 bp pairs" },
-    { "id": "held",  "label": "Held-out half",   "kind": "pass" },
-    { "id": "ext",   "label": "External tumours", "kind": "fail", "sub": "0 transfer" }
+  "stages": [ { "id": "sandbox", "label": "Sandbox", "sub": "open climbing on the development data" }, … ],
+  "tiers":  [ { "label": "development", "open": true },
+              { "label": "validation", "look": "valrun" },      // hatched until that event, then black ("spent")
+              { "label": "final test" } ],                       // no look = sealed, never opened (typical for kills)
+  "events": [                                                    // top -> bottom down the spine, in time order
+    { "id": "v01", "stage": "sandbox", "type": "version", "label": "v0.1", "sub": "gate", "date": "7 Dec" },
+    { "id": "a1",  "stage": "audit1",  "type": "audit", "verdict": "nogo", "label": "1", "steers": "CSCHwrwwp" },
+    { "id": "lk1", "type": "lock", "label": "prereg a7aff5fc" },
+    { "id": "valrun", "stage": "val", "type": "run", "label": "validation run", "sub": "7/9 tests passed" },
+    { "id": "v06", "type": "version", "label": "v0.6", "sub": "updates", "flag": "post" },
+    { "id": "end", "stage": "promo", "type": "end", "outcome": "promoted", "label": "MonoPep" }
   ],
-  "edges": [["data","scan"], ["scan","held"], ["held","ext"]]
+  "arms": [                                                      // lines of investigation branching off the spine
+    { "label": "Arm B: protease turnover", "from": "v01", "to": "end", "end": "merge",
+      "tests": { "valrun": "+++++", "vaultrun": "++++++" } },
+    { "label": "Arm A-2: immunopeptidome", "from": "v02", "to": "v03", "end": "kill", "style": "dashed",
+      "note": "fast-killed: 0 pair hits after decoy clean-up" }
+  ],
+  "comb": [ { "at": "a1", "mark": "fail", "text": "pair scan fires on 8/8 replicate nulls" } ]   // claims closed at that point
 }
 ```
 
-- `kind`: `data` (input/dataset, grey), `step` (default, white), `pass` (green: a test that held), `warn` (gold: partial / caveat / in progress), `fail` (red: where it broke), `stop` (dark: kill/park decision).
-- `label` ≤ ~22 chars, `sub` ≤ ~26 chars. 4–9 nodes. Columns are inferred from edges (longest path), so branches/joins just work.
-- Failures should end on the `fail` node(s) and usually a `stop` node. Ongoing cards: mark the current stage `warn`, completed checks `pass`, and future steps as plain `step`.
+- `stage` on an event starts a new shaded band (events inherit the previous stage). Stages are the columns of the governance figure (scope, checkpoints, sandbox, audit, validation look, hardening, final test, release/promotion…).
+- Event `type`: `version` (cream box; `"flag": "post"` = orange, changed after a sealed look), `checkpoint` (white box, e.g. CP0/CP1), `audit` (circle; `verdict`: `nogo` vermilion, `go`/`pass` black, `conditional` ringed), `run` (black box: a sealed data look; put the tally in `sub`), `lock` (gold padlock: SHA256 freeze; label = what/hash prefix), `end` (last event; `outcome`: `promoted` green, `ongoing` gold with the spine continuing, `parked`, `killed`, `dropped`). Optional `date` (short, e.g. `12/04` or `7 Dec`), `note` (tooltip only).
+- `steers` on an audit = its numbered requests, one letter each, in order: `h` held-out data & pre-registration, `s` statistical inference, `c` controls & nulls, `p` provenance & reproducibility, `r` claims & reporting, `w` wording. **UPPERCASE = blocking** (filled square), lowercase = wording-only (outline). Suffix `*` = waived, `~` = partly waived.
+- Arms: `end` = `merge` (rejoins the spine at `to` — carried to the final result), `kill` (red × at `to`, or right after branching if no `to`; give a `note`), `open` (still running, continues off the bottom). `style: "dashed"` = exploratory. `tests` maps a `run` event id to its pre-registered tests on that arm: `+` passed, `-` failed.
+- `comb` marks: `fail` (red ×, failed on data), `narrow` (orange ×, claim withdrawn or narrowed after audit), `deviation` (grey ring, a deviation or wording change), `gap` (!, a disclosed provenance gap). Keep each ≤ ~80 chars.
+- Typical sizes: 10–30 events, 1–8 arms, 0–25 comb items. Failures usually end with `"type": "end", "outcome": "killed"` and validation/final tiers never opened.
+- Escape hatch: `"process": { "svg": "process.svg" }` shows a bespoke SVG from the card folder instead (only if the grammar genuinely can't express it).
+- Legacy `nodes`/`edges` flow diagrams still render, but new cards should use the timeline.

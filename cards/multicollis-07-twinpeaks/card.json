@@ -13,69 +13,190 @@
   "tried": "We built monotone rank-2 models of combinatorial mutation landscapes to separate genuine epistasis from nonlinear scale effects. We evaluated them on influenza antibody and other protein datasets, then compared them head-to-head against published methods.",
   "why_failed": "Existing methods consistently matched or outperformed ours. A published Gaussian-process model won on 10 of 10 and 9 of 10 test folds, while our model won only 1 of 7 extrapolation tasks. Its epistasis test also produced 51 false positives under asymmetric censoring.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "data",
-        "label": "Mutation landscapes",
-        "sub": "flu antibodies + more",
-        "kind": "data"
+        "id": "sb",
+        "label": "Sandbox",
+        "sub": "development pool only; vault locked on day 1"
       },
       {
-        "id": "m",
-        "label": "Rank-2 monotone models",
-        "sub": "passed internal checks",
-        "kind": "pass"
+        "id": "a1",
+        "label": "Audit 1",
+        "sub": "frozen candidate, read-only review"
       },
       {
-        "id": "aud",
-        "label": "Head-to-head vs published",
-        "sub": "incumbents tie or win",
-        "kind": "fail"
+        "id": "go",
+        "label": "Go probe",
+        "sub": "two follow-up falsification tests"
       },
       {
-        "id": "p1",
-        "label": "Epistasis contrast",
-        "sub": "51 false positives",
-        "kind": "fail"
-      },
-      {
-        "id": "p2",
-        "label": "Extrapolation tasks",
-        "sub": "won 1 of 7",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Dropped",
-        "sub": "held-out data unused",
-        "kind": "stop"
+        "id": "close",
+        "label": "Closed",
+        "sub": ""
       }
     ],
-    "edges": [
-      [
-        "data",
-        "m"
-      ],
-      [
-        "m",
-        "aud"
-      ],
-      [
-        "aud",
-        "p1"
-      ],
-      [
-        "aud",
-        "p2"
-      ],
-      [
-        "p1",
-        "stop"
-      ],
-      [
-        "p2",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v01",
+        "stage": "sb",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "oracle gate, hillclimb",
+        "date": "8 Dec"
+      },
+      {
+        "id": "lk1",
+        "type": "lock",
+        "label": "vault split"
+      },
+      {
+        "id": "lk2",
+        "type": "lock",
+        "label": "eval harness",
+        "note": "SHA256 441687e9 locked; never modified afterwards."
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "monotone rank-2, demixing"
+      },
+      {
+        "id": "v03",
+        "type": "version",
+        "label": "v0.3",
+        "sub": "freeze calibration"
+      },
+      {
+        "id": "m4",
+        "type": "audit",
+        "label": "M4",
+        "verdict": "conditional",
+        "note": "Internal payoff auditor: conditional pass, 5 routing defects fixed."
+      },
+      {
+        "id": "fz",
+        "type": "audit",
+        "label": "F",
+        "verdict": "pass",
+        "note": "Internal freeze reviewer: no leakage, harness lock intact."
+      },
+      {
+        "id": "a1",
+        "stage": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "CSCHHPRwwpc",
+        "date": "9 Dec",
+        "note": "AUDIT 1 not cleared: 7 blocking, 4 wording. Validation and final data stayed sealed."
+      },
+      {
+        "id": "gop",
+        "stage": "go",
+        "type": "version",
+        "label": "Go probe",
+        "sub": "Epistasis-dd, GSL manifold"
+      },
+      {
+        "id": "end",
+        "stage": "close",
+        "type": "end",
+        "label": "Twin Peaks",
+        "outcome": "dropped",
+        "sub": "falsified",
+        "date": "10 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Rank-2 monotone manifold models",
+        "from": "v01",
+        "to": "a1",
+        "end": "kill",
+        "note": "no edge over incumbent"
+      },
+      {
+        "label": "Candidate 1: Epistasis-dd + Grassmannian",
+        "from": "gop",
+        "end": "kill",
+        "note": "51 false positives under asymmetric floor"
+      },
+      {
+        "label": "Candidate 2: GSL manifold extrapolation",
+        "from": "gop",
+        "end": "kill",
+        "note": "won 1 of 7 extrapolation tasks"
+      }
+    ],
+    "comb": [
+      {
+        "at": "v03",
+        "mark": "deviation",
+        "text": "thresholds retuned after inspecting shadow folds"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "structure test passed equally by 1D baselines"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "'blind demixing' circular; measured-target R2 = 0.11"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "GP incumbent won 10/10 and 9/10 held-out folds"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'parity theorem' withdrawn: only numerical runs"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "shadow-vault power was in-sample"
+      },
+      {
+        "at": "a1",
+        "mark": "deviation",
+        "text": "comparators were in-house re-implementations"
+      },
+      {
+        "at": "a1",
+        "mark": "gap",
+        "text": "iteration caps based on fold 0 only"
+      },
+      {
+        "at": "gop",
+        "mark": "fail",
+        "text": "single-trait beat shared-axis: 0.37 vs 0.02"
+      },
+      {
+        "at": "gop",
+        "mark": "fail",
+        "text": "floor null: 51 false positives"
+      },
+      {
+        "at": "gop",
+        "mark": "fail",
+        "text": "extrapolation: won 1/7; sparse N=500: lost 5/5"
+      }
     ]
   }
 }

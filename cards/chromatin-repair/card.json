@@ -13,72 +13,104 @@
   "tried": "We searched for a ~10.3-bp nucleosome periodicity in the positions of DNA repair mutations and breakpoints across cancer genomes, comparing end-joining pathways, circular versus linear amplicons, and two APOBEC mutation classes.",
   "why_failed": "Once we controlled for local sequence, recurrent breakpoints, and donor clustering, none of the comparisons met our pre-set threshold (a donor-replicated periodicity at p ≤ 0.01 with a 3-fold effect). The strongest signal reached only p ≈ 0.06, so we stopped early.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "data",
-        "label": "PCAWG + HMF cancers",
-        "sub": "breakpoints + SNVs",
-        "kind": "data"
+        "id": "hold",
+        "label": "Scaffold",
+        "sub": "on hold until upstream tracks cleared audit"
       },
       {
-        "id": "ctl",
-        "label": "Controls",
-        "sub": "sequence, motif, donors"
+        "id": "g0",
+        "label": "Gate 0 smoke",
+        "sub": "development data only, no downloads"
       },
       {
-        "id": "a",
-        "label": "End-joining contrasts",
-        "sub": "no 10 bp phase",
-        "kind": "fail"
-      },
-      {
-        "id": "b",
-        "label": "Circular DNA contrasts",
-        "sub": "no 10 bp phase",
-        "kind": "fail"
-      },
-      {
-        "id": "c",
-        "label": "APOBEC mutation types",
-        "sub": "flat rhythm",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Stopped early",
-        "sub": "first check failed",
-        "kind": "stop"
+        "id": "close",
+        "label": "Closed",
+        "sub": "fast-kill"
       }
     ],
-    "edges": [
-      [
-        "data",
-        "ctl"
-      ],
-      [
-        "ctl",
-        "a"
-      ],
-      [
-        "ctl",
-        "b"
-      ],
-      [
-        "ctl",
-        "c"
-      ],
-      [
-        "a",
-        "stop"
-      ],
-      [
-        "b",
-        "stop"
-      ],
-      [
-        "c",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v00",
+        "stage": "hold",
+        "type": "version",
+        "label": "v0.0",
+        "sub": "scaffold",
+        "date": "4 Dec"
+      },
+      {
+        "id": "lk1",
+        "stage": "g0",
+        "type": "lock",
+        "label": "split guard",
+        "date": "6 Dec",
+        "note": "Cross-repo development-only split locked in code and protocol."
+      },
+      {
+        "id": "v01",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "Gate 0 run",
+        "note": "Both arms run; all 3 oracle-fail checks passed; internal review caught a variance-scaling bug and it was fixed."
+      },
+      {
+        "id": "end",
+        "stage": "close",
+        "type": "end",
+        "label": "chromatin-repair",
+        "outcome": "killed",
+        "sub": "Gate 0 fast-kill",
+        "date": "6 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Arm A: TMEJ vs c-NHEJ, ecDNA closure",
+        "from": "v01",
+        "end": "kill",
+        "note": "no 10.3-bp phasing; best R_nb 1.34 (needed 3)"
+      },
+      {
+        "label": "Arm B: REV1 SBS13 C>G vs C>T",
+        "from": "v01",
+        "end": "kill",
+        "note": "rotational signal flat; p_swap 0.064"
+      }
+    ],
+    "comb": [
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "Arm A: no contrast reached R_nb >= 3 or p_swap <= 0.01"
+      },
+      {
+        "at": "v01",
+        "mark": "fail",
+        "text": "Arm B: C>G vs C>T, R_nb = 0.50, p = 0.86"
+      },
+      {
+        "at": "v01",
+        "mark": "narrow",
+        "text": "recurrent-breakpoint spike (p = 0.001) vanished on dedup"
+      },
+      {
+        "at": "v01",
+        "mark": "deviation",
+        "text": "swap-test scaling bug fixed (p 0.005 -> 0.013)"
+      }
     ]
   }
 }

@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- Dev tool: render one card's process timeline on its own.
+     python3 -m http.server 8000  ->  http://localhost:8000/scripts/preview_process.html?s=<slug>
+     Headless screenshot: chrome-headless-shell --no-sandbox --hide-scrollbars --virtual-time-budget=4000 \
+       --window-size=920,2000 --screenshot=out.png "http://localhost:8000/scripts/preview_process.html?s=<slug>" -->
+<meta charset="utf-8"><title>process preview</title>
+<link rel="stylesheet" href="../styles.css">
+<body style="background:#fbf4df;padding:20px;width:860px"><div class="proc-fig" id="f"></div>
+<script src="../app.js"></script>
+<script>
+fetch("../feed.json").then(r => r.json()).then(d => {
+  const s = new URLSearchParams(location.search).get("s"), c = d.cards.find(x => x.slug === s);
+  document.getElementById("f").innerHTML = !c ? "no such card: " + s
+    : c.process.events ? renderTimeline(c.process) : renderProcess(c.process, 820);
+});
+</script>
+</body>

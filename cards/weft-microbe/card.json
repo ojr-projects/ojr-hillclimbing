@@ -13,83 +13,258 @@
   "tried": "We tested for extended sequence-context effects in two bacterial settings: nanopore calls of DNA methylation, and the structure of RNA 3' ends and terminator hairpins in E. coli with a follow-up check in B. subtilis.",
   "why_failed": "The RNA hairpin signals did not hold up (p = 0.09 in E. coli, and a negative gain on B. subtilis), and the methylation effects were confined to the core motif rather than the flanking sequence. The one apparent basecaller improvement was mostly a G-content scaling drift in the sequencer, leaving nothing broad enough to build a tool around.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "data",
-        "label": "Bacterial sequencing",
-        "sub": "methylation + RNA ends",
-        "kind": "data"
+        "id": "plan",
+        "label": "Planning",
+        "sub": "scope and gates drafted, audited twice"
       },
       {
-        "id": "a",
-        "label": "Methylation flanks",
-        "sub": "2 hits, none outside motif",
-        "kind": "fail"
+        "id": "cp0",
+        "label": "CP0 set-up",
+        "sub": "splits, null panel, power"
       },
       {
-        "id": "b",
-        "label": "Basecaller audit",
-        "sub": "passed its bar",
-        "kind": "warn"
-      },
-      {
-        "id": "c",
-        "label": "G-content check",
-        "sub": "mostly scale artefact",
-        "kind": "fail"
-      },
-      {
-        "id": "d",
-        "label": "RNA stems, E. coli",
-        "sub": "p = 0.09",
-        "kind": "fail"
-      },
-      {
-        "id": "e",
-        "label": "B. subtilis hold-out",
-        "sub": "gain −0.015",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Closed",
-        "sub": "too narrow",
-        "kind": "stop"
+        "id": "cp1",
+        "label": "CP1 kill gates",
+        "sub": "one smoke run, then audit"
       }
     ],
-    "edges": [
-      [
-        "data",
-        "a"
-      ],
-      [
-        "data",
-        "b"
-      ],
-      [
-        "b",
-        "c"
-      ],
-      [
-        "data",
-        "d"
-      ],
-      [
-        "d",
-        "e"
-      ],
-      [
-        "a",
-        "stop"
-      ],
-      [
-        "c",
-        "stop"
-      ],
-      [
-        "e",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation",
+        "look": "cp1run"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v01",
+        "stage": "plan",
+        "type": "checkpoint",
+        "label": "plan",
+        "date": "1 Dec"
+      },
+      {
+        "id": "v02",
+        "type": "checkpoint",
+        "label": "safeguards"
+      },
+      {
+        "id": "a0",
+        "type": "audit",
+        "label": "0",
+        "verdict": "nogo",
+        "date": "2 Dec",
+        "steers": "CSChPCRRR*Crwp",
+        "note": "Plan audit before any data work: 13 requests, one waived by the owner."
+      },
+      {
+        "id": "v03",
+        "type": "checkpoint",
+        "label": "re-plan",
+        "note": "Gates 2 and 4 removed; accessions verified."
+      },
+      {
+        "id": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "conditional",
+        "steers": "SC",
+        "note": "Re-check of the plan: 5 requests closed, 2 new."
+      },
+      {
+        "id": "v04",
+        "type": "checkpoint",
+        "label": "audit fixes"
+      },
+      {
+        "id": "cp0",
+        "stage": "cp0",
+        "type": "checkpoint",
+        "label": "CP0",
+        "sub": "splits, nulls"
+      },
+      {
+        "id": "lk0",
+        "type": "lock",
+        "label": "split hashes"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "conditional",
+        "steers": "PSS",
+        "note": "Deliberately short audit of CP0 so the kill gates could run quickly."
+      },
+      {
+        "id": "cp1run",
+        "stage": "cp1",
+        "type": "run",
+        "label": "CP1 gate run",
+        "sub": "3A, 3C, 1A failed; 1B passed",
+        "note": "Validation-grade strains were used here (B. subtilis, DC3000); the final-test strains were never touched."
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "conditional",
+        "steers": "RRPwwp",
+        "note": "Gate verdicts stood; the headline finding was not supported."
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "label": "WEFT-Microbe",
+        "outcome": "killed",
+        "sub": "closed at CP1",
+        "date": "2 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Gate 2",
+        "from": "v01",
+        "to": "v03",
+        "end": "kill",
+        "style": "dashed",
+        "note": "deleted: never well defined"
+      },
+      {
+        "label": "Gate 4",
+        "from": "v01",
+        "to": "v03",
+        "end": "kill",
+        "style": "dashed",
+        "note": "removed: not anchored"
+      },
+      {
+        "label": "Sub-gate 3B: NusA terminators",
+        "from": "v03",
+        "to": "cp0",
+        "end": "kill",
+        "note": "aborted at CP0: thinning left N = 201"
+      },
+      {
+        "label": "Sub-gate 3A: hairpin positive control",
+        "from": "v03",
+        "to": "cp1run",
+        "end": "kill",
+        "note": "best contrast p = 0.086",
+        "tests": {
+          "cp1run": "-"
+        }
+      },
+      {
+        "label": "Sub-gate 3C: RNAfold residuals",
+        "from": "v03",
+        "to": "cp1run",
+        "end": "kill",
+        "note": "held-out dR2 = -0.015 (needed +0.03)",
+        "tests": {
+          "cp1run": "-"
+        }
+      },
+      {
+        "label": "Arm 1A: 6mA flanking modulation",
+        "from": "v03",
+        "to": "cp1run",
+        "end": "kill",
+        "note": "2 of 3 hits needed; none outside motif",
+        "tests": {
+          "cp1run": "-"
+        }
+      },
+      {
+        "label": "Arm 1B: caller audit",
+        "from": "v03",
+        "to": "a3",
+        "end": "kill",
+        "note": "passed its rule; closed: mostly a G-content effect",
+        "tests": {
+          "cp1run": "+"
+        }
+      }
+    ],
+    "comb": [
+      {
+        "at": "a0",
+        "mark": "narrow",
+        "text": "Gate 2 deleted; Gate 4 removed from the first stage"
+      },
+      {
+        "at": "a0",
+        "mark": "deviation",
+        "text": "no track-level kill rule: waived by the owner"
+      },
+      {
+        "at": "cp0",
+        "mark": "fail",
+        "text": "Sub-gate 3B aborted: thinned N = 201, needed 500"
+      },
+      {
+        "at": "a2",
+        "mark": "gap",
+        "text": "6mA baseline built on the wrong reference genome version"
+      },
+      {
+        "at": "a2",
+        "mark": "deviation",
+        "text": "non-failing control arms waived by the owner"
+      },
+      {
+        "at": "a2",
+        "mark": "deviation",
+        "text": "CP0 builder and auditor from the same model family"
+      },
+      {
+        "at": "cp1run",
+        "mark": "fail",
+        "text": "3A hairpin control: p = 0.086, 0.154, 0.661 (needed <= 0.05)"
+      },
+      {
+        "at": "cp1run",
+        "mark": "fail",
+        "text": "3C held-out gain -0.015 vs +0.03 needed"
+      },
+      {
+        "at": "cp1run",
+        "mark": "fail",
+        "text": "1A: top hit (+12) persists in methylase knockout"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "'epistasis' claim withdrawn: log-additive R2 = 0.457"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "headline gain +0.443 qualified: cubic G-count alone 0.373"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "untraceable diagnostic numbers deleted"
+      },
+      {
+        "at": "a3",
+        "mark": "deviation",
+        "text": "'pre-named order 2' reworded to 'chosen'"
+      },
+      {
+        "at": "a3",
+        "mark": "deviation",
+        "text": "deployment null inconclusive at 50 reps (5/50)"
+      }
     ]
   }
 }

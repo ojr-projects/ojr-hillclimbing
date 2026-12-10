@@ -13,86 +13,157 @@
   "tried": "We built an alignment-free method to detect non-canonical RNA stems and pseudoknots missed by standard folding software, and tested it on bacterial terminators, a NusA deletion dataset, and viral frameshift pseudoknots.",
   "why_failed": "Simpler tools already accounted for every candidate it flagged: a 6-letter motif search beat it on terminator tetraloops (p = 2.7e-9), and standard folding energy matched it. Both the pseudoknot and NusA tests came back negative, and the strand-asymmetry signal disappeared under a small parameter change.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "data",
-        "label": "Bacterial + viral RNA",
-        "sub": "Rend-seq, frameshifts",
-        "kind": "data"
+        "id": "sb",
+        "label": "Sandbox",
+        "sub": "synthetic gate, then open climbing on development data"
       },
       {
-        "id": "m",
-        "label": "Boltzmann stem finder",
-        "sub": "alignment-free"
+        "id": "fz",
+        "label": "Audit 1",
+        "sub": "frozen candidate, read-only review"
       },
       {
-        "id": "a",
-        "label": "Terminator tetraloops",
-        "sub": "simple motif wins",
-        "kind": "fail"
-      },
-      {
-        "id": "b",
-        "label": "Strand asymmetry",
-        "sub": "p 0.004 to 0.17",
-        "kind": "fail"
-      },
-      {
-        "id": "c",
-        "label": "Viral pseudoknots",
-        "sub": "noise",
-        "kind": "fail"
-      },
-      {
-        "id": "d",
-        "label": "NusA deletion",
-        "sub": "gain −0.011",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Dropped",
-        "sub": "held-out data unused",
-        "kind": "stop"
+        "id": "park",
+        "label": "Parked",
+        "sub": ""
       }
     ],
-    "edges": [
-      [
-        "data",
-        "m"
-      ],
-      [
-        "m",
-        "a"
-      ],
-      [
-        "m",
-        "b"
-      ],
-      [
-        "m",
-        "c"
-      ],
-      [
-        "m",
-        "d"
-      ],
-      [
-        "a",
-        "stop"
-      ],
-      [
-        "b",
-        "stop"
-      ],
-      [
-        "c",
-        "stop"
-      ],
-      [
-        "d",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v01",
+        "stage": "sb",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "synthetic gate",
+        "date": "4 Dec",
+        "note": "Four adversarial nulls plus planted hairpins."
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "real-data gate"
+      },
+      {
+        "id": "v03",
+        "type": "version",
+        "label": "v0.3",
+        "sub": "triads, pillars C+D"
+      },
+      {
+        "id": "lk1",
+        "stage": "fz",
+        "type": "lock",
+        "label": "script locks",
+        "note": "SHA256 locks on the split protocol and all analysis scripts; 59/59 parity checks passed."
+      },
+      {
+        "id": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "CCCSSSHrwwprcp",
+        "note": "NO-GO on opening the validation holdout: 7 blocking, 7 wording."
+      },
+      {
+        "id": "end",
+        "stage": "park",
+        "type": "end",
+        "label": "WEFT-Radon",
+        "outcome": "dropped",
+        "sub": "parked",
+        "date": "5 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Pillar A: terminator stems and tetraloops",
+        "from": "v01",
+        "to": "a1",
+        "end": "kill",
+        "note": "not RNAfold-blind: a 6-mer regex does better"
+      },
+      {
+        "label": "Pillar B: WT vs dnusA",
+        "from": "v02",
+        "to": "v03",
+        "end": "kill",
+        "style": "dashed",
+        "note": "no gain over RNAfold (dR2 = -0.011)"
+      },
+      {
+        "label": "Pillar C: Mikl pseudoknots",
+        "from": "v03",
+        "end": "kill",
+        "style": "dashed",
+        "note": "3/8 backbones positive, 5/8 negative"
+      }
+    ],
+    "comb": [
+      {
+        "at": "v02",
+        "mark": "fail",
+        "text": "WT vs dnusA: dR2 = -0.0113 vs RNAfold + U-tract"
+      },
+      {
+        "at": "v03",
+        "mark": "fail",
+        "text": "Pillar C: gains of mixed sign"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "loop-pairing null rejected 12-73% of the time"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "6-mer regex beats the method (p = 2.7e-9)"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "s=3 pair statistics fire without any pairing"
+      },
+      {
+        "at": "a1",
+        "mark": "fail",
+        "text": "no valid E. coli validation holdout exists"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "B. subtilis GU-vs-AC hit fragile: +2.64 -> +0.95"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'RNAfold-blind' and 'breakthrough' withdrawn"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'centred' estimator not centred (-0.41 offset)"
+      },
+      {
+        "at": "a1",
+        "mark": "gap",
+        "text": "seal documentation gaps"
+      }
     ]
   }
 }

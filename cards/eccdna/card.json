@@ -4,21 +4,427 @@
   "title": "Reading DNA repair history at individual chromosome junctions",
   "repo": "eccdna_investigation",
   "date": "2026-12-10",
-  "tags": ["dna repair", "cancer genomics", "ecdna", "polq"],
+  "tags": [
+    "dna repair",
+    "cancer genomics",
+    "ecdna",
+    "polq"
+  ],
   "stage": "Full draft written; editorial and figure review underway",
   "trying": "When a broken chromosome is rejoined, the junction retains a short sequence scar that points to the repair enzyme involved. Rather than summarising a whole tumour with a single signature, we score each junction individually, giving calibrated probabilities for each repair pathway plus a separate category for repeat artefacts. We also examine how circular amplified DNA in tumours is joined together.",
   "impact": "A per-junction readout of **Polθ** (POLQ) activity could help select patients for Polθ inhibitors currently in clinical trials, including tumours that appear repair-proficient on standard tests. In cell lines, the model separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes, it currently matches the existing ID6 indel signature without improving on it.",
   "big_picture": "Cancer genomes accumulate extensive rearrangements, and the pathways used to repair them influence both tumour evolution and drug sensitivity. Across 439 held-out metastatic tumours, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests that amplified DNA often incorporates sequence copied from distant parts of the same amplicon during reassembly, though the exact mechanism remains unclear.",
   "process": {
-    "nodes": [
-      { "id": "data", "label": "Repair junctions", "sub": "cell lines + tumours", "kind": "data" },
-      { "id": "model", "label": "Per-junction model", "sub": "odds per repair pathway" },
-      { "id": "cells", "label": "Polθ cell lines", "sub": "held-out test", "kind": "pass" },
-      { "id": "pan", "label": "Pan-cancer genomes", "sub": "matches ID6, no gain", "kind": "pass" },
-      { "id": "amp", "label": "Amplicon holdout", "sub": "439 patients, 5×", "kind": "pass" },
-      { "id": "draft", "label": "Manuscript review", "sub": "editorial pass", "kind": "warn" },
-      { "id": "pre", "label": "Preprint" }
+    "stages": [
+      {
+        "id": "sb",
+        "label": "Sandbox",
+        "sub": "open climbing on the development data"
+      },
+      {
+        "id": "a1",
+        "label": "Audit 1 (3 passes)",
+        "sub": "read-only review; GO needed to open the validation holdout"
+      },
+      {
+        "id": "val",
+        "label": "Validation holdout",
+        "sub": "one locked look"
+      },
+      {
+        "id": "a2",
+        "label": "Audit 2",
+        "sub": "replication check; final-test pre-registration"
+      },
+      {
+        "id": "vf",
+        "label": "Final test set",
+        "sub": "cell lines + PCAWG: one look, spent"
+      },
+      {
+        "id": "sb2",
+        "label": "Sandbox (new arm)",
+        "sub": "amplicon search on HMF development data only"
+      },
+      {
+        "id": "a4",
+        "label": "Audit 4",
+        "sub": "pre-unseal review"
+      },
+      {
+        "id": "hmf",
+        "label": "HMF final test",
+        "sub": "one look, then spent"
+      }
     ],
-    "edges": [["data","model"], ["model","cells"], ["cells","pan"], ["pan","amp"], ["amp","draft"], ["draft","pre"]]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation · cell lines 32, PCAWG 516, HMF 439",
+        "look": "valrun"
+      },
+      {
+        "label": "final test · cell lines 30, PCAWG 516",
+        "look": "vaultrun"
+      },
+      {
+        "label": "final test · HMF amplicons 439",
+        "look": "hmfrun"
+      }
+    ],
+    "events": [
+      {
+        "id": "v01",
+        "stage": "sb",
+        "type": "version",
+        "label": "v0.1",
+        "sub": "splits",
+        "date": "4 Dec 10:11"
+      },
+      {
+        "id": "lk0",
+        "type": "lock",
+        "label": "split ledger 93280423"
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "cell-line model"
+      },
+      {
+        "id": "v03",
+        "type": "version",
+        "label": "v0.3",
+        "sub": "freeze",
+        "date": "11:47"
+      },
+      {
+        "id": "a11",
+        "stage": "a1",
+        "type": "audit",
+        "label": "1.1",
+        "verdict": "nogo",
+        "steers": "HCCSSCHPcswrcp"
+      },
+      {
+        "id": "v04",
+        "type": "version",
+        "label": "v0.4",
+        "sub": "fixes",
+        "date": "13:50"
+      },
+      {
+        "id": "lk1",
+        "type": "lock",
+        "label": "prereg 21d8b70"
+      },
+      {
+        "id": "a12",
+        "type": "audit",
+        "label": "1.2",
+        "verdict": "nogo",
+        "steers": "HCCrws"
+      },
+      {
+        "id": "v05",
+        "type": "version",
+        "label": "v0.5",
+        "sub": "evaluator"
+      },
+      {
+        "id": "a13",
+        "type": "audit",
+        "label": "1.3",
+        "verdict": "conditional",
+        "steers": "HR"
+      },
+      {
+        "id": "v051",
+        "type": "version",
+        "label": "v0.5.1",
+        "sub": "text fix"
+      },
+      {
+        "id": "valrun",
+        "stage": "val",
+        "type": "run",
+        "label": "validation run",
+        "sub": "4/7 tests passed",
+        "note": "14:38"
+      },
+      {
+        "id": "a2",
+        "stage": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "conditional",
+        "steers": "HHHr"
+      },
+      {
+        "id": "v053",
+        "type": "version",
+        "label": "v0.5.3",
+        "sub": "prep"
+      },
+      {
+        "id": "lk2",
+        "type": "lock",
+        "label": "prereg a8b351c"
+      },
+      {
+        "id": "vaultrun",
+        "stage": "vf",
+        "type": "run",
+        "label": "final test run",
+        "sub": "4/4 tests passed",
+        "note": "15:40"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "go",
+        "steers": "wrwpH",
+        "note": "Steer 31 (a data-access safeguard for any future Hartwig data request) remains open"
+      },
+      {
+        "id": "v054",
+        "stage": "sb2",
+        "type": "version",
+        "label": "v0.5.4",
+        "sub": "release"
+      },
+      {
+        "id": "v06d",
+        "type": "version",
+        "label": "v0.6-dev",
+        "sub": "search"
+      },
+      {
+        "id": "v060",
+        "type": "version",
+        "label": "v0.6.0",
+        "sub": "freeze",
+        "date": "16:33"
+      },
+      {
+        "id": "lk3",
+        "type": "lock",
+        "label": "prereg edc1faf"
+      },
+      {
+        "id": "a4",
+        "stage": "a4",
+        "type": "audit",
+        "label": "4",
+        "verdict": "conditional",
+        "steers": "Wph"
+      },
+      {
+        "id": "unseal",
+        "type": "version",
+        "label": "unseal 809e3d4",
+        "flag": "post"
+      },
+      {
+        "id": "hmfrun",
+        "stage": "hmf",
+        "type": "run",
+        "label": "HMF run",
+        "sub": "2/2 tests passed",
+        "date": "19:14",
+        "note": "No post-run audit pass (automatic clearance)"
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "label": "ongoing",
+        "outcome": "ongoing"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Family 1: cell-line Pol-theta ranking + templating collapse",
+        "from": "v02",
+        "to": "vaultrun",
+        "end": "merge",
+        "tests": {
+          "valrun": "++",
+          "vaultrun": "++"
+        }
+      },
+      {
+        "label": "Family 2: pan-cancer BRCA1/2 detection vs ID6 and exact MH",
+        "from": "v03",
+        "to": "vaultrun",
+        "end": "merge",
+        "tests": {
+          "valrun": "++",
+          "vaultrun": "++"
+        }
+      },
+      {
+        "label": "Family 3: amplicon-class ecDNA vs BFB contrasts",
+        "from": "v03",
+        "to": "valrun",
+        "end": "kill",
+        "tests": {
+          "valrun": "---"
+        },
+        "note": "contradicted on validation, retired; HMF final test kept sealed"
+      },
+      {
+        "label": "early-vs-late timing shift",
+        "from": "v03",
+        "to": "a11",
+        "end": "kill",
+        "style": "dashed",
+        "note": "withdrawn: uncalibrated (S4)"
+      },
+      {
+        "label": "POLQ / shieldin mRNA support",
+        "from": "v03",
+        "to": "a11",
+        "end": "kill",
+        "style": "dashed",
+        "note": "withdrawn: tissue confounding (S3)"
+      },
+      {
+        "label": "long-read eccDNA aim",
+        "from": "v01",
+        "to": "v03",
+        "end": "kill",
+        "style": "dashed",
+        "note": "never run (needs raw long reads)"
+      },
+      {
+        "label": "Family 4: focal-amplicon template search",
+        "from": "v06d",
+        "to": "hmfrun",
+        "end": "merge",
+        "tests": {
+          "hmfrun": "++"
+        }
+      },
+      {
+        "label": "1-mismatch local templating",
+        "from": "v06d",
+        "to": "v060",
+        "end": "kill",
+        "style": "dashed",
+        "note": "stopped: +1.51 points; not promoted"
+      }
+    ],
+    "comb": [
+      {
+        "at": "a11",
+        "mark": "fail",
+        "text": "absolute alt-EJ collapse in POLQ KO failed (S6)"
+      },
+      {
+        "at": "a11",
+        "mark": "narrow",
+        "text": "'#1, beats ID6' -> statistical tie (S2)"
+      },
+      {
+        "at": "a11",
+        "mark": "fail",
+        "text": "POLQ mRNA criterion not met (S3)"
+      },
+      {
+        "at": "a11",
+        "mark": "narrow",
+        "text": "shrinkage-confounded class contrasts (S5)"
+      },
+      {
+        "at": "a11",
+        "mark": "narrow",
+        "text": "same-batch splits -> technical replication (S7)"
+      },
+      {
+        "at": "a12",
+        "mark": "narrow",
+        "text": "value beyond ID6 -> non-inferiority only (S16)"
+      },
+      {
+        "at": "a12",
+        "mark": "narrow",
+        "text": "pooled ecDNA-vs-BFB alt-EJ = composition (S17)"
+      },
+      {
+        "at": "a12",
+        "mark": "narrow",
+        "text": "chance null misreported (S18)"
+      },
+      {
+        "at": "a13",
+        "mark": "narrow",
+        "text": "'falsified' -> contradicted vs inconclusive (S21)"
+      },
+      {
+        "at": "a13",
+        "mark": "narrow",
+        "text": "hard-coded significance sentence removed (S22)"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "amplicon-class tests failed (0/3)"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "share vs ID6 fraction not non-inferior"
+      },
+      {
+        "at": "valrun",
+        "mark": "fail",
+        "text": "no value beyond burden + ID6 (p = 0.48)"
+      },
+      {
+        "at": "a2",
+        "mark": "narrow",
+        "text": "validation-seen findings not promoted (S25)"
+      },
+      {
+        "at": "vaultrun",
+        "mark": "fail",
+        "text": "no value beyond burden + ID6 (p = 0.90)"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "docstring errata E1-E4 (S27)"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "claim boundaries stated verbatim (S29)"
+      },
+      {
+        "at": "v06d",
+        "mark": "deviation",
+        "text": "1-mismatch templating not promoted"
+      },
+      {
+        "at": "a4",
+        "mark": "narrow",
+        "text": "'hallmark of template switching' withdrawn (S32)"
+      },
+      {
+        "at": "a4",
+        "mark": "narrow",
+        "text": "'distant' -> 'non-local'; no mechanism claim (S32)"
+      },
+      {
+        "at": "hmfrun",
+        "mark": "gap",
+        "text": "HMF data-access crosswalk gate still open (S31)"
+      }
+    ]
   }
 }

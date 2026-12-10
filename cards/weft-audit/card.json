@@ -13,92 +13,261 @@
   "tried": "We built a calibrated residual scanner to find short-range sequence patterns missed by deep DNA and RNA models, and ran it on splicing, germline mutation, and promoter models. The statistical test itself passed all calibration checks.",
   "why_failed": "Only one of the three domains showed any leftover signal, and it turned out to be an experimental artefact from synthetic plasmid junctions that did not transfer to native human promoters (r = −0.06). Models trained on large real datasets already capture this local syntax, leaving no practical gap to exploit.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "data",
-        "label": "Splicing, mutation, promoters",
-        "sub": "3 target areas",
-        "kind": "data"
+        "id": "pre",
+        "label": "Scoping",
+        "sub": "plan, specs, data provenance"
       },
       {
-        "id": "cal",
-        "label": "Calibration checks",
-        "sub": "nulls + broken oracles",
-        "kind": "pass"
+        "id": "cp0a",
+        "label": "Checkpoint 0a",
+        "sub": "splits and calibration data"
       },
       {
-        "id": "scan",
-        "label": "Residual scan",
-        "sub": "pre-registered bar"
+        "id": "cp0b",
+        "label": "Checkpoint 0b",
+        "sub": "calibration gate"
       },
       {
-        "id": "spl",
-        "label": "Splicing model",
-        "sub": "no gap left",
-        "kind": "fail"
+        "id": "cp1",
+        "label": "Checkpoint 1",
+        "sub": "dev-data smoke test"
       },
       {
-        "id": "mut",
-        "label": "Germline rates",
-        "sub": "below bar",
-        "kind": "fail"
-      },
-      {
-        "id": "pro",
-        "label": "Promoter assay",
-        "sub": "synthetic artefact",
-        "kind": "warn"
-      },
-      {
-        "id": "ext",
-        "label": "Real K562 promoters",
-        "sub": "r = −0.06",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Killed",
-        "sub": "clean stop",
-        "kind": "stop"
+        "id": "kill",
+        "label": "Attribution and kill"
       }
     ],
-    "edges": [
-      [
-        "data",
-        "cal"
-      ],
-      [
-        "cal",
-        "scan"
-      ],
-      [
-        "scan",
-        "spl"
-      ],
-      [
-        "scan",
-        "mut"
-      ],
-      [
-        "scan",
-        "pro"
-      ],
-      [
-        "pro",
-        "ext"
-      ],
-      [
-        "spl",
-        "stop"
-      ],
-      [
-        "mut",
-        "stop"
-      ],
-      [
-        "ext",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v0",
+        "stage": "pre",
+        "type": "version",
+        "label": "Scaffold",
+        "sub": "4-floor auditor plan",
+        "date": "1 Dec"
+      },
+      {
+        "id": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "HH*HHCCHSPwwp",
+        "date": "2 Dec"
+      },
+      {
+        "id": "v1",
+        "type": "version",
+        "label": "Pass 1 fixes",
+        "sub": "steers 1, 3–12"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "conditional",
+        "steers": "Cpw"
+      },
+      {
+        "id": "lk0",
+        "stage": "cp0a",
+        "type": "lock",
+        "label": "20 manifests"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "nogo",
+        "steers": "CSHPw"
+      },
+      {
+        "id": "v2",
+        "type": "version",
+        "label": "CP0a fixes",
+        "sub": "steers 16–20"
+      },
+      {
+        "id": "lk1",
+        "type": "lock",
+        "label": "24 manifests",
+        "date": "3 Dec"
+      },
+      {
+        "id": "a4",
+        "type": "audit",
+        "label": "4",
+        "verdict": "conditional",
+        "steers": "Cw"
+      },
+      {
+        "id": "v3",
+        "stage": "cp0b",
+        "type": "version",
+        "label": "Stage-1 auditor",
+        "sub": "null suites"
+      },
+      {
+        "id": "a5",
+        "type": "audit",
+        "label": "5",
+        "verdict": "nogo",
+        "steers": "PCCCw"
+      },
+      {
+        "id": "v4",
+        "type": "version",
+        "label": "CP0b fixes",
+        "sub": "steers 23–27"
+      },
+      {
+        "id": "gA",
+        "type": "checkpoint",
+        "label": "Gate A rerun",
+        "sub": "23/23 null cells"
+      },
+      {
+        "id": "a6",
+        "type": "audit",
+        "label": "6",
+        "verdict": "conditional",
+        "steers": "PCw"
+      },
+      {
+        "id": "frz",
+        "stage": "cp1",
+        "type": "checkpoint",
+        "label": "CP1 freeze",
+        "sub": "Gate B: 1 of 3"
+      },
+      {
+        "id": "a7",
+        "type": "audit",
+        "label": "7",
+        "verdict": "nogo",
+        "steers": "RCrrrw"
+      },
+      {
+        "id": "s31",
+        "stage": "kill",
+        "type": "version",
+        "label": "Attribution run",
+        "sub": "promoter signal",
+        "date": "4 Dec"
+      },
+      {
+        "id": "end",
+        "stage": "kill",
+        "type": "end",
+        "label": "Killed",
+        "outcome": "killed",
+        "sub": "clean kill",
+        "date": "4 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Habitat 1 (first data): MFASS exons",
+        "from": "v1",
+        "to": "lk1",
+        "end": "kill",
+        "style": "dashed",
+        "note": "demoted: 161 effective rows after paralog filter"
+      },
+      {
+        "label": "Habitat 1: splicing, Pangolin vs SpliceAI",
+        "from": "lk1",
+        "to": "frz",
+        "end": "kill",
+        "note": "no boostable residual: ΔR² ≈ 0 vs 0.005 bar"
+      },
+      {
+        "label": "Habitat 2: germline mutation (Baymer)",
+        "from": "lk0",
+        "to": "frz",
+        "end": "kill",
+        "note": "+0.00056 bits/site vs 0.002 bar"
+      },
+      {
+        "label": "Habitat 3: core promoters (HARPE)",
+        "from": "lk0",
+        "to": "s31",
+        "end": "kill",
+        "note": "passed as written; no transfer to native promoters (r = −0.06)"
+      },
+      {
+        "label": "Control: Loop-seq",
+        "from": "v3",
+        "to": "frz",
+        "end": "kill",
+        "style": "dashed",
+        "note": "non-gating control; inconclusive"
+      }
+    ],
+    "comb": [
+      {
+        "at": "a1",
+        "mark": "deviation",
+        "text": "Go gate could not fail; rewritten"
+      },
+      {
+        "at": "a1",
+        "mark": "deviation",
+        "text": "prior-exposure steer waived by O.J.R."
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "post hoc floor withdrawn; Habitat 1 swapped"
+      },
+      {
+        "at": "a5",
+        "mark": "gap",
+        "text": "failing runs not in git"
+      },
+      {
+        "at": "a5",
+        "mark": "narrow",
+        "text": "oracles passed by hard-coded branch"
+      },
+      {
+        "at": "a6",
+        "mark": "gap",
+        "text": "approval existed only in builder's words"
+      },
+      {
+        "at": "frz",
+        "mark": "fail",
+        "text": "Gate B: 1 of 3 habitats passed"
+      },
+      {
+        "at": "a7",
+        "mark": "narrow",
+        "text": "'Roulette ceiling' comparison uncalibrated"
+      },
+      {
+        "at": "a7",
+        "mark": "narrow",
+        "text": "Loop-seq 'pass' only suggestive"
+      },
+      {
+        "at": "s31",
+        "mark": "fail",
+        "text": "promoter signal: plasmid artefact"
+      }
     ]
   }
 }

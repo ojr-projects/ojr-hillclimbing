@@ -4,22 +4,293 @@
   "title": "Mapping three-amino-acid motifs that make ribosomes stall",
   "repo": "RiboTriad",
   "date": "2026-12-10",
-  "tags": ["translation", "ribosome profiling", "yeast", "interpretable models"],
+  "tags": [
+    "translation",
+    "ribosome profiling",
+    "yeast",
+    "interpretable models"
+  ],
   "stage": "Manuscript typeset; awaiting final author read and sign-off",
   "trying": "Ribosomes slow down on certain peptide sequences, and the translation factor eIF5A helps resolve some of these stalls. We built a layered, interpretable model — adding single codons, then amino-acid pairs, then three-residue motifs — to test whether tripeptide effects generalise to unseen yeast gene families rather than reflecting expression levels, batch effects, or sequence homology.",
   "impact": "Translation biologists and researchers designing genes for protein expression get a clear list of tripeptide motifs that stall ribosomes when eIF5A is depleted. The model passed all 30 pre-registered checks on held-out genes, and tripeptide effects stayed below zero on every negative control. A neural network still achieves higher overall accuracy, so this serves as an interpretable catalogue rather than the strongest black-box predictor.",
   "big_picture": "Local translation speed affects protein folding, yield, and quality control, and eIF5A is implicated in ageing, cancer, and rare disease. Showing that tripeptide motifs influence stalling consistently across unrelated genes makes it easier to predict and understand translation kinetics directly from sequence.",
   "process": {
-    "nodes": [
-      { "id": "data", "label": "Yeast Ribo-seq", "sub": "eIF5A depletion vs WT", "kind": "data" },
-      { "id": "model", "label": "Codon → pair → triad", "sub": "layered, shrunk model" },
-      { "id": "purge", "label": "Homology purge", "sub": "no related test genes" },
-      { "id": "held", "label": "Held-out genes", "sub": "30/30 checks", "kind": "pass" },
-      { "id": "ctrl", "label": "Negative controls", "sub": "all below zero", "kind": "pass" },
-      { "id": "nn", "label": "Neural comparison", "sub": "trails when pooled", "kind": "warn" },
-      { "id": "sign", "label": "Author sign-off", "sub": "typeset PDF ready", "kind": "warn" },
-      { "id": "rel", "label": "Release + DOI" }
+    "stages": [
+      {
+        "id": "dev",
+        "label": "Development",
+        "sub": "open climbing on the development data"
+      },
+      {
+        "id": "a1",
+        "label": "Audit 1",
+        "sub": "read-only review; GO needed to open the validation holdout"
+      },
+      {
+        "id": "val",
+        "label": "Validation holdout",
+        "sub": "one locked look"
+      },
+      {
+        "id": "vf",
+        "label": "Final test set",
+        "sub": "one look, then spent"
+      },
+      {
+        "id": "promo",
+        "label": "Promotion",
+        "sub": "own repository and manuscript"
+      }
     ],
-    "edges": [["data","model"], ["model","purge"], ["purge","held"], ["held","ctrl"], ["held","nn"], ["ctrl","sign"], ["nn","sign"], ["sign","rel"]]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation holdout",
+        "look": "valrun"
+      },
+      {
+        "label": "final test set",
+        "look": "vaultrun"
+      }
+    ],
+    "events": [
+      {
+        "id": "weft",
+        "stage": "dev",
+        "type": "version",
+        "label": "WEFT",
+        "sub": "ideas"
+      },
+      {
+        "id": "v02",
+        "type": "version",
+        "label": "v0.2",
+        "sub": "engine"
+      },
+      {
+        "id": "v03",
+        "type": "version",
+        "label": "v0.3",
+        "sub": "frozen",
+        "note": "audited commit 41508d6"
+      },
+      {
+        "id": "lk0",
+        "type": "lock",
+        "label": "v0.3 freeze"
+      },
+      {
+        "id": "a1",
+        "stage": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "PSSC~S~S~HHwwwrw",
+        "date": "6 Dec"
+      },
+      {
+        "id": "v05",
+        "type": "version",
+        "label": "v0.5",
+        "sub": "dense pairs",
+        "note": "audited commit afb9e6e"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "nogo",
+        "steers": "CCHrrww"
+      },
+      {
+        "id": "v06",
+        "type": "version",
+        "label": "v0.6",
+        "sub": "double-triad",
+        "note": "audited commit 074cc17"
+      },
+      {
+        "id": "lk1",
+        "type": "lock",
+        "label": "v0.6 prereg"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "go",
+        "steers": "HCwwp",
+        "date": "8 Dec"
+      },
+      {
+        "id": "lk2",
+        "type": "lock",
+        "label": "validation prereg"
+      },
+      {
+        "id": "valrun",
+        "stage": "val",
+        "type": "run",
+        "label": "validation run",
+        "sub": "32/32 gates",
+        "note": "commit e197f70"
+      },
+      {
+        "id": "a4",
+        "type": "audit",
+        "label": "4",
+        "verdict": "go",
+        "steers": "Hrwp"
+      },
+      {
+        "id": "lk3",
+        "type": "lock",
+        "label": "final-test prereg"
+      },
+      {
+        "id": "a5",
+        "stage": "vf",
+        "type": "audit",
+        "label": "5",
+        "verdict": "go",
+        "steers": "Hww"
+      },
+      {
+        "id": "vaultrun",
+        "type": "run",
+        "label": "final test run",
+        "sub": "30/30 gates",
+        "note": "commit 350e7b1"
+      },
+      {
+        "id": "a6",
+        "type": "audit",
+        "label": "6",
+        "verdict": "go",
+        "steers": "www"
+      },
+      {
+        "id": "end",
+        "stage": "promo",
+        "type": "end",
+        "label": "RiboTriad",
+        "outcome": "promoted",
+        "sub": "own repo + manuscript"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Double-triad model on dense pairs",
+        "from": "v02",
+        "to": "end",
+        "end": "merge",
+        "tests": {
+          "valrun": "++++++++++++++++++++++++++++++++-",
+          "vaultrun": "++++++++++++++++++++++++++++++-"
+        },
+        "note": "the last open dot in each tier is the 3-seed neural parity gate as originally written (demoted before validation)"
+      },
+      {
+        "label": "E. coli cohorts & cross-kingdom transfer",
+        "from": "v02",
+        "to": "a1",
+        "end": "kill",
+        "style": "dashed",
+        "note": "excluded from scope (S5)"
+      },
+      {
+        "label": "Amari 2x2 'double dissociation'",
+        "from": "v02",
+        "to": "a1",
+        "end": "kill",
+        "style": "dashed",
+        "note": "withdrawn (S6)"
+      },
+      {
+        "label": "single-library p-values as evidence",
+        "from": "v02",
+        "to": "a2",
+        "end": "kill",
+        "style": "dashed",
+        "note": "withdrawn; held-out LL instead (S2)"
+      },
+      {
+        "label": "sparse empirical-Bayes screening",
+        "from": "v03",
+        "to": "v05",
+        "end": "kill",
+        "style": "dashed",
+        "note": "lost to dense pairs, 0/5 folds"
+      },
+      {
+        "label": "128 biophysical harmonics",
+        "from": "v05",
+        "to": "vaultrun",
+        "end": "merge",
+        "style": "dashed",
+        "tests": {
+          "vaultrun": "+++"
+        },
+        "note": "demoted to secondary at audit 3 (3/5 folds); +24.21 nats, 3/3 at the final test"
+      },
+      {
+        "label": "3-seed neural parity gate",
+        "from": "v06",
+        "to": "lk2",
+        "end": "kill",
+        "style": "dashed",
+        "note": "demoted before validation (S23, S27)"
+      }
+    ],
+    "comb": [
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "'cancels every bias'"
+      },
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "non-commutativity"
+      },
+      {
+        "at": "a2",
+        "mark": "narrow",
+        "text": "uncapped O3 test"
+      },
+      {
+        "at": "a2",
+        "mark": "narrow",
+        "text": "calibration 'oracle'"
+      },
+      {
+        "at": "a3",
+        "mark": "narrow",
+        "text": "'beats the MLP'"
+      },
+      {
+        "at": "a4",
+        "mark": "narrow",
+        "text": "O2 concordance"
+      },
+      {
+        "at": "a6",
+        "mark": "narrow",
+        "text": "O2 Spearman < null"
+      },
+      {
+        "at": "a6",
+        "mark": "narrow",
+        "text": "MLP leads pooled"
+      },
+      {
+        "at": "a6",
+        "mark": "deviation",
+        "text": "E. coli, Amari dropped from scope"
+      }
+    ]
   }
 }

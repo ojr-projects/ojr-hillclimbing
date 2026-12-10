@@ -13,71 +13,154 @@
   "tried": "We set out to detect interacting drug-resistance mutations in tuberculosis, gonorrhoea, and pneumococcus using a mixed model that corrects for isolate relatedness, beginning with calibration checks on null data.",
   "why_failed": "The model produced far too many false positives under the null (family-wise error 0.54 against a 0.065 target), and a key calibration check failed. At the same time, most of the planned datasets lacked sufficient genetic variation or statistical power, including all three control cases, so we stopped before running any discovery tests.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "data",
-        "label": "Resistance genomes",
-        "sub": "TB, gonorrhoea, pneumococcus",
-        "kind": "data"
+        "id": "pre",
+        "label": "Pre-CP0",
+        "sub": "scope, maths, split design"
       },
       {
-        "id": "mod",
-        "label": "Relatedness-corrected model"
+        "id": "cp0",
+        "label": "Checkpoint 0",
+        "sub": "calibration, power and abort rules"
       },
       {
-        "id": "cal",
-        "label": "Null calibration",
-        "sub": "FWER 0.54 vs 0.065",
-        "kind": "fail"
-      },
-      {
-        "id": "pan",
-        "label": "Neutral SNP panels",
-        "sub": "7 of 100 needed",
-        "kind": "fail"
-      },
-      {
-        "id": "pow",
-        "label": "Power per dataset",
-        "sub": "most arms aborted",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Closed",
-        "sub": "no discovery run",
-        "kind": "stop"
+        "id": "kill",
+        "label": "Decision"
       }
     ],
-    "edges": [
-      [
-        "data",
-        "mod"
-      ],
-      [
-        "mod",
-        "cal"
-      ],
-      [
-        "mod",
-        "pan"
-      ],
-      [
-        "data",
-        "pow"
-      ],
-      [
-        "cal",
-        "stop"
-      ],
-      [
-        "pan",
-        "stop"
-      ],
-      [
-        "pow",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v0",
+        "stage": "pre",
+        "type": "version",
+        "label": "Seed repo",
+        "sub": "pre-CP0 plan",
+        "date": "2 Dec"
+      },
+      {
+        "id": "a0",
+        "type": "audit",
+        "label": "0",
+        "verdict": "nogo",
+        "steers": "PCSHSHSSSwpc"
+      },
+      {
+        "id": "v1",
+        "type": "version",
+        "label": "Steer fixes",
+        "sub": "steers 1–12"
+      },
+      {
+        "id": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "go",
+        "steers": "wp"
+      },
+      {
+        "id": "cp0",
+        "stage": "cp0",
+        "type": "checkpoint",
+        "label": "CP0 run",
+        "sub": "Gate 1 fail; arms abort"
+      },
+      {
+        "id": "end",
+        "stage": "kill",
+        "type": "end",
+        "label": "Closed at CP0",
+        "outcome": "killed",
+        "sub": "zero CP1 contrasts run",
+        "date": "2 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Pillar 1: LMM-residual WEFT",
+        "from": "v1",
+        "to": "cp0",
+        "end": "kill",
+        "note": "synthetic FWER 0.538 vs ≤ 0.065 bar; one toggle-off check failed"
+      },
+      {
+        "label": "Pillar 2: sister-clade MIC contrasts",
+        "from": "v1",
+        "end": "kill",
+        "style": "dashed",
+        "note": "locked behind Pillar 1; cancelled with it"
+      },
+      {
+        "label": "CRyPTIC M. tuberculosis",
+        "from": "a1",
+        "to": "cp0",
+        "end": "kill",
+        "note": "4/7 arms aborted, incl. all 3 masking controls"
+      },
+      {
+        "label": "GISP N. gonorrhoeae",
+        "from": "a1",
+        "to": "cp0",
+        "end": "kill",
+        "note": "0/5 arms survived power checks"
+      },
+      {
+        "label": "S. pneumoniae",
+        "from": "a1",
+        "to": "cp0",
+        "end": "kill",
+        "style": "dashed",
+        "note": "dropped: no small direct data bundle"
+      }
+    ],
+    "comb": [
+      {
+        "at": "v0",
+        "mark": "narrow",
+        "text": "standalone tip-level contrast: counterexample"
+      },
+      {
+        "at": "a0",
+        "mark": "deviation",
+        "text": "Gate 2 passed by lookup, not estimator"
+      },
+      {
+        "at": "a0",
+        "mark": "deviation",
+        "text": "Pillar 2 had no power rule"
+      },
+      {
+        "at": "cp0",
+        "mark": "fail",
+        "text": "synthetic FWER 0.538 (bar ≤ 0.065)"
+      },
+      {
+        "at": "cp0",
+        "mark": "fail",
+        "text": "shuffle oracle did not inflate error"
+      },
+      {
+        "at": "cp0",
+        "mark": "fail",
+        "text": "7 of 100 neutral panels buildable"
+      },
+      {
+        "at": "cp0",
+        "mark": "fail",
+        "text": "primary masking controls aborted"
+      }
     ]
   }
 }

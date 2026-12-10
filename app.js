@@ -64,7 +64,7 @@ function ongoingCard(c) {
     ${sec("What we're trying", c.trying)}
     <div class="pair">${sec("Impact if it works", c.impact)}${sec("Big picture", c.big_picture)}</div>
     ${c.tags?.length ? `<div class="card-foot">${tags(c)}</div>` : ""}
-  </div>${proc(c, true)}`;
+  </div>${proc(c, false)}`;
 }
 function failureCard(c) {
   return `${meta(c)}<div class="card-body">
@@ -173,13 +173,222 @@ function renderProcess(p, availW) {
     <g fill="none" stroke="#8a7f70" stroke-width="1.4" marker-end="url(#${id})">${paths}</g>${boxes}</svg>`;
 }
 
+/* ---------- process timeline: the under-the-hood audit trail, top -> bottom ----------
+   Spec: see CLAUDE.md ("process timeline"). Everything explains itself via hover <title>s. */
+const ARM_PAL = ["#c25a12", "#0f8a6c", "#6a46a8", "#2f6db5", "#b3366e", "#7d6a12", "#4d7f2a", "#8a3b2e"];
+const STEER_COL = { h: "#0072B2", s: "#56B4E9", c: "#009E73", p: "#E69F00", r: "#CC79A7", w: "#8a8d93" };
+const STEER_NAME = { h: "held-out data & pre-registration", s: "statistical inference", c: "controls & nulls", p: "provenance & reproducibility", r: "claims & reporting", w: "wording" };
+const VERDICT = { nogo: ["#d55e00", "NO-GO"], go: ["#1f1b17", "GO"], pass: ["#1f1b17", "PASS"], conditional: ["#1f1b17", "conditional GO"] };
+const OUTCOME = {
+  promoted: { fill: "#dff2e6", stroke: "#1a8f68", text: "#0f5e43" },
+  ongoing:  { fill: "#f8e8b8", stroke: "#b08419", text: "#4a3608" },
+  parked:   { fill: "#ece8e1", stroke: "#8a7f70", text: "#4a4238", dash: "4 3" },
+  killed:   { fill: "#2b2620", stroke: "#b5483a", text: "#f6f1e7" },
+  dropped:  { fill: "#2b2620", stroke: "#b5483a", text: "#f6f1e7" },
+};
+const RED = "#d0312d", ORANGE = "#e08a00", GOLD = "#d99a00", INK = "#1f1b17";
+
+const parseSteers = s => [...String(s || "").matchAll(/([hscprw])([*~]?)/gi)]
+  .map(m => ({ k: m[1].toLowerCase(), block: m[1] === m[1].toUpperCase(), waived: m[2] }));
+function wrapText(t, n, max = 3) {
+  const out = []; let line = "";
+  for (const w of String(t || "").split(/\s+/)) {
+    if ((line + " " + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + " " + w).trim();
+  }
+  if (line) out.push(line);
+  if (out.length > max) { out.length = max; out[max - 1] = out[max - 1].replace(/\s*\S*$/, "") + "…"; }
+  return out;
+}
+const tw = (s, px) => String(s || "").length * px; // rough text width
+
+function renderTimeline(p) {
+  const ev = p.events, idx = Object.fromEntries(ev.map((e, i) => [e.id, i]));
+  const stages = p.stages || [], sIdx = Object.fromEntries(stages.map((s, i) => [s.id, i]));
+  const TIER_X = [8, 22, 36], TIER_W = 10, COMB = 312, SPX = 396, ARM0 = 486, LANE = 30;
+  const halfW = e => e.type === "audit" ? 11 : e.type === "lock" ? 8
+    : Math.max({ version: 30, checkpoint: 30, run: 42, end: 50 }[e.type] || 30, tw(e.label, 6.6) / 2 + 9, tw(e.sub, 4.9) / 2 + 9);
+  const halfH = e => ({ audit: 11, version: 16, checkpoint: 16, run: 18, lock: 8, end: 18 }[e.type] || 14);
+
+  const comb = ev.map(() => []);
+  (p.comb || []).forEach(c => c.at in idx && comb[idx[c.at]].push({ ...c, lines: wrapText(c.text, 46) }));
+  const arms = (p.arms || []).filter(a => a.from in idx).map((a, k) => ({
+    ...a, color: a.color || ARM_PAL[k % ARM_PAL.length], i0: idx[a.from], i1: a.to in idx ? idx[a.to] : null,
+    end: a.end || (a.to in idx ? "merge" : "open"),
+  }));
+  const testsAt = ev.map(() => 0);
+  arms.forEach(a => Object.entries(a.tests || {}).forEach(([id, s]) => { if (id in idx) testsAt[idx[id]] = Math.max(testsAt[idx[id]], s.replace(/[^+-]/g, "").length); }));
+
+  // --- vertical layout: stage bands with headers, one row per event ---
+  const Y = [], bands = [];
+  let y = 6, band = null;
+  ev.forEach((e, i) => {
+    const sid = e.stage || band?.id;
+    if (!band || sid !== band.id) {
+      if (band) band.y1 = y - 4;
+      band = { id: sid, st: stages[sIdx[sid]], y0: y }; bands.push(band);
+      y += band.st ? 38 : 8;
+    }
+    const st = parseSteers(e.steers);
+    const nLines = comb[i].reduce((t, c) => t + c.lines.length, 0) + Math.max(0, comb[i].length - 1) * 0.4;
+    const h = Math.max(2 * halfH(e), nLines * 12, Math.ceil(st.length / 4) * 9, testsAt[i] * 8);
+    Y[i] = y + h / 2; y += h + 16;
+  });
+  const last = ev[ev.length - 1], openEnd = last?.type === "end" && last.outcome === "ongoing";
+  let bottom = y + (openEnd ? 26 : 0);
+  band.y1 = bottom;
+
+  // --- arms: lanes assigned greedily so wires never overlap ---
+  const laneEnd = [];
+  arms.forEach(a => {
+    const e0 = ev[a.i0], y0 = Y[a.i0] + Math.max(halfH(e0), Math.ceil(parseSteers(e0.steers).length / 4) * 4.5) + 3, labLen = tw(a.label, 6.4) + 54;
+    let yE;
+    if (a.end === "merge") yE = Y[a.i1 ?? ev.length - 1];
+    else if (a.end === "open") yE = bottom;
+    else { // kill: after its own test dots, and after its label has room
+      const td = a.tests && a.to in (a.tests) ? a.tests[a.to].length * 4 + 10 : 0;
+      yE = Math.max(a.i1 != null ? Y[a.i1] + td : 0, y0 + labLen);
+    }
+    a.y0 = y0; a.yE = yE;
+    const occ = a.end === "kill" ? yE + tw(a.note, 5.4) + 18 : yE;
+    let lane = laneEnd.findIndex(e => e < y0 - 6);
+    if (lane < 0) { lane = laneEnd.length; laneEnd.push(0); }
+    laneEnd[lane] = occ; a.x = ARM0 + lane * LANE;
+    bottom = Math.max(bottom, occ + 4);
+  });
+  band.y1 = bottom;
+  const W = Math.max(640, ARM0 + laneEnd.length * LANE + 14), H = bottom + 6;
+  const top = bands[0].y0;
+  const o = [];
+  const T = s => `<title>${esc(s)}</title>`;
+
+  // stage bands
+  bands.forEach((b, k) => {
+    if (k % 2 === 0) o.push(`<rect x="0" y="${b.y0}" width="${W}" height="${b.y1 - b.y0}" fill="rgba(43,38,32,.055)"/>`);
+    if (b.st) o.push(`<text x="58" y="${b.y0 + 16}" font-size="11.5" font-weight="700" letter-spacing=".06em" fill="${INK}">${esc(String(b.st.label).toUpperCase())}</text>`,
+      b.st.sub ? `<text x="58" y="${b.y0 + 29}" font-size="9.5" fill="#6b6155">${esc(b.st.sub)}</text>` : "");
+  });
+
+  // data tiers: open, or sealed (hatched) until the one look, then spent (black)
+  (p.tiers || []).slice(0, 3).forEach((t, k) => {
+    const x = TIER_X[k], lookY = t.look in idx ? Y[idx[t.look]] : null;
+    if (t.open) {
+      o.push(`<rect x="${x}" y="${top}" width="${TIER_W}" height="${bottom - top}" fill="#dcd5ca">${T(t.label + ": open throughout")}</rect>`);
+    } else {
+      const ye = lookY ?? bottom;
+      o.push(`<rect x="${x}" y="${top}" width="${TIER_W}" height="${ye - top}" fill="url(#hatch)" stroke="#b9b0a3" stroke-width=".6">${T(t.label + (lookY ? ": sealed until its one look" : ": sealed, never opened"))}</rect>`);
+      if (lookY) o.push(`<rect x="${x}" y="${lookY}" width="${TIER_W}" height="${bottom - lookY}" fill="${INK}">${T(t.label + ": looked at once, then spent")}</rect>`,
+        `<circle cx="${x + TIER_W / 2}" cy="${lookY}" r="5" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`);
+    }
+    o.push(`<text transform="translate(${x + 2.5},${top + 6}) rotate(90)" font-size="8.5" font-family="JetBrains Mono,monospace" fill="${t.open ? "#4a4238" : "#4a4238"}" paint-order="stroke" stroke="${t.open ? "#dcd5ca" : "#f4efe6"}" stroke-width="3">${esc(t.label + (t.open ? " · open" : " · sealed"))}</text>`);
+  });
+
+  // comb rail
+  o.push(`<line x1="${COMB}" x2="${COMB}" y1="${top + 4}" y2="${bottom - 4}" stroke="#c9bfb0" stroke-width="1"/>`);
+
+  // arms (under the spine)
+  arms.forEach(a => {
+    const { x, y0, yE, color } = a, dash = a.style === "dashed" ? ` stroke-dasharray="5 4"` : "";
+    let d = `M${SPX},${y0} C${x},${y0} ${x},${y0} ${x},${y0 + 34} L${x},`;
+    if (a.end === "merge") d += `${yE - 34} C${x},${yE} ${x},${yE} ${SPX},${yE}`;
+    else d += `${a.end === "open" ? yE - 4 : yE}`;
+    o.push(`<path d="${d}" fill="none" stroke="${color}" stroke-width="2"${dash}${a.end === "open" ? ` marker-end="url(#arrA)"` : ""}>${T(a.label + (a.note ? " — " + a.note : ""))}</path>`);
+    o.push(`<text transform="translate(${x + 5},${y0 + 40}) rotate(90)" font-size="10" font-weight="600" fill="${color}">${esc(a.label)}</text>`);
+    if (a.end === "kill") {
+      o.push(`<g stroke="${RED}" stroke-width="2.6" stroke-linecap="round"><path d="M${x - 5},${yE - 5} L${x + 5},${yE + 5} M${x + 5},${yE - 5} L${x - 5},${yE + 5}"/>${T(a.note || "killed")}</g>`);
+      if (a.note) o.push(`<text transform="translate(${x - 3},${yE + 11}) rotate(90)" font-size="9.5" fill="${RED}">${esc(a.note)}</text>`);
+    }
+    Object.entries(a.tests || {}).forEach(([id, s]) => {
+      if (!(id in idx)) return;
+      const r = s.replace(/[^+-]/g, ""), cy0 = Y[idx[id]] - (r.length - 1) * 4;
+      [...r].forEach((c, j) => o.push(`<circle cx="${x}" cy="${cy0 + j * 8}" r="3.3" fill="${c === "+" ? INK : "#fff"}" stroke="${c === "+" ? "#fff" : RED}" stroke-width="${c === "+" ? .8 : 1.4}">${T(`${a.label}: pre-registered test ${j + 1} ${c === "+" ? "passed" : "failed"}`)}</circle>`));
+    });
+  });
+
+  // spine
+  const sy0 = Y[0] - halfH(ev[0]) - 6, sy1 = openEnd ? bottom - 4 : Y[ev.length - 1];
+  o.push(`<line x1="${SPX}" x2="${SPX}" y1="${sy0}" y2="${sy1}" stroke="${INK}" stroke-width="2.4"${openEnd ? ` marker-end="url(#arrS)"` : ""}/>`);
+
+  // comb items + events
+  ev.forEach((e, i) => {
+    const cy = Y[i];
+    // comb
+    const tot = comb[i].reduce((t, c) => t + c.lines.length * 12 + 5, -5);
+    let ly = cy - tot / 2 + 9;
+    comb[i].forEach(c => {
+      const col = { fail: RED, narrow: ORANGE, deviation: "#7a7268", gap: INK }[c.mark] || "#7a7268";
+      const mk = c.mark === "deviation" ? `<circle cx="${COMB}" cy="${ly - 3.5}" r="4" fill="#fff" stroke="${col}" stroke-width="1.5"/>`
+        : c.mark === "gap" ? `<text x="${COMB}" y="${ly + 1}" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">!</text>`
+        : `<path d="M${COMB - 4},${ly - 7.5} L${COMB + 4},${ly + .5} M${COMB + 4},${ly - 7.5} L${COMB - 4},${ly + .5}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`;
+      const what = { fail: "failed on data", narrow: "claim withdrawn or narrowed", deviation: "deviation / wording change", gap: "provenance gap, disclosed" }[c.mark] || "";
+      o.push(`<g>${T(what + ": " + c.text)}${mk}${c.lines.map((l, j) => `<text x="${COMB - 10}" y="${ly + j * 12}" text-anchor="end" font-size="10" fill="${col}">${esc(l)}</text>`).join("")}</g>`);
+      ly += c.lines.length * 12 + 5;
+    });
+    // date
+    if (e.date) o.push(`<text x="${SPX - halfW(e) - 7}" y="${cy + 3}" text-anchor="end" font-size="8.5" font-family="JetBrains Mono,monospace" fill="#8a7f70">${esc(e.date)}</text>`);
+    // glyph
+    const hw = halfW(e), hh = halfH(e), lab = esc(e.label || ""), sub = e.sub ? esc(e.sub) : "";
+    const twoLine = (fill, sf) => sub
+      ? `<text x="${SPX}" y="${cy - 1}" text-anchor="middle" font-size="11" font-weight="700" fill="${fill}">${lab}</text><text x="${SPX}" y="${cy + 10}" text-anchor="middle" font-size="8.5" fill="${sf}">${sub}</text>`
+      : `<text x="${SPX}" y="${cy + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="${fill}">${lab}</text>`;
+    if (e.type === "audit") {
+      const [col, word] = VERDICT[e.verdict] || VERDICT.go, st = parseSteers(e.steers);
+      const nb = st.filter(s => s.block).length;
+      o.push(`<g>${T(`Audit ${e.label || ""}: ${word}${st.length ? ` · ${st.length} requests (${nb} blocking)` : ""}${e.note ? " — " + e.note : ""}`)}
+        <circle cx="${SPX}" cy="${cy}" r="${hw}" fill="${col}" ${e.verdict === "conditional" ? `stroke="#d55e00" stroke-width="3.2"` : `stroke="#fff" stroke-width="1.5"`}/>
+        <text x="${SPX}" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">${lab}</text></g>`);
+      st.forEach((s, j) => {
+        const sx = SPX + hw + 8 + (j % 4) * 9, sy = cy - Math.ceil(st.length / 4) * 4.5 + Math.floor(j / 4) * 9, c = STEER_COL[s.k];
+        o.push(`<g>${T(`${s.block ? "blocking" : "wording"} request · ${STEER_NAME[s.k]}${s.waived === "*" ? " · waived" : s.waived === "~" ? " · partly waived" : ""}`)}
+          <rect x="${sx}" y="${sy}" width="7" height="7" fill="${s.block ? c : "#fff"}" stroke="${c}" stroke-width="1.3"/>
+          ${s.waived ? `<circle cx="${sx + 3.5}" cy="${sy + 3.5}" r="${s.waived === "*" ? 1.8 : 1.4}" fill="${s.waived === "*" ? INK : "none"}" stroke="${INK}" stroke-width=".8"/>` : ""}</g>`);
+      });
+    } else if (e.type === "version" || e.type === "checkpoint") {
+      const post = e.flag === "post", fill = e.type === "checkpoint" ? "#fff" : post ? "#fbdcc8" : "#fdf3dc";
+      const stroke = post ? "#d55e00" : e.type === "checkpoint" ? INK : "#c08a1a";
+      o.push(`<g>${T((e.label || "") + (e.sub ? " · " + e.sub : "") + (post ? " — changed after a sealed look" : "") + (e.note ? " — " + e.note : ""))}<rect x="${SPX - hw}" y="${cy - hh}" width="${2 * hw}" height="${2 * hh}" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>${twoLine(INK, "#6b6155")}</g>`);
+    } else if (e.type === "run") {
+      o.push(`<g>${T((e.label || "") + (e.sub ? " · " + e.sub : "") + " — sealed data looked at once" + (e.note ? " — " + e.note : ""))}<rect x="${SPX - hw}" y="${cy - hh}" width="${2 * hw}" height="${2 * hh}" rx="5" fill="${INK}"/>${twoLine("#fff", "#d8cfc2")}</g>`);
+    } else if (e.type === "lock") {
+      o.push(`<g>${T("frozen (SHA256)" + (e.label ? ": " + e.label : "") + (e.note ? " — " + e.note : ""))}
+        <path d="M${SPX - 3.6},${cy - 2} v-3 a3.6,3.6 0 0 1 7.2,0 v3" fill="none" stroke="${GOLD}" stroke-width="1.8"/>
+        <rect x="${SPX - 6}" y="${cy - 2}" width="12" height="9" rx="1.5" fill="${GOLD}"/>
+        ${e.label ? `<text x="${SPX + 12}" y="${cy + 5}" font-size="9" font-family="JetBrains Mono,monospace" fill="#9a6d00">${lab}</text>` : ""}</g>`);
+    } else if (e.type === "end") {
+      const s = OUTCOME[e.outcome] || OUTCOME.promoted;
+      o.push(`<g>${T((e.outcome || "") + (e.label ? ": " + e.label : "") + (e.note ? " — " + e.note : ""))}<rect x="${SPX - hw}" y="${cy - hh}" width="${2 * hw}" height="${2 * hh}" rx="6" fill="${s.fill}" stroke="${s.stroke}" stroke-width="1.8"${s.dash ? ` stroke-dasharray="${s.dash}"` : ""}/>${twoLine(s.text, s.text)}</g>`);
+    } else {
+      o.push(`<g>${T(e.label || "")}<rect x="${SPX - hw}" y="${cy - hh}" width="${2 * hw}" height="${2 * hh}" rx="5" fill="#fff" stroke="${INK}"/>${twoLine(INK, "#6b6155")}</g>`);
+    }
+  });
+
+  return `<svg class="rich" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" font-family="Inter,system-ui,sans-serif" role="img" aria-label="Process timeline">
+    <defs>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f4efe6"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a89e90" stroke-width="1.4"/></pattern>
+      <marker id="arrS" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${INK}"/></marker>
+      <marker id="arrA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#6b6155"/></marker>
+    </defs>${o.join("")}</svg>`;
+}
+
 function drawProc(det) {
   const c = CARDS.find(x => x.slug === det.dataset.slug), fig = det.querySelector(".proc-fig");
   if (!c || !det.open) return;
+  const p = c.process;
+  if (p.svg) { if (!fig.innerHTML) fig.innerHTML = `<img src="cards/${esc(c.slug)}/${esc(p.svg)}" alt="Process timeline" style="width:100%;height:auto">`; return; }
+  if (p.events) {
+    if (!fig.innerHTML) {
+      fig.innerHTML = renderTimeline(p) + `<a class="proc-full" href="#">open full size ↗</a>`;
+      fig.querySelector(".proc-full").onclick = ev => {
+        ev.preventDefault();
+        const url = URL.createObjectURL(new Blob([fig.querySelector("svg").outerHTML], { type: "image/svg+xml" }));
+        window.open(url, "_blank");
+      };
+    }
+    return;
+  }
   const w = fig.clientWidth - 28;
   if (fig.dataset.w && Math.abs(fig.dataset.w - w) < 4) return;
   fig.dataset.w = w;
-  fig.innerHTML = renderProcess(c.process, w);
+  fig.innerHTML = renderProcess(p, w);
 }
 
 /* ---------- feed + tabs ---------- */

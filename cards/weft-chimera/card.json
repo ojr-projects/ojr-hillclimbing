@@ -13,75 +13,173 @@
   "tried": "We tested whether sequence pairs around repair junctions show signatures of hairpin or cruciform DNA, using break-mapping data, repair-deficient versus repair-proficient tumour genomes, and extrachromosomal DNA circle datasets.",
   "why_failed": "The only apparent hit in the break-mapping data turned out to be a repeat artefact: flagged regions overlapped simple repeats up to 83% of the time and were easily separated by a basic 3-mer score (AUROC up to 0.97). The tumour and circle comparisons yielded no significant pairs.",
   "process": {
-    "nodes": [
+    "stages": [
       {
-        "id": "s1",
-        "label": "Break-mapping data",
-        "sub": "cruciform + H-DNA",
-        "kind": "data"
+        "id": "cp0",
+        "label": "Checkpoint 0",
+        "sub": "splits, controls, nulls"
       },
       {
-        "id": "pc",
-        "label": "PCAWG tumours",
-        "sub": "repair-deficient vs not",
-        "kind": "data"
+        "id": "cp1",
+        "label": "Checkpoint 1",
+        "sub": "dev-data smoke test of three gates"
       },
       {
-        "id": "ec",
-        "label": "eccDNA datasets",
-        "sub": "tumour vs normal",
-        "kind": "data"
-      },
-      {
-        "id": "g1",
-        "label": "Geometry test",
-        "sub": "repeat artefact",
-        "kind": "fail"
-      },
-      {
-        "id": "g2",
-        "label": "Tumour contrast",
-        "sub": "0 significant calls",
-        "kind": "fail"
-      },
-      {
-        "id": "g3",
-        "label": "Circle contrast",
-        "sub": "0 significant calls",
-        "kind": "fail"
-      },
-      {
-        "id": "stop",
-        "label": "Killed",
-        "sub": "pivot declined",
-        "kind": "stop"
+        "id": "kill",
+        "label": "Decision"
       }
     ],
-    "edges": [
-      [
-        "s1",
-        "g1"
-      ],
-      [
-        "pc",
-        "g2"
-      ],
-      [
-        "ec",
-        "g3"
-      ],
-      [
-        "g1",
-        "stop"
-      ],
-      [
-        "g2",
-        "stop"
-      ],
-      [
-        "g3",
-        "stop"
-      ]
+    "tiers": [
+      {
+        "label": "development",
+        "open": true
+      },
+      {
+        "label": "validation"
+      },
+      {
+        "label": "final test"
+      }
+    ],
+    "events": [
+      {
+        "id": "v0",
+        "stage": "cp0",
+        "type": "version",
+        "label": "Scaffold",
+        "sub": "CP0 ready",
+        "date": "1 Dec"
+      },
+      {
+        "id": "lk0",
+        "type": "lock",
+        "label": "splits + controls"
+      },
+      {
+        "id": "a1",
+        "type": "audit",
+        "label": "1",
+        "verdict": "nogo",
+        "steers": "cSSPHHwwCwwww"
+      },
+      {
+        "id": "r1",
+        "type": "version",
+        "label": "CP0 repair",
+        "sub": "steers 1–13"
+      },
+      {
+        "id": "a2",
+        "type": "audit",
+        "label": "2",
+        "verdict": "conditional",
+        "steers": "CrHcw"
+      },
+      {
+        "id": "r2",
+        "type": "version",
+        "label": "CP0 repair 2",
+        "sub": "steers 14–18"
+      },
+      {
+        "id": "a3",
+        "type": "audit",
+        "label": "3",
+        "verdict": "go"
+      },
+      {
+        "id": "cp1",
+        "stage": "cp1",
+        "type": "checkpoint",
+        "label": "CP1 smoke test",
+        "sub": "Gate 1 pass, 2A and 2B fail"
+      },
+      {
+        "id": "a4",
+        "type": "audit",
+        "label": "4",
+        "verdict": "nogo",
+        "steers": "RRrrPh"
+      },
+      {
+        "id": "end",
+        "stage": "kill",
+        "type": "end",
+        "label": "Killed",
+        "outcome": "killed",
+        "sub": "pivot also declined",
+        "date": "1 Dec"
+      }
+    ],
+    "arms": [
+      {
+        "label": "Gate 1: S1 END-seq non-B geometry",
+        "from": "cp1",
+        "to": "a4",
+        "end": "kill",
+        "note": "apparent pass collapsed: saturated contrasts, repeat-driven"
+      },
+      {
+        "label": "Gate 2A: PCAWG HRD trans-junction scan",
+        "from": "cp1",
+        "to": "cp1",
+        "end": "kill",
+        "note": "0 hits at FWER < 0.01 over 3 arms, 13 contrasts"
+      },
+      {
+        "label": "Gate 2B: eccDNA + long-read replication",
+        "from": "cp1",
+        "to": "a4",
+        "end": "kill",
+        "note": "0 within-study hits; substitute datasets"
+      }
+    ],
+    "comb": [
+      {
+        "at": "a1",
+        "mark": "narrow",
+        "text": "oracle-fail check did not show safeguards necessary"
+      },
+      {
+        "at": "a1",
+        "mark": "gap",
+        "text": "reported delta was a hard-coded literal"
+      },
+      {
+        "at": "a2",
+        "mark": "narrow",
+        "text": "no positive control for factorial mode"
+      },
+      {
+        "at": "cp1",
+        "mark": "fail",
+        "text": "Gate 2A: 0 FWER < 0.01 calls"
+      },
+      {
+        "at": "cp1",
+        "mark": "fail",
+        "text": "Gate 2B within-study: 0 calls"
+      },
+      {
+        "at": "a4",
+        "mark": "narrow",
+        "text": "Gate 1 'strong pass' not supported"
+      },
+      {
+        "at": "a4",
+        "mark": "narrow",
+        "text": "eccDNA 'partial positive' uninterpretable"
+      },
+      {
+        "at": "a4",
+        "mark": "deviation",
+        "text": "Gate 2B ran on substitute datasets"
+      },
+      {
+        "at": "a4",
+        "mark": "gap",
+        "text": "split manifest had no generating script"
+      }
     ]
   }
 }
