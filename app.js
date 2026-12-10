@@ -419,10 +419,11 @@ function timelineLegend(p, ev, arms, W) {
     ]],
   ].map(([t, items]) => [t, items.filter(Boolean)]).filter(([, items]) => items.length);
 
-  const X0 = 14, X1 = W - 14, ROW = 17, GL = 116, out = [];
-  let y = 20;
+  const X0 = 14, X1 = W - 14, ROW = 17, GL = 116, out = [], frames = [];
+  let y = 24;
   for (const [title, items] of groups) {
-    out.push(`<text x="${X0 + 6}" y="${y + 3.5}" font-size="9" font-weight="700" letter-spacing=".08em" fill="#6b6155">${esc(title.toUpperCase())}</text>`);
+    const gy0 = y;
+    out.push(`<text x="${X0 + 14}" y="${y + 3.5}" font-size="9" font-weight="700" letter-spacing=".08em" fill="#6b6155">${esc(title.toUpperCase())}</text>`);
     let x = X0 + GL;
     for (const [glyph, label] of items) {
       const w = 22 + tw(label, 5.1) + 14;
@@ -430,10 +431,11 @@ function timelineLegend(p, ev, arms, W) {
       out.push(glyph(x + 8, y), `<text x="${x + 20}" y="${y + 3.5}" font-size="9.5" fill="${INK}">${esc(label)}</text>`);
       x += w;
     }
-    y += ROW;
+    frames.push(`<rect x="${X0 + 6}" y="${gy0 - 10}" width="${X1 - X0 - 12}" height="${y - gy0 + 20}" rx="4" fill="none" stroke="#ddd5c8" stroke-width="1"/>`);
+    y += ROW + 9;
   }
-  const LH = y + 4;
-  return [`<rect x="${X0}" y="6" width="${X1 - X0}" height="${LH - 14}" rx="6" fill="#fffdf8" stroke="#d6ccbc"/>${out.join("")}`, LH];
+  const LH = y + 2;
+  return [`<rect x="${X0}" y="6" width="${X1 - X0}" height="${LH - 14}" rx="6" fill="#fffdf8" stroke="#d6ccbc"/>${frames.join("")}${out.join("")}`, LH];
 }
 
 function drawProc(det) {
