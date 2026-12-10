@@ -1,0 +1,37 @@
+{
+  "slug": "demo-weft-repair",
+  "status": "success",
+  "demo": true,
+  "title": "Mutations remember sequence up to 15 bases away, and DNA's two strands tell different stories",
+  "repo": "weft-repair",
+  "date": "2026-12-08",
+  "tags": ["mutational signatures", "apobec", "epistasis"],
+  "headline": [
+    {
+      "src": "fig1b.png",
+      "alt": "Arc diagram of 244 confirmed pairwise sequence interactions within ±15 bp of a mutated cytosine, APOBEC arcs above the axis and all other signatures below",
+      "caption": "Every confirmed long-range interaction around a mutated C. Arcs join the two flanking bases that act together. Pink and green: APOBEC; grey: everything else. Shaded: what standard ±2 and ±4 bp models can see."
+    }
+  ],
+  "did": "We scanned every pair of bases within ±15 bp of millions of tumour mutations and found 244 interactions that replicate in unseen donors. Nearly all lie outside the ±2 bp window that standard mutation models look at. A symmetry split of these interactions separates **duplex DNA physics** (upstream, same on both strands) from **the cell's repair choice** (downstream, strand-specific). The split holds in pre-registered tests across tumours, germline genomes, normal tissue and yeast knockouts.",
+  "impact": "Mutation-rate models and signature tools can add a small number of long-range, interpretable terms. That sharpens tumour-etiology calls (unseen tumours classified at AUC 0.83–0.96) and the background rates used to find cancer driver genes.",
+  "big_picture": "Mutational signatures are fossil records of what damaged a genome. Here they read like a two-step story: an enzyme picks its target by DNA shape, then repair decides the outcome. That turns a catalogue of patterns into testable mechanism.",
+  "doi": "10.0000/demo.placeholder",
+  "process": {
+    "nodes": [
+      { "id": "pcawg", "label": "PCAWG tumours", "sub": "1,831 donors", "kind": "data" },
+      { "id": "scan", "label": "Exhaustive scan", "sub": "all pairs ±15 bp" },
+      { "id": "held", "label": "Held-out donors", "sub": "244 / 275 replicate", "kind": "pass" },
+      { "id": "ext", "label": "External tumours", "sub": "252 / 275 replicate", "kind": "pass" },
+      { "id": "sym", "label": "Symmetry split", "sub": "RC-even vs RC-odd" },
+      { "id": "prereg", "label": "Pre-registered tests", "sub": "locked before running" },
+      { "id": "germ", "label": "Germline + normal tissue", "kind": "pass" },
+      { "id": "yeast", "label": "Yeast knockouts", "sub": "causal check", "kind": "pass" }
+    ],
+    "edges": [
+      ["pcawg", "scan"], ["scan", "held"], ["scan", "ext"],
+      ["held", "sym"], ["ext", "sym"], ["sym", "prereg"],
+      ["prereg", "germ"], ["prereg", "yeast"]
+    ]
+  }
+}

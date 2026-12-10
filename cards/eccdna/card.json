@@ -1,0 +1,24 @@
+{
+  "slug": "eccdna",
+  "status": "ongoing",
+  "title": "Reading DNA repair history one broken-and-rejoined junction at a time",
+  "repo": "eccdna_investigation",
+  "date": "2026-12-10",
+  "tags": ["dna repair", "cancer genomics", "ecdna", "polq"],
+  "stage": "Full draft written and sense-checked; editorial and figure review under way",
+  "trying": "Every place where a broken chromosome was stitched back together keeps a small sequence scar that hints at which repair enzyme did the work. We score each junction on its own, with calibrated odds for each repair pathway and an explicit 'repeat artefact' bin, instead of summarising a whole tumour with one signature. We also ask how cancer's circular amplified DNA gets sealed shut.",
+  "impact": "A per-junction readout of **Polθ** (POLQ) activity could help pick patients for Polθ inhibitors now in clinical trials, including tumours that look repair-proficient on standard tests. In cell lines it separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes it so far matches, but does not beat, the existing ID6 indel signature.",
+  "big_picture": "Cancer genomes are full of rearrangements, and how they were repaired shapes both how tumours evolve and which drugs might work. In 439 untouched metastatic patients, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests amplified cancer DNA copies itself in from distant parts of the amplicon as it is rebuilt, though the exact mechanism is still open.",
+  "process": {
+    "nodes": [
+      { "id": "data", "label": "Repair junctions", "sub": "cell lines + tumours", "kind": "data" },
+      { "id": "model", "label": "Per-junction model", "sub": "odds per repair pathway" },
+      { "id": "cells", "label": "Polθ cell lines", "sub": "held-out test", "kind": "pass" },
+      { "id": "pan", "label": "Pan-cancer genomes", "sub": "matches ID6, no gain", "kind": "pass" },
+      { "id": "amp", "label": "Amplicon holdout", "sub": "439 patients, 5×", "kind": "pass" },
+      { "id": "draft", "label": "Manuscript review", "sub": "editorial pass", "kind": "warn" },
+      { "id": "pre", "label": "Preprint" }
+    ],
+    "edges": [["data","model"], ["model","cells"], ["cells","pan"], ["pan","amp"], ["amp","draft"], ["draft","pre"]]
+  }
+}

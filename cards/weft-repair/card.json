@@ -1,0 +1,24 @@
+{
+  "slug": "weft-repair",
+  "status": "ongoing",
+  "title": "Hidden long-range sequence rules around cancer mutations, split by DNA symmetry",
+  "repo": "weft-repair",
+  "date": "2026-12-10",
+  "tags": ["mutational signatures", "apobec", "cancer genomics", "dna repair"],
+  "stage": "Draft through editorial review; reference checks and typesetting next",
+  "trying": "Standard mutation signatures look only at the bases right next to a mutation. We pair a fast scanner for interactions between more distant flanking bases with an exact split into strand-symmetric effects (DNA shape and stiffness) and strand-asymmetric ones (enzymes acting on one strand). The goal is to tell apart mechanisms that ordinary signatures blur together.",
+  "impact": "Cancer genomics groups could classify tumours by mutational process more sharply. Frozen strand-asymmetric templates told unseen tumours apart with AUC 0.83–0.96, against near-chance for standard flanking models. The same signal separates APOBEC mutation types that end as C>G from those ending as C>A or C>T, which points to how each lesion is copied past.",
+  "big_picture": "APOBEC enzymes are among the commonest drivers of mutation in human cancer. Early results suggest their downstream sequence fingerprint also appears in normal tissue and carries over to a yeast mutant. If confirmed, this ties a pattern seen in tumour genomes to a specific repair step, and offers a general way to read mechanism from sequence context.",
+  "process": {
+    "nodes": [
+      { "id": "data", "label": "Mutation catalogues", "sub": "cancer, germline, yeast", "kind": "data" },
+      { "id": "scan", "label": "Fast context scan", "sub": "distant base pairs" },
+      { "id": "sym", "label": "Symmetry split", "sub": "duplex vs one strand" },
+      { "id": "held", "label": "Held-out tumours", "sub": "27/27 decisions", "kind": "pass" },
+      { "id": "normal", "label": "Normal tissue + yeast", "sub": "consistent, caveated", "kind": "warn" },
+      { "id": "refs", "label": "Reference checks", "sub": "then typesetting", "kind": "warn" },
+      { "id": "pre", "label": "Preprint" }
+    ],
+    "edges": [["data","scan"], ["scan","sym"], ["sym","held"], ["held","normal"], ["normal","refs"], ["refs","pre"]]
+  }
+}

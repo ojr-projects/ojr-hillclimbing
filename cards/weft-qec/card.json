@@ -1,0 +1,26 @@
+{
+  "slug": "weft-qec",
+  "status": "ongoing",
+  "title": "Finding hidden multi-qubit error patterns in a quantum computer's error logs",
+  "repo": "weft-qec",
+  "date": "2026-12-10",
+  "tags": ["quantum error correction", "statistics", "hardware diagnostics"],
+  "stage": "Held-out tests passed on one Google chip; manuscript writing about to begin",
+  "trying": "Quantum error correction produces streams of 'syndrome' flags. Standard statistics invent fake three-way error links whenever simpler error rates are slightly off, or when cosmic-ray bursts hit the chip. We move to a parity-based view where true three- and four-body error events stand alone, and use burst-aware tests that avoid conditioning on the very signal being tested.",
+  "impact": "Hardware teams could audit a chip for correlated faults that their error model leaves out, such as forbidden multi-qubit links and persistent hotspots, and feed them back into decoders. On Google surface-code data the test stayed calibrated, with 0 of 2,000 false hits on clean runs, and the top suspect error links recurred in all 10 held-out runs.",
+  "big_picture": "Quantum error correction only works if errors behave the way the decoder assumes. A trustworthy way to spot correlated, many-body errors in real hardware data helps check that assumption as devices scale. It borrows the same interaction-testing ideas used elsewhere in this program for DNA sequence. So far it has been tested on a single device and dataset.",
+  "process": {
+    "nodes": [
+      { "id": "data", "label": "Surface-code logs", "sub": "Google d5 & d7", "kind": "data" },
+      { "id": "dual", "label": "Parity-space view", "sub": "pure 3- & 4-body terms" },
+      { "id": "strat", "label": "Burst-aware tests", "sub": "no collider bias" },
+      { "id": "cal", "label": "Null calibration", "sub": "0/2,000 false hits", "kind": "pass" },
+      { "id": "r43", "label": "4- vs 3-body split", "sub": "held-out round", "kind": "pass" },
+      { "id": "hot", "label": "Hardware hotspots", "sub": "recur 10/10 runs", "kind": "pass" },
+      { "id": "xz", "label": "X/Z agreement", "sub": "withdrawn", "kind": "fail" },
+      { "id": "ms", "label": "Manuscript", "sub": "about to start", "kind": "warn" },
+      { "id": "pre", "label": "Preprint" }
+    ],
+    "edges": [["data","dual"], ["dual","strat"], ["strat","cal"], ["strat","r43"], ["strat","hot"], ["strat","xz"], ["cal","ms"], ["r43","ms"], ["hot","ms"], ["ms","pre"]]
+  }
+}

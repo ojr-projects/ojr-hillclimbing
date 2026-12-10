@@ -1,0 +1,25 @@
+{
+  "slug": "weft-phase",
+  "status": "ongoing",
+  "title": "Seeing which way DNA faces on the nucleosome, with no nucleosome map",
+  "repo": "weft-phase",
+  "date": "2026-12-10",
+  "tags": ["chromatin", "nucleosomes", "cfdna", "mutagenesis"],
+  "stage": "Main figures built after the pivot to pooled analysis; full manuscript draft next",
+  "trying": "DNA wrapped on a nucleosome turns its minor groove in and out every ~10.3 bp, and this shapes where mutations, viral insertions, UV damage and plasma DNA cuts land. We detect that rhythm and its orientation from thousands of pooled events, using a template learned once from mouse cells. An early attempt to call it at single sites was dropped after failing its pre-set test.",
+  "impact": "Researchers with only a list of events (tumour mutations, viral integration sites, DNA damage, cell-free DNA fragment ends) could measure nucleosome geometry without a matched map for that tissue. This includes the germline and blood plasma, where such maps are hard to get. It also flags silent 1-bp shifts in public nucleosome maps. It ships as an installable command-line tool.",
+  "big_picture": "A single frozen mouse template correctly predicted in-versus-out orientation in all **10 of 10** held-out human test sets, with paired naked-DNA controls showing that the virus and UV signals come from chromatin. This suggests nucleosome geometry is a shared physical rule behind many kinds of DNA events, readable from sequence alone.",
+  "process": {
+    "nodes": [
+      { "id": "events", "label": "Genomic events", "sub": "mutations, virus, cfDNA", "kind": "data" },
+      { "id": "tmpl", "label": "Mouse template", "sub": "no human map needed", "kind": "data" },
+      { "id": "single", "label": "Single-site detector", "sub": "dropped early", "kind": "fail" },
+      { "id": "pool", "label": "Pooled phase scan", "sub": "10.3 bp rhythm" },
+      { "id": "held", "label": "Held-out chromosomes", "sub": "10/10 arms", "kind": "pass" },
+      { "id": "naked", "label": "Naked-DNA controls", "sub": "virus + UV paired", "kind": "pass" },
+      { "id": "draft", "label": "Manuscript draft", "sub": "figures done", "kind": "warn" },
+      { "id": "pre", "label": "Preprint" }
+    ],
+    "edges": [["events","pool"], ["tmpl","pool"], ["single","pool"], ["pool","held"], ["held","naked"], ["naked","draft"], ["draft","pre"]]
+  }
+}

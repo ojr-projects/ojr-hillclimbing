@@ -1,0 +1,675 @@
+{
+ "built": "2026-12-10",
+ "cards": [
+  {
+   "slug": "eccdna",
+   "status": "ongoing",
+   "title": "Reading DNA repair history one broken-and-rejoined junction at a time",
+   "repo": "eccdna_investigation",
+   "date": "2026-12-10",
+   "tags": [
+    "dna repair",
+    "cancer genomics",
+    "ecdna",
+    "polq"
+   ],
+   "stage": "Full draft written and sense-checked; editorial and figure review under way",
+   "trying": "Every place where a broken chromosome was stitched back together keeps a small sequence scar that hints at which repair enzyme did the work. We score each junction on its own, with calibrated odds for each repair pathway and an explicit 'repeat artefact' bin, instead of summarising a whole tumour with one signature. We also ask how cancer's circular amplified DNA gets sealed shut.",
+   "impact": "A per-junction readout of **Polθ** (POLQ) activity could help pick patients for Polθ inhibitors now in clinical trials, including tumours that look repair-proficient on standard tests. In cell lines it separates Polθ-active from Polθ-blocked cells within a batch (test AUROC 0.92). In patient genomes it so far matches, but does not beat, the existing ID6 indel signature.",
+   "big_picture": "Cancer genomes are full of rearrangements, and how they were repaired shapes both how tumours evolve and which drugs might work. In 439 untouched metastatic patients, longer insertions at amplicon junctions matched sequence from elsewhere on the same amplicon **5-fold** more often than matched decoys. This suggests amplified cancer DNA copies itself in from distant parts of the amplicon as it is rebuilt, though the exact mechanism is still open.",
+   "process": {
+    "nodes": [
+     {
+      "id": "data",
+      "label": "Repair junctions",
+      "sub": "cell lines + tumours",
+      "kind": "data"
+     },
+     {
+      "id": "model",
+      "label": "Per-junction model",
+      "sub": "odds per repair pathway"
+     },
+     {
+      "id": "cells",
+      "label": "Polθ cell lines",
+      "sub": "held-out test",
+      "kind": "pass"
+     },
+     {
+      "id": "pan",
+      "label": "Pan-cancer genomes",
+      "sub": "matches ID6, no gain",
+      "kind": "pass"
+     },
+     {
+      "id": "amp",
+      "label": "Amplicon holdout",
+      "sub": "439 patients, 5×",
+      "kind": "pass"
+     },
+     {
+      "id": "draft",
+      "label": "Manuscript review",
+      "sub": "editorial pass",
+      "kind": "warn"
+     },
+     {
+      "id": "pre",
+      "label": "Preprint"
+     }
+    ],
+    "edges": [
+     [
+      "data",
+      "model"
+     ],
+     [
+      "model",
+      "cells"
+     ],
+     [
+      "cells",
+      "pan"
+     ],
+     [
+      "pan",
+      "amp"
+     ],
+     [
+      "amp",
+      "draft"
+     ],
+     [
+      "draft",
+      "pre"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "monopep",
+   "status": "ongoing",
+   "title": "Is enzyme specificity really complex, or is the assay bending the numbers?",
+   "repo": "MonoPep",
+   "date": "2026-12-10",
+   "tags": [
+    "peptide screens",
+    "epistasis",
+    "statistics",
+    "enzymes"
+   ],
+   "stage": "Draft in editorial review, with a new external test added; reference checks next",
+   "trying": "High-throughput peptide screens often report that pairs of positions cooperate inside an enzyme's active site. But detection floors and saturation curve the readout, and fitting straight-line models to curved data invents fake pair effects. We fit the assay's curve and a simple position-by-position score together, on families of peptides kept apart, and only then test for real pair effects.",
+   "impact": "Protein engineers and drug designers screening tens of thousands of peptides could tell real cooperative effects from assay artefacts before chasing them in the lab. On a 41,550-peptide protease screen, modelling the curve made most apparent pair effects in one enzyme vanish, while a smaller, real difference between two related enzymes survived.",
+   "big_picture": "Much of the bewildering complexity in high-throughput biology may come from how measurements bend simple additive rules, not from the biology itself. Treating complexity as guilty until proven innocent lets scientists trust the simple rules that dominate. It also helps them focus experiments on the genuine molecular cooperation that is left, across proteases, kinases and binding proteins.",
+   "process": {
+    "nodes": [
+     {
+      "id": "data",
+      "label": "Peptide screens",
+      "sub": "protease + kinase",
+      "kind": "data"
+     },
+     {
+      "id": "model",
+      "label": "Curve + additive fit",
+      "sub": "families kept apart"
+     },
+     {
+      "id": "sim",
+      "label": "Simulated nulls",
+      "sub": "~5% false positives",
+      "kind": "pass"
+     },
+     {
+      "id": "held",
+      "label": "Held-out families",
+      "sub": "unseen peptides",
+      "kind": "pass"
+     },
+     {
+      "id": "ext",
+      "label": "External BH3 test",
+      "sub": "no re-tuning",
+      "kind": "pass"
+     },
+     {
+      "id": "draft",
+      "label": "Editorial review",
+      "sub": "draft + figures",
+      "kind": "warn"
+     },
+     {
+      "id": "pre",
+      "label": "Preprint"
+     }
+    ],
+    "edges": [
+     [
+      "data",
+      "model"
+     ],
+     [
+      "model",
+      "sim"
+     ],
+     [
+      "sim",
+      "held"
+     ],
+     [
+      "held",
+      "ext"
+     ],
+     [
+      "ext",
+      "draft"
+     ],
+     [
+      "draft",
+      "pre"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "ribotriad",
+   "status": "ongoing",
+   "title": "Which three-amino-acid stretches make ribosomes stall?",
+   "repo": "RiboTriad",
+   "date": "2026-12-10",
+   "tags": [
+    "translation",
+    "ribosome profiling",
+    "yeast",
+    "interpretable models"
+   ],
+   "stage": "Manuscript typeset; awaiting final author read and sign-off before release",
+   "trying": "Ribosomes slow down on certain peptide sequences, and the helper protein eIF5A rescues some of these stalls. We build a transparent, layered model (single codons, then amino-acid pairs, then pairs of three-residue stretches) to show that three-residue effects are real and carry over to unseen yeast gene families, not artefacts of abundance, batch or related genes.",
+   "impact": "Researchers studying translation, and people designing genes for protein production, would get a readable list of tripeptide motifs that slow ribosomes when eIF5A is missing. The model passed all 30 pre-registered checks on held-out genes, and three-residue effects stayed below zero on every negative control. A neural network still predicts better overall, so this is an interpretable map, not the most accurate predictor.",
+   "big_picture": "How fast a ribosome reads each stretch of a gene affects protein folding, yield and quality control, and eIF5A is linked to ageing, cancer and rare disease. Showing that short sequence motifs, beyond single codons and pairs, shape stalling in a way that carries across genes gives a firmer footing for reading translation speed from sequence.",
+   "process": {
+    "nodes": [
+     {
+      "id": "data",
+      "label": "Yeast Ribo-seq",
+      "sub": "eIF5A depletion vs WT",
+      "kind": "data"
+     },
+     {
+      "id": "model",
+      "label": "Codon → pair → triad",
+      "sub": "layered, shrunk model"
+     },
+     {
+      "id": "purge",
+      "label": "Homology purge",
+      "sub": "no related test genes"
+     },
+     {
+      "id": "held",
+      "label": "Held-out genes",
+      "sub": "30/30 checks",
+      "kind": "pass"
+     },
+     {
+      "id": "ctrl",
+      "label": "Negative controls",
+      "sub": "all below zero",
+      "kind": "pass"
+     },
+     {
+      "id": "nn",
+      "label": "Neural comparison",
+      "sub": "trails when pooled",
+      "kind": "warn"
+     },
+     {
+      "id": "sign",
+      "label": "Author sign-off",
+      "sub": "typeset PDF ready",
+      "kind": "warn"
+     },
+     {
+      "id": "rel",
+      "label": "Release + DOI"
+     }
+    ],
+    "edges": [
+     [
+      "data",
+      "model"
+     ],
+     [
+      "model",
+      "purge"
+     ],
+     [
+      "purge",
+      "held"
+     ],
+     [
+      "held",
+      "ctrl"
+     ],
+     [
+      "held",
+      "nn"
+     ],
+     [
+      "ctrl",
+      "sign"
+     ],
+     [
+      "nn",
+      "sign"
+     ],
+     [
+      "sign",
+      "rel"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "weft-phase",
+   "status": "ongoing",
+   "title": "Seeing which way DNA faces on the nucleosome, with no nucleosome map",
+   "repo": "weft-phase",
+   "date": "2026-12-10",
+   "tags": [
+    "chromatin",
+    "nucleosomes",
+    "cfdna",
+    "mutagenesis"
+   ],
+   "stage": "Main figures built after the pivot to pooled analysis; full manuscript draft next",
+   "trying": "DNA wrapped on a nucleosome turns its minor groove in and out every ~10.3 bp, and this shapes where mutations, viral insertions, UV damage and plasma DNA cuts land. We detect that rhythm and its orientation from thousands of pooled events, using a template learned once from mouse cells. An early attempt to call it at single sites was dropped after failing its pre-set test.",
+   "impact": "Researchers with only a list of events (tumour mutations, viral integration sites, DNA damage, cell-free DNA fragment ends) could measure nucleosome geometry without a matched map for that tissue. This includes the germline and blood plasma, where such maps are hard to get. It also flags silent 1-bp shifts in public nucleosome maps. It ships as an installable command-line tool.",
+   "big_picture": "A single frozen mouse template correctly predicted in-versus-out orientation in all **10 of 10** held-out human test sets, with paired naked-DNA controls showing that the virus and UV signals come from chromatin. This suggests nucleosome geometry is a shared physical rule behind many kinds of DNA events, readable from sequence alone.",
+   "process": {
+    "nodes": [
+     {
+      "id": "events",
+      "label": "Genomic events",
+      "sub": "mutations, virus, cfDNA",
+      "kind": "data"
+     },
+     {
+      "id": "tmpl",
+      "label": "Mouse template",
+      "sub": "no human map needed",
+      "kind": "data"
+     },
+     {
+      "id": "single",
+      "label": "Single-site detector",
+      "sub": "dropped early",
+      "kind": "fail"
+     },
+     {
+      "id": "pool",
+      "label": "Pooled phase scan",
+      "sub": "10.3 bp rhythm"
+     },
+     {
+      "id": "held",
+      "label": "Held-out chromosomes",
+      "sub": "10/10 arms",
+      "kind": "pass"
+     },
+     {
+      "id": "naked",
+      "label": "Naked-DNA controls",
+      "sub": "virus + UV paired",
+      "kind": "pass"
+     },
+     {
+      "id": "draft",
+      "label": "Manuscript draft",
+      "sub": "figures done",
+      "kind": "warn"
+     },
+     {
+      "id": "pre",
+      "label": "Preprint"
+     }
+    ],
+    "edges": [
+     [
+      "events",
+      "pool"
+     ],
+     [
+      "tmpl",
+      "pool"
+     ],
+     [
+      "single",
+      "pool"
+     ],
+     [
+      "pool",
+      "held"
+     ],
+     [
+      "held",
+      "naked"
+     ],
+     [
+      "naked",
+      "draft"
+     ],
+     [
+      "draft",
+      "pre"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "weft-qec",
+   "status": "ongoing",
+   "title": "Finding hidden multi-qubit error patterns in a quantum computer's error logs",
+   "repo": "weft-qec",
+   "date": "2026-12-10",
+   "tags": [
+    "quantum error correction",
+    "statistics",
+    "hardware diagnostics"
+   ],
+   "stage": "Held-out tests passed on one Google chip; manuscript writing about to begin",
+   "trying": "Quantum error correction produces streams of 'syndrome' flags. Standard statistics invent fake three-way error links whenever simpler error rates are slightly off, or when cosmic-ray bursts hit the chip. We move to a parity-based view where true three- and four-body error events stand alone, and use burst-aware tests that avoid conditioning on the very signal being tested.",
+   "impact": "Hardware teams could audit a chip for correlated faults that their error model leaves out, such as forbidden multi-qubit links and persistent hotspots, and feed them back into decoders. On Google surface-code data the test stayed calibrated, with 0 of 2,000 false hits on clean runs, and the top suspect error links recurred in all 10 held-out runs.",
+   "big_picture": "Quantum error correction only works if errors behave the way the decoder assumes. A trustworthy way to spot correlated, many-body errors in real hardware data helps check that assumption as devices scale. It borrows the same interaction-testing ideas used elsewhere in this program for DNA sequence. So far it has been tested on a single device and dataset.",
+   "process": {
+    "nodes": [
+     {
+      "id": "data",
+      "label": "Surface-code logs",
+      "sub": "Google d5 & d7",
+      "kind": "data"
+     },
+     {
+      "id": "dual",
+      "label": "Parity-space view",
+      "sub": "pure 3- & 4-body terms"
+     },
+     {
+      "id": "strat",
+      "label": "Burst-aware tests",
+      "sub": "no collider bias"
+     },
+     {
+      "id": "cal",
+      "label": "Null calibration",
+      "sub": "0/2,000 false hits",
+      "kind": "pass"
+     },
+     {
+      "id": "r43",
+      "label": "4- vs 3-body split",
+      "sub": "held-out round",
+      "kind": "pass"
+     },
+     {
+      "id": "hot",
+      "label": "Hardware hotspots",
+      "sub": "recur 10/10 runs",
+      "kind": "pass"
+     },
+     {
+      "id": "xz",
+      "label": "X/Z agreement",
+      "sub": "withdrawn",
+      "kind": "fail"
+     },
+     {
+      "id": "ms",
+      "label": "Manuscript",
+      "sub": "about to start",
+      "kind": "warn"
+     },
+     {
+      "id": "pre",
+      "label": "Preprint"
+     }
+    ],
+    "edges": [
+     [
+      "data",
+      "dual"
+     ],
+     [
+      "dual",
+      "strat"
+     ],
+     [
+      "strat",
+      "cal"
+     ],
+     [
+      "strat",
+      "r43"
+     ],
+     [
+      "strat",
+      "hot"
+     ],
+     [
+      "strat",
+      "xz"
+     ],
+     [
+      "cal",
+      "ms"
+     ],
+     [
+      "r43",
+      "ms"
+     ],
+     [
+      "hot",
+      "ms"
+     ],
+     [
+      "ms",
+      "pre"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "weft-repair",
+   "status": "ongoing",
+   "title": "Hidden long-range sequence rules around cancer mutations, split by DNA symmetry",
+   "repo": "weft-repair",
+   "date": "2026-12-10",
+   "tags": [
+    "mutational signatures",
+    "apobec",
+    "cancer genomics",
+    "dna repair"
+   ],
+   "stage": "Draft through editorial review; reference checks and typesetting next",
+   "trying": "Standard mutation signatures look only at the bases right next to a mutation. We pair a fast scanner for interactions between more distant flanking bases with an exact split into strand-symmetric effects (DNA shape and stiffness) and strand-asymmetric ones (enzymes acting on one strand). The goal is to tell apart mechanisms that ordinary signatures blur together.",
+   "impact": "Cancer genomics groups could classify tumours by mutational process more sharply. Frozen strand-asymmetric templates told unseen tumours apart with AUC 0.83–0.96, against near-chance for standard flanking models. The same signal separates APOBEC mutation types that end as C>G from those ending as C>A or C>T, which points to how each lesion is copied past.",
+   "big_picture": "APOBEC enzymes are among the commonest drivers of mutation in human cancer. Early results suggest their downstream sequence fingerprint also appears in normal tissue and carries over to a yeast mutant. If confirmed, this ties a pattern seen in tumour genomes to a specific repair step, and offers a general way to read mechanism from sequence context.",
+   "process": {
+    "nodes": [
+     {
+      "id": "data",
+      "label": "Mutation catalogues",
+      "sub": "cancer, germline, yeast",
+      "kind": "data"
+     },
+     {
+      "id": "scan",
+      "label": "Fast context scan",
+      "sub": "distant base pairs"
+     },
+     {
+      "id": "sym",
+      "label": "Symmetry split",
+      "sub": "duplex vs one strand"
+     },
+     {
+      "id": "held",
+      "label": "Held-out tumours",
+      "sub": "27/27 decisions",
+      "kind": "pass"
+     },
+     {
+      "id": "normal",
+      "label": "Normal tissue + yeast",
+      "sub": "consistent, caveated",
+      "kind": "warn"
+     },
+     {
+      "id": "refs",
+      "label": "Reference checks",
+      "sub": "then typesetting",
+      "kind": "warn"
+     },
+     {
+      "id": "pre",
+      "label": "Preprint"
+     }
+    ],
+    "edges": [
+     [
+      "data",
+      "scan"
+     ],
+     [
+      "scan",
+      "sym"
+     ],
+     [
+      "sym",
+      "held"
+     ],
+     [
+      "held",
+      "normal"
+     ],
+     [
+      "normal",
+      "refs"
+     ],
+     [
+      "refs",
+      "pre"
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "demo-weft-repair",
+   "status": "success",
+   "demo": true,
+   "title": "Mutations remember sequence up to 15 bases away, and DNA's two strands tell different stories",
+   "repo": "weft-repair",
+   "date": "2026-12-08",
+   "tags": [
+    "mutational signatures",
+    "apobec",
+    "epistasis"
+   ],
+   "headline": [
+    {
+     "src": "cards/demo-weft-repair/fig1b.png",
+     "alt": "Arc diagram of 244 confirmed pairwise sequence interactions within ±15 bp of a mutated cytosine, APOBEC arcs above the axis and all other signatures below",
+     "caption": "Every confirmed long-range interaction around a mutated C. Arcs join the two flanking bases that act together. Pink and green: APOBEC; grey: everything else. Shaded: what standard ±2 and ±4 bp models can see."
+    }
+   ],
+   "did": "We scanned every pair of bases within ±15 bp of millions of tumour mutations and found 244 interactions that replicate in unseen donors. Nearly all lie outside the ±2 bp window that standard mutation models look at. A symmetry split of these interactions separates **duplex DNA physics** (upstream, same on both strands) from **the cell's repair choice** (downstream, strand-specific). The split holds in pre-registered tests across tumours, germline genomes, normal tissue and yeast knockouts.",
+   "impact": "Mutation-rate models and signature tools can add a small number of long-range, interpretable terms. That sharpens tumour-etiology calls (unseen tumours classified at AUC 0.83–0.96) and the background rates used to find cancer driver genes.",
+   "big_picture": "Mutational signatures are fossil records of what damaged a genome. Here they read like a two-step story: an enzyme picks its target by DNA shape, then repair decides the outcome. That turns a catalogue of patterns into testable mechanism.",
+   "doi": "10.0000/demo.placeholder",
+   "process": {
+    "nodes": [
+     {
+      "id": "pcawg",
+      "label": "PCAWG tumours",
+      "sub": "1,831 donors",
+      "kind": "data"
+     },
+     {
+      "id": "scan",
+      "label": "Exhaustive scan",
+      "sub": "all pairs ±15 bp"
+     },
+     {
+      "id": "held",
+      "label": "Held-out donors",
+      "sub": "244 / 275 replicate",
+      "kind": "pass"
+     },
+     {
+      "id": "ext",
+      "label": "External tumours",
+      "sub": "252 / 275 replicate",
+      "kind": "pass"
+     },
+     {
+      "id": "sym",
+      "label": "Symmetry split",
+      "sub": "RC-even vs RC-odd"
+     },
+     {
+      "id": "prereg",
+      "label": "Pre-registered tests",
+      "sub": "locked before running"
+     },
+     {
+      "id": "germ",
+      "label": "Germline + normal tissue",
+      "kind": "pass"
+     },
+     {
+      "id": "yeast",
+      "label": "Yeast knockouts",
+      "sub": "causal check",
+      "kind": "pass"
+     }
+    ],
+    "edges": [
+     [
+      "pcawg",
+      "scan"
+     ],
+     [
+      "scan",
+      "held"
+     ],
+     [
+      "scan",
+      "ext"
+     ],
+     [
+      "held",
+      "sym"
+     ],
+     [
+      "ext",
+      "sym"
+     ],
+     [
+      "sym",
+      "prereg"
+     ],
+     [
+      "prereg",
+      "germ"
+     ],
+     [
+      "prereg",
+      "yeast"
+     ]
+    ]
+   }
+  }
+ ]
+}
