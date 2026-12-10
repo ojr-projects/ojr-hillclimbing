@@ -177,7 +177,7 @@ function renderProcess(p, availW) {
    Spec: see CLAUDE.md ("process timeline"). Everything explains itself via hover <title>s. */
 const ARM_PAL = ["#c25a12", "#0f8a6c", "#6a46a8", "#2f6db5", "#b3366e", "#7d6a12", "#4d7f2a", "#8a3b2e"];
 const STEER_COL = { h: "#0072B2", s: "#56B4E9", c: "#009E73", p: "#E69F00", r: "#CC79A7", w: "#8a8d93" };
-const STEER_NAME = { h: "held-out data & pre-registration", s: "statistical inference", c: "controls & nulls", p: "provenance & reproducibility", r: "claims & reporting", w: "wording" };
+const STEER_NAME = { h: "held-out data & pre-registration", s: "statistical inference", c: "controls & nulls", p: "provenance & reproducibility", r: "claims & reporting", w: "claim wording" };
 const VERDICT = { nogo: ["#d55e00", "NO-GO"], go: ["#1f1b17", "GO"], pass: ["#1f1b17", "PASS"], conditional: ["#1f1b17", "conditional GO"] };
 const OUTCOME = {
   promoted: { fill: "#dff2e6", stroke: "#1a8f68", text: "#0f5e43" },
@@ -361,12 +361,79 @@ function renderTimeline(p) {
     }
   });
 
-  return `<svg class="rich" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" font-family="Inter,system-ui,sans-serif" role="img" aria-label="Process timeline">
+  const [legend, LH] = timelineLegend(p, ev, arms, W);
+  return `<svg class="rich" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H + LH}" width="${W}" font-family="Inter,system-ui,sans-serif" role="img" aria-label="Process timeline">
     <defs>
       <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f4efe6"/><line x1="0" y1="0" x2="0" y2="5" stroke="#a89e90" stroke-width="1.4"/></pattern>
       <marker id="arrS" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="${INK}"/></marker>
       <marker id="arrA" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#6b6155"/></marker>
-    </defs>${o.join("")}</svg>`;
+    </defs>${legend}<g transform="translate(0,${LH})">${o.join("")}</g></svg>`;
+}
+
+/* Compact legend: only the marks this timeline actually uses, grouped, flowed into rows. */
+function timelineLegend(p, ev, arms, W) {
+  const steers = ev.flatMap(e => parseSteers(e.steers));
+  const tiers = p.tiers || [], comb = p.comb || [];
+  const has = f => ev.some(f);
+  const sq = (c, fill) => (x, y) => `<rect x="${x - 3.5}" y="${y - 3.5}" width="7" height="7" fill="${fill ? c : "#fff"}" stroke="${c}" stroke-width="1.3"/>`;
+  const box = (fill, stroke) => (x, y) => `<rect x="${x - 8}" y="${y - 5}" width="16" height="10" rx="2.5" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>`;
+  const circ = (fill, ring) => (x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="${fill}" ${ring ? `stroke="#d55e00" stroke-width="2.2"` : ""}/>`;
+  const xmark = c => (x, y) => `<path d="M${x - 4},${y - 4} L${x + 4},${y + 4} M${x + 4},${y - 4} L${x - 4},${y + 4}" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
+  const line = dash => (x, y) => `<line x1="${x - 9}" x2="${x + 9}" y1="${y}" y2="${y}" stroke="#6b6155" stroke-width="2"${dash ? ` stroke-dasharray="4 3"` : ""}/>`;
+  const dot = pass => (x, y) => `<circle cx="${x}" cy="${y}" r="3.3" fill="${pass ? INK : "#fff"}" stroke="${pass ? INK : RED}" stroke-width="1.3"/>`;
+  const groups = [
+    ["Data", [
+      tiers.some(t => t.open) && [(x, y) => `<rect x="${x - 4}" y="${y - 6}" width="8" height="12" fill="#dcd5ca"/>`, "open"],
+      tiers.some(t => !t.open) && [(x, y) => `<rect x="${x - 4}" y="${y - 6}" width="8" height="12" fill="url(#hatch)" stroke="#b9b0a3" stroke-width=".6"/>`, "sealed"],
+      tiers.some(t => t.look) && [(x, y) => `<rect x="${x - 4}" y="${y}" width="8" height="6" fill="${INK}"/><circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="${INK}"/>`, "looked at once, then spent"],
+    ]],
+    ["Spine", [
+      has(e => e.type === "version" && e.flag !== "post") && [box("#fdf3dc", "#c08a1a"), "version"],
+      has(e => e.type === "version" && e.flag === "post") && [box("#fbdcc8", "#d55e00"), "changed after a sealed look"],
+      has(e => e.type === "checkpoint") && [box("#fff", INK), "checkpoint"],
+      has(e => e.type === "run") && [box(INK, INK), "sealed-data run"],
+      has(e => e.type === "lock") && [(x, y) => `<path d="M${x - 3},${y - 1} v-2.5 a3,3 0 0 1 6,0 v2.5" fill="none" stroke="${GOLD}" stroke-width="1.6"/><rect x="${x - 5}" y="${y - 1}" width="10" height="7" rx="1.3" fill="${GOLD}"/>`, "frozen (SHA256)"],
+      has(e => e.verdict === "nogo") && [circ("#d55e00"), "audit: NO-GO"],
+      has(e => e.verdict === "go" || e.verdict === "pass") && [circ(INK), "audit: GO / pass"],
+      has(e => e.verdict === "conditional") && [circ(INK, true), "audit: conditional GO"],
+    ]],
+    ["Audit requests", [
+      ...Object.keys(STEER_COL).filter(k => steers.some(s => s.k === k)).map(k => [sq(STEER_COL[k], true), STEER_NAME[k]]),
+      steers.length && [sq("#6b6155", true), "filled = blocking"],
+      steers.some(s => !s.block) && [sq("#6b6155", false), "outline = wording-only (non-blocking)"],
+      steers.some(s => s.waived === "*") && [(x, y) => sq("#6b6155", false)(x, y) + `<circle cx="${x}" cy="${y}" r="1.8" fill="${INK}"/>`, "waived"],
+      steers.some(s => s.waived === "~") && [(x, y) => sq("#6b6155", false)(x, y) + `<circle cx="${x}" cy="${y}" r="1.4" fill="none" stroke="${INK}" stroke-width=".8"/>`, "partly waived"],
+    ]],
+    ["Arms", [
+      arms.some(a => a.style !== "dashed") && [line(false), "line of investigation"],
+      arms.some(a => a.style === "dashed") && [line(true), "exploratory"],
+      arms.some(a => a.end === "kill") && [xmark(RED), "killed / retired"],
+      arms.some(a => Object.values(a.tests || {}).some(t => t.includes("+"))) && [dot(true), "pre-registered test passed"],
+      arms.some(a => Object.values(a.tests || {}).some(t => t.includes("-"))) && [dot(false), "test failed"],
+    ]],
+    ["Closed claims", [
+      comb.some(c => c.mark === "fail") && [xmark(RED), "failed on data"],
+      comb.some(c => c.mark === "narrow") && [xmark(ORANGE), "withdrawn or narrowed"],
+      comb.some(c => c.mark === "deviation") && [(x, y) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#7a7268" stroke-width="1.5"/>`, "deviation / wording change"],
+      comb.some(c => c.mark === "gap") && [(x, y) => `<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="${INK}">!</text>`, "provenance gap (disclosed)"],
+    ]],
+  ].map(([t, items]) => [t, items.filter(Boolean)]).filter(([, items]) => items.length);
+
+  const X0 = 14, X1 = W - 14, ROW = 17, GL = 116, out = [];
+  let y = 20;
+  for (const [title, items] of groups) {
+    out.push(`<text x="${X0 + 6}" y="${y + 3.5}" font-size="9" font-weight="700" letter-spacing=".08em" fill="#6b6155">${esc(title.toUpperCase())}</text>`);
+    let x = X0 + GL;
+    for (const [glyph, label] of items) {
+      const w = 22 + tw(label, 5.1) + 14;
+      if (x + w > X1 && x > X0 + GL) { x = X0 + GL; y += ROW; }
+      out.push(glyph(x + 8, y), `<text x="${x + 20}" y="${y + 3.5}" font-size="9.5" fill="${INK}">${esc(label)}</text>`);
+      x += w;
+    }
+    y += ROW;
+  }
+  const LH = y + 4;
+  return [`<rect x="${X0}" y="6" width="${X1 - X0}" height="${LH - 14}" rx="6" fill="#fffdf8" stroke="#d6ccbc"/>${out.join("")}`, LH];
 }
 
 function drawProc(det) {

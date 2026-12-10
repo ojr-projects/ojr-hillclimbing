@@ -63,7 +63,7 @@ Per status:
 
 ### `process` — the under-the-hood timeline
 
-The cards are deliberately simple; the collapsed **Process** section is the contrast — the full audit trail as a dense, top-to-bottom "tangle of wires", in the visual grammar of the manuscripts' governance figures (`<repo>/figures/edfig*_governance.png`, made by `<repo>/scripts/plot_edfig*_governance.py`). `app.js` renders it from the JSON below. **No legend or caption** — every mark carries a hover tooltip instead. Reference example: `cards/monopep/card.json` (transcribed from `MonoPep/figures/edfig1_governance.png`).
+The cards are deliberately simple; the collapsed **Process** section is the contrast — the full audit trail as a dense, top-to-bottom "tangle of wires", in the visual grammar of the manuscripts' governance figures (`<repo>/figures/edfig*_governance.png`, made by `<repo>/scripts/plot_edfig*_governance.py`). `app.js` renders it from the JSON below, with a compact legend box auto-generated at the top (it lists only the marks that card uses — never hand-write legend text) plus hover tooltips on every mark. Reference example: `cards/monopep/card.json` (transcribed from `MonoPep/figures/edfig1_governance.png`).
 
 Sources, in order of preference: the repo's governance figure + its plotting script (the data is hard-coded/asserted there), `docs/audit/AUDIT_LOG*.md`, `AUDIT_STATE.md`, `LAB_NOTEBOOK.md`, `KILL_REPORT.md` / `PARKED.md`, `splits/`. Transcribe what happened — every audit pass, every request ("steer"), every arm and dead end, every sealed look — don't invent or round off. Short internal labels (version numbers, hashes, "Audit 3") are fine *here*; prose fields stay jargon-free.
 
